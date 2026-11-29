@@ -184,6 +184,7 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
   </div>
   <button id="adhd-toggle-btn" class="btn-sm" style="border-color:var(--amber);color:var(--amber)">ADHD Mode</button>
   <button id="theme-btn" class="btn-sm" onclick="toggleTheme()">Light Mode</button>
+  <a href="topper.html" class="btn-sm" style="border-color:var(--emerald);color:var(--emerald)">Topper Answers</a>
   <a href="revision.html" class="btn-sm btn-rose">Visual Lab</a>
 </header>
 
@@ -237,6 +238,15 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
 
 <!-- TAB 1: MY PLAN -->
 <section class="tab-panel active" id="tab-plan">
+  <div class="toolbar" id="plan-sub-nav" style="margin-bottom:14px">
+    <button class="btn-sm btn-primary" data-sub="queue">1. Priority Queue (Start Here)</button>
+    <button class="btn-sm" data-sub="matrix">2. Topic Priority Matrix</button>
+    <button class="btn-sm" data-sub="units">3. All Units (1-5) Syllabus</button>
+    <button class="btn-sm" data-sub="calc">4. Customize &amp; Grade Calc</button>
+    <button class="btn-sm" data-sub="all">Show All</button>
+  </div>
+
+  <div class="plan-sub" data-subview="calc" style="display:none">
   <div class="grid-2">
     <!-- Grade Target Calculator -->
     <div class="card card-u1">
@@ -288,7 +298,9 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
       <div class="progress-track"><div class="progress-fill" id="plan-progress-fill" style="width:0%"></div></div>
     </div>
   </div>
+  </div>
 
+  <div class="plan-sub" data-subview="matrix" style="display:none">
   <div class="section-hdr">
     <h2>High-to-Low Priority Topic Matrix &amp; Exam Plan Drafter</h2>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -320,7 +332,16 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
       </table>
     </div>
   </div>
+  </div>
 
+  <div class="plan-sub" data-subview="queue">
+  <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid var(--emerald)">
+    <div style="font-size:.88rem"><b>Calm Focus:</b> Pick 1 block at a time (or click <b>ADHD Mode</b> above for 15-min single-card sprints).</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="topper.html" class="btn-sm" style="border-color:var(--emerald);color:var(--emerald)">Topper Theory Answers</a>
+      <a href="revision.html" class="btn-sm btn-rose">Visual Lab</a>
+    </div>
+  </div>
   <div class="section-hdr">
     <h2>Priority List (Recommended Core Path — Easiest High-Marks First)</h2>
     <span id="prio-summary">Uncheck "Include" to skip any block</span>
@@ -332,12 +353,15 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
     <span>Toggle "Include" to add into your timetable</span>
   </div>
   <div class="grid-2" id="plan-optional-grid"></div>
+  </div>
 
+  <div class="plan-sub" data-subview="units" style="display:none">
   <div class="section-hdr">
     <h2>Complete Syllabus — All Units (Unit 1 to Unit 5, Every Topic)</h2>
     <span id="all-units-progress">Tick topics as you finish them</span>
   </div>
   <div class="grid-2" id="all-units-grid"></div>
+  </div>
 </section>
 
 <!-- TAB 2: ALL MCQS -->
@@ -1344,6 +1368,22 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     drawCard();
     startTimer(3*60, true);
   };
+})();
+
+// ========== CALM MY PLAN SUB-NAV ==========
+(function(){
+  var nav=document.getElementById('plan-sub-nav');
+  if(!nav) return;
+  nav.querySelectorAll('button').forEach(function(btn){
+    btn.onclick=function(){
+      nav.querySelectorAll('button').forEach(function(b){b.classList.remove('btn-primary');});
+      this.classList.add('btn-primary');
+      var target=this.dataset.sub;
+      document.querySelectorAll('.plan-sub').forEach(function(v){
+        v.style.display=(target==='all'||v.dataset.subview===target)?'block':'none';
+      });
+    };
+  });
 })();
 </script>
 </body>

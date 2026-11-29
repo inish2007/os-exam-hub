@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Topper Theory Answers — 21CSC202J Operating Systems</title>
+<script>
+(function(){
+  var saved = localStorage.getItem('os_hub_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000000;--surface:#0c0c0f;--surface2:#16161b;--border:#27272a;
+  --text:#f4f4f5;--muted:#a1a1aa;--accent:#3b82f6;
+  --amber:#f59e0b;--emerald:#10b981;--rose:#f43f5e;--blue:#3b82f6;
+  --u1:#2563eb;--u2:#059669;--u3:#d97706;--u4:#e11d48;--u5:#7c3aed;
+}
+[data-theme="light"]{
+  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;
+  --text:#0f172a;--muted:#475569;--accent:#2563eb;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;line-height:1.55}
+
+/* TOPBAR */
+#topbar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-size:1.05rem;font-weight:700;white-space:nowrap}
+.brand span{color:var(--emerald)}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.pill b{color:var(--text)}
+.spacer{flex:1}
+.btn-sm{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;
+  padding:6px 12px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn-sm:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-rose{background:var(--rose);color:#fff;border-color:var(--rose)}
+.btn-active{background:var(--emerald)!important;color:#000!important;border-color:var(--emerald)!important}
+
+/* MAIN */
+#wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ctrl{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-size:.84rem;min-width:0}
+.ctrl-grow{flex:1;min-width:170px}
+
+/* QUESTION SELECTOR + FOCUS LAYOUT */
+.topper-layout{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:940px){.topper-layout{grid-template-columns:320px minmax(0,1fr);align-items:start}}
+
+.q-list{display:flex;flex-direction:column;gap:8px}
+.q-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;cursor:pointer;transition:border-color .15s}
+.q-item:hover{border-color:var(--accent)}
+.q-item.selected{border-color:var(--emerald);background:var(--surface2)}
+.q-item.memorized{border-left:4px solid var(--emerald)}
+.q-item-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.q-item-title{font-size:.86rem;font-weight:600;line-height:1.35}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.u1{background:var(--u1);color:#fff}.u2{background:var(--u2);color:#fff}.u3{background:var(--u3);color:#fff}
+.u4{background:var(--u4);color:#fff}.u5{background:var(--u5);color:#fff}
+.badge-muted{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+
+/* ANSWER SHEET CARD */
+.sheet{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0}
+.rubric-box{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.35);border-radius:10px;padding:11px 14px;margin:12px 0;font-size:.84rem}
+.rubric-box b{color:var(--blue)}
+.memory-box{background:rgba(245,158,11,.1);border-left:4px solid var(--amber);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:.85rem}
+.memory-box b{color:var(--amber)}
+.memory-box ul{margin:6px 0 0 18px}
+.memory-box li{margin-bottom:4px;color:var(--text)}
+
+.paper-body{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.paper-h{font-size:.94rem;font-weight:700;color:var(--emerald);margin:14px 0 6px;border-bottom:1px dashed var(--border);padding-bottom:3px}
+.paper-h:first-child{margin-top:0}
+.paper-p{font-size:.88rem;line-height:1.6;color:var(--text);margin-bottom:8px}
+.paper-ul{margin:4px 0 10px 20px;font-size:.87rem;line-height:1.6}
+.paper-ul li{margin-bottom:4px}
+.body-hidden .hideable{display:none}
+.body-hidden .self-hint{display:block!important}
+.self-hint{display:none;background:var(--surface2);border:1px dashed var(--border);border-radius:8px;padding:10px 12px;font-size:.83rem;color:var(--muted);margin:8px 0}
+
+/* TABLES & SVG */
+.table-wrap{overflow-x:auto;max-width:100%;margin:8px 0 12px}
+.t-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.t-table th,.t-table td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+.t-table th{background:var(--surface2);font-weight:700}
+.svg-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0;overflow-x:auto}
+.svg-box svg{width:100%;max-width:680px;height:auto;display:block;margin:0 auto;min-width:290px}
+.svg-cap{font-size:.75rem;color:var(--muted);text-align:center;margin-top:6px;font-weight:600}
+.svg-card{fill:var(--surface);stroke:var(--border)}
+.svg-txt{fill:var(--text)}
+.svg-muted{fill:var(--muted)}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">21CSC202J <span>Topper Answers</span></div>
+  <div class="pill">Memorized: <b id="mem-count">0 / 13</b></div>
+  <div class="spacer"></div>
+  <button id="theme-btn" class="btn-sm" onclick="toggleTheme()">Light Mode</button>
+  <a href="revision.html" class="btn-sm btn-rose">Visual Lab</a>
+  <a href="index.html" class="btn-sm btn-primary">Study Hub</a>
+</header>
+
+<main id="wrap">
+  <div class="toolbar">
+    <button class="btn-sm btn-active" data-u="">All (13)</button>
+    <button class="btn-sm" data-u="1">Unit 1 (3)</button>
+    <button class="btn-sm" data-u="2">Unit 2 (3)</button>
+    <button class="btn-sm" data-u="3">Unit 3 (2)</button>
+    <button class="btn-sm" data-u="4">Unit 4 (3)</button>
+    <button class="btn-sm" data-u="5">Unit 5 (2)</button>
+    <input type="text" id="topper-search" class="ctrl ctrl-grow" placeholder="Search topic (e.g., PCB, Access Matrix, Thrashing)..."/>
+    <button class="btn-sm" id="btn-headings-only">Headings-Only Self-Test</button>
+  </div>
+
+  <div class="topper-layout">
+    <div class="q-list" id="q-list"></div>
+    <div class="sheet" id="answer-sheet"></div>
+  </div>
+</main>
+
+<script>
+window.toggleTheme=function(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  localStorage.setItem('os_hub_theme',cur);
+  document.getElementById('theme-btn').textContent=cur==='light'?'OLED Dark':'Light Mode';
+};
+(function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  document.getElementById('theme-btn').textContent=cur==='light'?'OLED Dark':'Light Mode';
+})();
+
+var TOPPER_DATA = [
+  {
+    id:'t1', unit:1, qTag:'Q21a • 8M', freq:'4 of 6 papers (82%)',
+    title:'OS Services, System Calls (5 Types) & vs Library Function',
+    rubric:'Definition (1M) + User/Kernel Trap SVG (1.5M) + 5 System Call Categories with examples (4M) + Library vs System Call table (1.5M)',
+    remember:[
+      'Always write the 5 System Call categories in order: Process Control, File Mgmt, Device Mgmt, Info Maintenance, Communications.',
+      'Give 2 concrete C/Unix call names per category (e.g., fork(), exec(), open(), read(), ioctl(), pipe()).',
+      'System call switches User Mode (bit=1) to Kernel Mode (bit=0) via software trap; Library call stays in User Mode.'
+    ],
+    svgCap:'Draw this on paper: User Mode (API/Library) -> Trap -> Kernel Mode (System Call Table)',
+    svg:`<svg viewBox="0 0 640 160">
+      <defs><marker id="t-ar1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#3b82f6"/></marker></defs>
+      <rect x="15" y="15" width="610" height="55" rx="8" class="svg-card"/>
+      <text x="30" y="34" fill="#3b82f6" font-size="11" font-weight="700">USER MODE (mode bit = 1)</text>
+      <rect x="30" y="40" width="150" height="24" rx="4" fill="rgba(59,130,246,.2)" stroke="#3b82f6"/>
+      <text x="105" y="56" text-anchor="middle" class="svg-txt" font-size="10">User Process calls open()</text>
+      <rect x="230" y="40" width="170" height="24" rx="4" fill="rgba(245,158,11,.2)" stroke="#f59e0b"/>
+      <text x="315" y="56" text-anchor="middle" class="svg-txt" font-size="10">Library / API (printf -&gt; write)</text>
+      <rect x="460" y="40" width="150" height="24" rx="4" fill="rgba(16,185,129,.2)" stroke="#10b981"/>
+      <text x="535" y="56" text-anchor="middle" class="svg-txt" font-size="10">Resume User Execution</text>
+
+      <rect x="15" y="92" width="610" height="55" rx="8" class="svg-card"/>
+      <text x="30" y="111" fill="#f43f5e" font-size="11" font-weight="700">KERNEL MODE (mode bit = 0)</text>
+      <rect x="190" y="116" width="260" height="24" rx="4" fill="rgba(244,63,94,.2)" stroke="#f43f5e"/>
+      <text x="320" y="132" text-anchor="middle" class="svg-txt" font-size="10">Trap Handler -&gt; System Call Table -&gt; Execute Service</text>
+
+      <line x1="180" y1="52" x2="228" y2="52" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#t-ar1)"/>
+      <line x1="315" y1="64" x2="315" y2="114" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#t-ar1)"/>
+      <line x1="450" y1="128" x2="535" y2="66" stroke="#10b981" stroke-width="1.5" marker-end="url(#t-ar1)"/>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Definition</div>
+      <div class="hideable"><p class="paper-p">A <b>System Call</b> is the programmatic interface through which a user-mode application requests a privileged service from the Operating System kernel (switching from <b>User Mode (1)</b> to <b>Kernel Mode (0)</b> via a software interrupt/trap).</p></div>
+      <div class="paper-h">2. Major OS Services Provided</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>Program Execution:</b> Loads program into memory, runs it, and handles normal/error termination.</li>
+        <li><b>I/O Operations &amp; File Manipulation:</b> Abstracts hardware devices; creates, reads, writes, deletes files.</li>
+        <li><b>Communication &amp; Resource Allocation:</b> Enables IPC (shared memory/pipes) and allocates CPU/RAM among processes.</li>
+        <li><b>Error Detection, Accounting &amp; Protection:</b> Logs usage, prevents crashes, enforces access permissions.</li>
+      </ul></div>
+      <div class="paper-h">3. Five Types of System Calls (Write Examples!)</div>
+      <div class="hideable"><div class="table-wrap"><table class="t-table">
+        <tr><th>Category</th><th>Purpose</th><th>Examples (Unix/POSIX)</th></tr>
+        <tr><td><b>Process Control</b></td><td>Create, load, execute, wait, terminate processes</td><td><code>fork(), exec(), wait(), exit()</code></td></tr>
+        <tr><td><b>File Management</b></td><td>Create, delete, open, read, write, close files</td><td><code>open(), read(), write(), close()</code></td></tr>
+        <tr><td><b>Device Management</b></td><td>Request, release, read/write hardware devices</td><td><code>ioctl(), read(), write()</code></td></tr>
+        <tr><td><b>Info Maintenance</b></td><td>Get/set time, date, system data, process attributes</td><td><code>getpid(), time(), sleep()</code></td></tr>
+        <tr><td><b>Communications</b></td><td>Create connections, send/receive IPC messages</td><td><code>pipe(), shmget(), socket()</code></td></tr>
+      </table></div></div>
+      <div class="paper-h">4. System Call vs Library Function (Nov 2024 Q21b)</div>
+      <div class="hideable"><div class="table-wrap"><table class="t-table">
+        <tr><th>Feature</th><th>System Call</th><th>Library Function</th></tr>
+        <tr><td>Execution Mode</td><td>Runs in <b>Kernel Mode</b> (mode switch overhead)</td><td>Runs in <b>User Mode</b> (fast)</td></tr>
+        <tr><td>Purpose</td><td>Access hardware/privileged OS services</td><td>Reusable user-level utilities (may wrap syscalls)</td></tr>
+        <tr><td>Example</td><td><code>write(), fork()</code></td><td><code>printf(), strcpy(), sqrt()</code></td></tr>
+      </table></div></div>`
+  },
+  {
+    id:'t2', unit:1, qTag:'Q21b • 8M', freq:'3 of 6 papers (43%)',
+    title:'OS Structures (Monolithic, Layered, Microkernel — Pros & Cons)',
+    rubric:'Intro (1M) + 3-Box Architecture SVG (2M) + Each Structure Explained (3M) + Comparison Table (2M)',
+    remember:[
+      'Monolithic = Fast (no IPC overhead) but a single driver bug crashes the whole kernel (e.g., Linux/MS-DOS).',
+      'Layered = Modular (Layer N calls only Layer N-1), easy to debug, but slower due to passing through layers.',
+      'Microkernel = Minimal kernel (IPC + basic scheduling + MM); drivers run in user space (high security, IPC overhead, e.g., Mach/QNX).'
+    ],
+    svgCap:'Draw these 3 side-by-side boxes in your answer sheet',
+    svg:`<svg viewBox="0 0 640 155">
+      <rect x="10" y="10" width="195" height="135" rx="6" class="svg-card"/>
+      <text x="107" y="28" text-anchor="middle" fill="#3b82f6" font-weight="700" font-size="12">1. Monolithic</text>
+      <rect x="22" y="38" width="171" height="28" rx="4" fill="rgba(59,130,246,.15)" stroke="#3b82f6"/>
+      <text x="107" y="56" text-anchor="middle" class="svg-txt" font-size="10">User Applications</text>
+      <rect x="22" y="74" width="171" height="58" rx="4" fill="rgba(59,130,246,.28)" stroke="#3b82f6"/>
+      <text x="107" y="96" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">Single Kernel Binary</text>
+      <text x="107" y="114" text-anchor="middle" class="svg-muted" font-size="9">FS + MM + Drivers + IPC</text>
+
+      <rect x="222" y="10" width="195" height="135" rx="6" class="svg-card"/>
+      <text x="319" y="28" text-anchor="middle" fill="#10b981" font-weight="700" font-size="12">2. Layered</text>
+      <rect x="234" y="38" width="171" height="22" rx="3" fill="rgba(16,185,129,.22)" stroke="#10b981"/>
+      <text x="319" y="53" text-anchor="middle" class="svg-txt" font-size="9.5">Layer N: User Interface</text>
+      <rect x="234" y="64" width="171" height="22" rx="3" fill="rgba(16,185,129,.16)" stroke="#10b981"/>
+      <text x="319" y="79" text-anchor="middle" class="svg-txt" font-size="9.5">Layer 2: File &amp; Memory</text>
+      <rect x="234" y="90" width="171" height="22" rx="3" fill="rgba(16,185,129,.1)" stroke="#10b981"/>
+      <text x="319" y="105" text-anchor="middle" class="svg-txt" font-size="9.5">Layer 1: CPU Scheduling</text>
+      <rect x="234" y="116" width="171" height="18" rx="3" fill="rgba(16,185,129,.06)" stroke="#10b981"/>
+      <text x="319" y="129" text-anchor="middle" class="svg-muted" font-size="9">Layer 0: Hardware</text>
+
+      <rect x="434" y="10" width="195" height="135" rx="6" class="svg-card"/>
+      <text x="531" y="28" text-anchor="middle" fill="#f59e0b" font-weight="700" font-size="12">3. Microkernel</text>
+      <rect x="446" y="38" width="171" height="36" rx="4" fill="rgba(245,158,11,.15)" stroke="#f59e0b"/>
+      <text x="531" y="54" text-anchor="middle" class="svg-txt" font-size="9.5">FS + Drivers (User Space)</text>
+      <text x="531" y="67" text-anchor="middle" class="svg-muted" font-size="8.5">Communicate via IPC</text>
+      <rect x="446" y="84" width="171" height="46" rx="4" fill="rgba(245,158,11,.28)" stroke="#f59e0b"/>
+      <text x="531" y="104" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">Minimal Kernel</text>
+      <text x="531" y="120" text-anchor="middle" class="svg-muted" font-size="9">IPC + Basic MM + Sched</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Monolithic Kernel</div>
+      <div class="hideable"><p class="paper-p">All OS components (file system, memory management, device drivers, CPU scheduling) reside inside a single kernel address space.</p>
+      <ul class="paper-ul"><li><b>Pros:</b> High performance; modules communicate via fast direct function calls.</li><li><b>Cons:</b> Hard to maintain; a bug in any driver can crash the entire OS (e.g., Linux, Unix).</li></ul></div>
+      <div class="paper-h">2. Layered Approach</div>
+      <div class="hideable"><p class="paper-p">The OS is divided into strict layers (Layer 0 = Hardware up to Layer N = UI), where each layer only invokes services of the layer immediately below it.</p>
+      <ul class="paper-ul"><li><b>Pros:</b> Clean modularity and easy step-by-step debugging.</li><li><b>Cons:</b> Difficult to order layers cleanly; lower performance because calls traverse multiple layers.</li></ul></div>
+      <div class="paper-h">3. Microkernel Architecture</div>
+      <div class="hideable"><p class="paper-p">Removes non-essential services (file systems, device drivers) from the kernel and runs them as isolated user-level servers, leaving only <b>IPC, basic scheduling, and memory management</b> in the kernel.</p>
+      <ul class="paper-ul"><li><b>Pros:</b> Easy to extend, portable, and highly reliable (a driver crash does not crash the kernel).</li><li><b>Cons:</b> Slower due to frequent user-to-kernel IPC message passing (e.g., Mach, QNX).</li></ul></div>`
+  },
+  {
+    id:'t3', unit:1, qTag:'Q21 • 8M', freq:'Jul25 & Nov25',
+    title:'System Booting (Bootstrap & Bootloader) & Storage Hierarchy',
+    rubric:'Boot Sequence Flow SVG (2M) + 4 Boot Steps (3M) + Storage Hierarchy Pyramid & Rules (3M)',
+    remember:[
+      'Boot chain: Power On -> ROM BIOS/UEFI (POST) -> MBR/GPT Bootstrap Loader -> GRUB/Boot Manager -> OS Kernel loaded into RAM.',
+      'Dual-boot / choice of OS: Bootloader (e.g., GRUB) shows a menu of installed OS partitions before loading the chosen kernel.',
+      'Storage hierarchy rule: Moving UP = Faster, Smaller, Expensive, Volatile (Registers -> L1 Cache -> RAM -> SSD/HDD -> Tape).'
+    ],
+    svgCap:'Draw the Boot Chain + Storage Pyramid',
+    svg:`<svg viewBox="0 0 640 155">
+      <defs><marker id="t-ar3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#10b981"/></marker></defs>
+      <rect x="15" y="18" width="95" height="44" rx="6" class="svg-card"/>
+      <text x="62" y="37" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">1. BIOS/UEFI</text>
+      <text x="62" y="51" text-anchor="middle" class="svg-muted" font-size="8.5">ROM + POST</text>
+      <rect x="135" y="18" width="110" height="44" rx="6" class="svg-card"/>
+      <text x="190" y="37" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">2. Bootloader</text>
+      <text x="190" y="51" text-anchor="middle" class="svg-muted" font-size="8.5">Pick OS (GRUB)</text>
+      <rect x="270" y="18" width="110" height="44" rx="6" class="svg-card"/>
+      <text x="325" y="37" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">3. Kernel Init</text>
+      <text x="325" y="51" text-anchor="middle" class="svg-muted" font-size="8.5">Load into RAM</text>
+      <line x1="110" y1="40" x2="133" y2="40" stroke="#10b981" stroke-width="1.5" marker-end="url(#t-ar3)"/>
+      <line x1="245" y1="40" x2="268" y2="40" stroke="#10b981" stroke-width="1.5" marker-end="url(#t-ar3)"/>
+
+      <polygon points="520,14 420,140 620,140" fill="rgba(59,130,246,.15)" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="520" y="46" text-anchor="middle" class="svg-txt" font-size="9" font-weight="700">Registers</text>
+      <text x="520" y="68" text-anchor="middle" class="svg-txt" font-size="9">Cache (L1/L2)</text>
+      <text x="520" y="90" text-anchor="middle" class="svg-txt" font-size="9">Main Memory (RAM)</text>
+      <text x="520" y="112" text-anchor="middle" class="svg-txt" font-size="9">Secondary (SSD / HDD)</text>
+      <text x="520" y="133" text-anchor="middle" class="svg-muted" font-size="9">Tertiary (Tape / Optical)</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Steps in System Booting (Jul 2025 Q21b / Nov 2025 Q21a)</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>Step 1 (Power-On &amp; Firmware):</b> CPU starts at a fixed ROM address executing BIOS/UEFI, which runs POST (Power-On Self Test).</li>
+        <li><b>Step 2 (Bootstrap Program):</b> Firmware reads the Master Boot Record (MBR) / EFI partition to locate the <b>Bootloader</b> (e.g., GRUB).</li>
+        <li><b>Step 3 (OS Choice):</b> To allow choosing between multiple OSs, the bootloader displays an interactive menu pointing to different disk partitions.</li>
+        <li><b>Step 4 (Kernel Execution):</b> Bootloader loads the selected OS kernel into RAM, initializes data structures/drivers, and starts <code>init/systemd</code>.</li>
+      </ul></div>
+      <div class="paper-h">2. Storage Device Hierarchy</div>
+      <div class="hideable"><p class="paper-p">Organized from fastest/smallest/volatile at the top (<b>Registers -> Cache -> Main Memory</b>) to slowest/largest/non-volatile at the bottom (<b>Secondary Disk -> Tertiary Magnetic Tape</b>). The OS manages secondary storage (free space, scheduling) and mounts tertiary media.</p></div>`
+  },
+  {
+    id:'t4', unit:2, qTag:'Q22a • 8M', freq:'5 of 6 papers (82%)',
+    title:'Process States (5-State Diagram), PCB & Context Switch',
+    rubric:'Process vs Program (1.5M) + 5-State Diagram SVG (2.5M) + PCB Fields (2M) + Context Switch Steps (2M)',
+    remember:[
+      'Program = passive file on disk; Process = active program in execution with PC, stack, heap, data, and PCB.',
+      'In the 5-State diagram, Waiting ALWAYS returns to Ready (never directly to Running!).',
+      'Context Switch time is pure overhead — no useful work is done while saving PCB0 and loading PCB1.'
+    ],
+    svgCap:'Draw BOTH the 5-State Diagram AND the PCB Block',
+    svg:`<svg viewBox="0 0 640 165">
+      <defs><marker id="t-ar4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#94a3b8"/></marker></defs>
+      <circle cx="48" cy="70" r="28" fill="rgba(59,130,246,.2)" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="48" y="74" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">NEW</text>
+      <circle cx="155" cy="52" r="30" fill="rgba(16,185,129,.2)" stroke="#10b981" stroke-width="1.5"/>
+      <text x="155" y="56" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">READY</text>
+      <circle cx="285" cy="52" r="32" fill="rgba(245,158,11,.22)" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="285" y="56" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">RUNNING</text>
+      <circle cx="415" cy="52" r="30" fill="rgba(244,63,94,.2)" stroke="#f43f5e" stroke-width="1.5"/>
+      <text x="415" y="56" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700">WAITING</text>
+      <circle cx="285" cy="130" r="28" fill="rgba(148,163,184,.2)" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="285" y="134" text-anchor="middle" class="svg-txt" font-size="8.5" font-weight="700">TERMINATED</text>
+
+      <line x1="76" y1="64" x2="123" y2="55" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+      <line x1="186" y1="47" x2="251" y2="47" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+      <line x1="251" y1="58" x2="186" y2="58" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+      <line x1="318" y1="47" x2="383" y2="47" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+      <line x1="395" y1="76" x2="182" y2="73" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+      <line x1="285" y1="85" x2="285" y2="100" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#t-ar4)"/>
+
+      <rect x="485" y="10" width="145" height="145" rx="6" class="svg-card"/>
+      <text x="557" y="29" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">PCB Structure</text>
+      <text x="557" y="49" text-anchor="middle" class="svg-txt" font-size="9.5">Process State + PID</text>
+      <text x="557" y="67" text-anchor="middle" class="svg-txt" font-size="9.5">Program Counter (PC)</text>
+      <text x="557" y="85" text-anchor="middle" class="svg-txt" font-size="9.5">CPU Registers</text>
+      <text x="557" y="103" text-anchor="middle" class="svg-txt" font-size="9.5">CPU Scheduling Info</text>
+      <text x="557" y="121" text-anchor="middle" class="svg-txt" font-size="9.5">Memory Limits / Page Table</text>
+      <text x="557" y="139" text-anchor="middle" class="svg-txt" font-size="9.5">Open Files &amp; I/O Status</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Process vs Program</div>
+      <div class="hideable"><p class="paper-p">A <b>Program</b> is a passive executable file stored on disk. A <b>Process</b> is an active program in execution, containing text, data, heap, stack, and a <b>Process Control Block (PCB)</b>.</p></div>
+      <div class="paper-h">2. Five Process States</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>New:</b> Process is being created. <b>Ready:</b> Loaded in RAM waiting for CPU.</li>
+        <li><b>Running:</b> Instructions currently executing on CPU.</li>
+        <li><b>Waiting (Blocked):</b> Waiting for an I/O completion or signal. <b>Terminated:</b> Finished execution.</li>
+      </ul></div>
+      <div class="paper-h">3. Process Control Block (PCB) &amp; Context Switch</div>
+      <div class="hideable"><p class="paper-p">Each process is represented in the OS kernel by its PCB (storing <b>State, PID, Program Counter, Registers, Scheduling info, Memory limits, I/O status</b>). During a <b>Context Switch</b>, the kernel saves the state of running process P0 into <code>PCB0</code>, reloads the saved state of P1 from <code>PCB1</code>, and resumes P1. Context switch time is pure overhead.</p></div>`
+  },
+  {
+    id:'t5', unit:2, qTag:'Q22b • 8M', freq:'Nov 2025 Q22b',
+    title:'Threads & Multithreading Models (Many-to-One, One-to-One, Many-to-Many)',
+    rubric:'Thread Definition & 4 Benefits (2.5M) + 3 Models SVG (2.5M) + Comparison + Banking Justification (3M)',
+    remember:[
+      '4 Thread Benefits: Responsiveness, Resource Sharing (same code/data/files), Economy (cheaper than process fork), Scalability (multicore).',
+      'Many-to-One: 1 blocking call blocks all threads. One-to-One: true parallelism (used by Linux/Windows).',
+      'Banking app answer: Pick One-to-One (or Many-to-Many) so one customer I/O wait does not freeze other transactions.'
+    ],
+    svgCap:'Draw the 3 User-to-Kernel Thread Mapping Models',
+    svg:`<svg viewBox="0 0 640 140">
+      <rect x="10" y="10" width="195" height="120" rx="6" class="svg-card"/>
+      <text x="107" y="28" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">Many-to-One</text>
+      <circle cx="65" cy="54" r="9" fill="#3b82f6"/><circle cx="107" cy="54" r="9" fill="#3b82f6"/><circle cx="149" cy="54" r="9" fill="#3b82f6"/>
+      <circle cx="107" cy="100" r="11" fill="#f59e0b"/>
+      <line x1="65" y1="63" x2="103" y2="90" stroke="#94a3b8"/><line x1="107" y1="63" x2="107" y2="89" stroke="#94a3b8"/><line x1="149" y1="63" x2="111" y2="90" stroke="#94a3b8"/>
+      <text x="107" y="124" text-anchor="middle" class="svg-muted" font-size="9">1 blocks -&gt; all block</text>
+
+      <rect x="222" y="10" width="195" height="120" rx="6" class="svg-card"/>
+      <text x="319" y="28" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">One-to-One</text>
+      <circle cx="277" cy="54" r="9" fill="#3b82f6"/><circle cx="319" cy="54" r="9" fill="#3b82f6"/><circle cx="361" cy="54" r="9" fill="#3b82f6"/>
+      <circle cx="277" cy="100" r="11" fill="#10b981"/><circle cx="319" cy="100" r="11" fill="#10b981"/><circle cx="361" cy="100" r="11" fill="#10b981"/>
+      <line x1="277" y1="63" x2="277" y2="89" stroke="#94a3b8"/><line x1="319" y1="63" x2="319" y2="89" stroke="#94a3b8"/><line x1="361" y1="63" x2="361" y2="89" stroke="#94a3b8"/>
+      <text x="319" y="124" text-anchor="middle" class="svg-muted" font-size="9">True parallel multicore</text>
+
+      <rect x="434" y="10" width="195" height="120" rx="6" class="svg-card"/>
+      <text x="531" y="28" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">Many-to-Many</text>
+      <circle cx="481" cy="54" r="9" fill="#3b82f6"/><circle cx="515" cy="54" r="9" fill="#3b82f6"/><circle cx="549" cy="54" r="9" fill="#3b82f6"/><circle cx="583" cy="54" r="9" fill="#3b82f6"/>
+      <circle cx="505" cy="100" r="11" fill="#f59e0b"/><circle cx="560" cy="100" r="11" fill="#f59e0b"/>
+      <line x1="481" y1="63" x2="501" y2="90" stroke="#94a3b8"/><line x1="515" y1="63" x2="508" y2="90" stroke="#94a3b8"/><line x1="549" y1="63" x2="556" y2="90" stroke="#94a3b8"/><line x1="583" y1="63" x2="564" y2="90" stroke="#94a3b8"/>
+      <text x="531" y="124" text-anchor="middle" class="svg-muted" font-size="9">Flexible kernel pool</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Thread Definition &amp; Advantages Over Processes</div>
+      <div class="hideable"><p class="paper-p">A <b>Thread</b> is a lightweight unit of CPU utilization within a process (own PC, registers, stack; shares code, data, and open files).</p>
+      <ul class="paper-ul"><li><b>Responsiveness:</b> UI stays active while background threads do I/O.</li><li><b>Resource Sharing &amp; Economy:</b> Threads share process memory without expensive IPC or PCB duplication.</li><li><b>Scalability:</b> Different threads run concurrently on multiple CPU cores.</li></ul></div>
+      <div class="paper-h">2. Multithreading Models &amp; Banking Justification</div>
+      <div class="hideable"><p class="paper-p"><b>Many-to-One:</b> Fast user switching, but one blocking syscall stalls all threads (poor for banking). <b>One-to-One:</b> Each user thread maps to a kernel thread; one thread doing DB I/O does not block others and utilizes multi-core CPUs — <b>most efficient for a banking server</b>. <b>Many-to-Many:</b> Multiplexes many user threads onto a smaller pool of kernel threads.</p></div>`
+  },
+  {
+    id:'t6', unit:2, qTag:'Q22b • 8M', freq:'Nov24 & May25',
+    title:'Critical-Section Problem & Peterson\'s Solution',
+    rubric:'Critical Section & Race Condition (1.5M) + 3 Requirements (2.5M) + Peterson\'s Code & Verification (4M)',
+    remember:[
+      'Always write the 3 mandatory requirements: (1) Mutual Exclusion, (2) Progress, (3) Bounded Waiting.',
+      'Peterson\'s Solution is restricted to 2 processes (P0 and P1) and uses TWO shared variables: flag[2] (intent) and turn (politeness!).',
+      'Order in entry section matters: flag[i] = true; turn = j; while (flag[j] && turn == j);'
+    ],
+    svgCap:'Entry -> Critical Section -> Exit -> Remainder Structure',
+    svg:`<svg viewBox="0 0 640 110">
+      <rect x="20" y="20" width="130" height="65" rx="6" fill="rgba(59,130,246,.16)" stroke="#3b82f6"/>
+      <text x="85" y="45" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">1. Entry Section</text>
+      <text x="85" y="65" text-anchor="middle" class="svg-muted" font-size="9">flag[i]=true; turn=j;</text>
+      <rect x="175" y="20" width="150" height="65" rx="6" fill="rgba(244,63,94,.2)" stroke="#f43f5e"/>
+      <text x="250" y="45" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">2. Critical Section</text>
+      <text x="250" y="65" text-anchor="middle" class="svg-muted" font-size="9">Only 1 process at a time</text>
+      <rect x="350" y="20" width="125" height="65" rx="6" fill="rgba(16,185,129,.18)" stroke="#10b981"/>
+      <text x="412" y="45" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">3. Exit Section</text>
+      <text x="412" y="65" text-anchor="middle" class="svg-muted" font-size="9">flag[i] = false;</text>
+      <rect x="500" y="20" width="120" height="65" rx="6" class="svg-card"/>
+      <text x="560" y="45" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">4. Remainder</text>
+      <text x="560" y="65" text-anchor="middle" class="svg-muted" font-size="9">Non-shared code</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Critical-Section Problem &amp; Three Requirements</div>
+      <div class="hideable"><p class="paper-p">When concurrent processes access shared data, a <b>race condition</b> can corrupt consistency. A valid solution to the Critical-Section Problem must satisfy:</p>
+      <ul class="paper-ul">
+        <li><b>Mutual Exclusion:</b> Only one process may execute in its critical section at any time.</li>
+        <li><b>Progress:</b> If no process is in the critical section, only processes not in their remainder section decide who enters next, without indefinite delay.</li>
+        <li><b>Bounded Waiting:</b> A limit exists on how many times other processes can enter after a process requests entry.</li>
+      </ul></div>
+      <div class="paper-h">2. Peterson's Solution (For 2 Processes Pi and Pj)</div>
+      <div class="hideable"><p class="paper-p">Uses shared <code>boolean flag[2] = {false, false}</code> (readiness) and <code>int turn</code> (whose turn it is):</p>
+      <pre style="background:var(--surface2);padding:10px;border-radius:6px;font-size:.8rem;overflow-x:auto">flag[i] = true;
+turn = j;
+while (flag[j] &amp;&amp; turn == j);   // busy wait
+/* --- CRITICAL SECTION --- */
+flag[i] = false;                // exit section</pre>
+      <p class="paper-p"><b>Why Mutual Exclusion holds:</b> Both Pi and Pj cannot pass the <code>while</code> loop together because <code>turn</code> can equal only <code>i</code> or <code>j</code>, never both.</p></div>`
+  },
+  {
+    id:'t7', unit:3, qTag:'Q23b • 8M', freq:'May25, Jul25, Nov25',
+    title:'Deadlock: 4 Necessary Conditions & Prevention / Avoidance / Detection',
+    rubric:'Definition (1M) + 4 Pillars SVG (1.5M) + 4 Conditions Explained (3M) + Breaking 1 Condition Evaluation (2.5M)',
+    remember:[
+      '4 Conditions: (1) Mutual Exclusion, (2) Hold & Wait, (3) No Preemption, (4) Circular Wait.',
+      'Key Nov 2025 Q23b question: "Is breaking 1 condition sufficient?" -> YES theoretically, because ALL 4 must hold simultaneously for deadlock; practically, breaking Mutual Exclusion is often impossible for printers/locks, and breaking Hold & Wait lowers utilization.'
+    ],
+    svgCap:'Break ANY ONE of the 4 pillars to prevent deadlock',
+    svg:`<svg viewBox="0 0 640 120">
+      <rect x="10" y="15" width="145" height="90" rx="6" class="svg-card"/>
+      <text x="82" y="38" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">1. Mutual Exclusion</text>
+      <text x="82" y="60" text-anchor="middle" class="svg-muted" font-size="9">Non-sharable resource</text>
+      <text x="82" y="85" text-anchor="middle" fill="#10b981" font-size="9">Break: Spooling</text>
+
+      <rect x="168" y="15" width="145" height="90" rx="6" class="svg-card"/>
+      <text x="240" y="38" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">2. Hold &amp; Wait</text>
+      <text x="240" y="60" text-anchor="middle" class="svg-muted" font-size="9">Hold 1, wait for more</text>
+      <text x="240" y="85" text-anchor="middle" fill="#10b981" font-size="9">Break: Request all at once</text>
+
+      <rect x="326" y="15" width="145" height="90" rx="6" class="svg-card"/>
+      <text x="398" y="38" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">3. No Preemption</text>
+      <text x="398" y="60" text-anchor="middle" class="svg-muted" font-size="9">Cannot forcibly take</text>
+      <text x="398" y="85" text-anchor="middle" fill="#10b981" font-size="9">Break: Release if denied</text>
+
+      <rect x="484" y="15" width="145" height="90" rx="6" class="svg-card"/>
+      <text x="556" y="38" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">4. Circular Wait</text>
+      <text x="556" y="60" text-anchor="middle" class="svg-muted" font-size="9">P1-&gt;P2-&gt;...-&gt;P1 cycle</text>
+      <text x="556" y="85" text-anchor="middle" fill="#10b981" font-size="9">Break: Linear numbering</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Four Necessary Conditions (Coffman Conditions)</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>Mutual Exclusion:</b> At least one resource is non-sharable (only 1 process uses it at a time, e.g., printer/mutex).</li>
+        <li><b>Hold and Wait:</b> A process holds at least one resource while waiting for additional resources held by others.</li>
+        <li><b>No Preemption:</b> Resources cannot be forcibly taken away; they must be released voluntarily.</li>
+        <li><b>Circular Wait:</b> A closed chain {P0, P1, ..., Pn} exists where Pi waits for a resource held by Pi+1.</li>
+      </ul></div>
+      <div class="paper-h">2. Prevention: Is Breaking One Condition Sufficient?</div>
+      <div class="hideable"><p class="paper-p"><b>Yes.</b> Because all four conditions must hold simultaneously for a deadlock, guaranteeing that even <b>one</b> condition never holds prevents deadlock. In practice, breaking <b>Circular Wait</b> (imposing a strict ascending numbering on all resource types) is the most practical method, whereas breaking Mutual Exclusion is impossible for locks and breaking Hold &amp; Wait causes low resource utilization and starvation.</p></div>`
+  },
+  {
+    id:'t8', unit:3, qTag:'Q23a • 8M', freq:'May23 & May25',
+    title:'Real-Time CPU Scheduling (Soft vs Hard, RMS & EDF, Challenges)',
+    rubric:'Soft vs Hard Real-Time (2M) + Challenges/Latencies (2M) + RMS vs EDF Table & Example (4M)',
+    remember:[
+      'Soft Real-Time: critical processes get priority, no deadline guarantee. Hard Real-Time: MUST finish before deadline or system fails.',
+      'RMS = Static priority (shorter period = higher priority). EDF = Dynamic priority (earliest deadline = highest priority).'
+    ],
+    svgCap:'Interrupt Latency + Dispatch Latency must be bounded in RTOS',
+    svg:`<svg viewBox="0 0 640 95">
+      <rect x="20" y="25" width="120" height="40" rx="4" fill="rgba(59,130,246,.2)" stroke="#3b82f6"/>
+      <text x="80" y="49" text-anchor="middle" class="svg-txt" font-size="10">Event Occurs</text>
+      <rect x="145" y="25" width="160" height="40" rx="4" fill="rgba(245,158,11,.2)" stroke="#f59e0b"/>
+      <text x="225" y="49" text-anchor="middle" class="svg-txt" font-size="10">Interrupt Latency</text>
+      <rect x="310" y="25" width="165" height="40" rx="4" fill="rgba(244,63,94,.2)" stroke="#f43f5e"/>
+      <text x="392" y="49" text-anchor="middle" class="svg-txt" font-size="10">Dispatch Latency</text>
+      <rect x="480" y="25" width="140" height="40" rx="4" fill="rgba(16,185,129,.2)" stroke="#10b981"/>
+      <text x="550" y="49" text-anchor="middle" class="svg-txt" font-size="10">RT Process Runs</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Soft vs Hard Real-Time &amp; Challenges</div>
+      <div class="hideable"><p class="paper-p"><b>Soft Real-Time</b> prioritizes critical tasks without strict deadline guarantees (e.g., video streaming). <b>Hard Real-Time</b> requires strict deadline adherence (e.g., airbag controller). Key challenges: minimizing <b>interrupt latency</b>, <b>dispatch latency</b> (preemptible kernel needed), and avoiding <b>priority inversion</b> (solved via priority inheritance).</p></div>
+      <div class="paper-h">2. Rate Monotonic (RMS) vs Earliest Deadline First (EDF)</div>
+      <div class="hideable"><div class="table-wrap"><table class="t-table">
+        <tr><th>Algorithm</th><th>Priority Assignment</th><th>CPU Utilization Bound</th></tr>
+        <tr><td><b>Rate Monotonic (RMS)</b></td><td><b>Static</b>: inverse of period (shorter period = higher priority)</td><td>N(2^(1/N) - 1) (~69% for large N)</td></tr>
+        <tr><td><b>Earliest Deadline First (EDF)</b></td><td><b>Dynamic</b>: closer deadline = higher priority</td><td>Theoretically up to <b>100%</b></td></tr>
+      </table></div></div>`
+  },
+  {
+    id:'t9', unit:4, qTag:'Q24b • 8M', freq:'4 of 6 papers (74%)',
+    title:'Paging vs Segmentation (incl. LDT/GDT & Contiguous vs Non-Contiguous)',
+    rubric:'Paging & Hardware SVG (2.5M) + Segmentation & LDT/GDT (2.5M) + 3-Way Comparison Table (3M)',
+    remember:[
+      'Paging uses fixed-size Pages/Frames (eliminates External Fragmentation; slight Internal Fragmentation on last page).',
+      'Segmentation uses variable-size logical units (code, stack, data) — user-visible, supports sharing/protection, suffers External Fragmentation.',
+      'LDT (Local Descriptor Table) = per-process private segments; GDT (Global Descriptor Table) = shared OS/kernel segments.'
+    ],
+    svgCap:'Paging Translation: Logical (p, d) -> Page Table -> Physical (f, d)',
+    svg:`<svg viewBox="0 0 640 120">
+      <rect x="20" y="35" width="75" height="40" rx="4" fill="rgba(59,130,246,.2)" stroke="#3b82f6"/>
+      <text x="57" y="59" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">p</text>
+      <rect x="95" y="35" width="75" height="40" rx="4" fill="rgba(16,185,129,.2)" stroke="#10b981"/>
+      <text x="132" y="59" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">d</text>
+      <text x="95" y="25" text-anchor="middle" class="svg-muted" font-size="9.5">Logical Address (CPU)</text>
+
+      <rect x="235" y="18" width="140" height="82" rx="6" class="svg-card"/>
+      <text x="305" y="38" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="700">Page Table</text>
+      <text x="305" y="60" text-anchor="middle" class="svg-txt" font-size="10">Page p -&gt; Frame f</text>
+      <text x="305" y="80" text-anchor="middle" class="svg-muted" font-size="9">+ valid/invalid bit</text>
+
+      <rect x="445" y="35" width="75" height="40" rx="4" fill="rgba(245,158,11,.2)" stroke="#f59e0b"/>
+      <text x="482" y="59" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">f</text>
+      <rect x="520" y="35" width="75" height="40" rx="4" fill="rgba(16,185,129,.2)" stroke="#10b981"/>
+      <text x="557" y="59" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">d</text>
+      <text x="520" y="25" text-anchor="middle" class="svg-muted" font-size="9.5">Physical Address (RAM)</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Paging vs Segmentation vs Contiguous Allocation</div>
+      <div class="hideable"><div class="table-wrap"><table class="t-table">
+        <tr><th>Feature</th><th>Contiguous</th><th>Paging</th><th>Segmentation</th></tr>
+        <tr><td>Block Size</td><td>Variable (whole process)</td><td>Fixed-size pages &amp; frames</td><td>Variable logical segments</td></tr>
+        <tr><td>Fragmentation</td><td>High External Frag</td><td>No External; slight Internal</td><td>External Frag possible</td></tr>
+        <tr><td>User View</td><td>1 linear block</td><td>Invisible to programmer</td><td>Matches code/stack/data</td></tr>
+        <tr><td>Address Format</td><td>Base + Limit check</td><td><code>(page p, offset d)</code></td><td><code>(segment s, offset d)</code></td></tr>
+      </table></div></div>
+      <div class="paper-h">2. Role of LDT &amp; GDT (Jul 2025 Q24b)</div>
+      <div class="hideable"><p class="paper-p">In Intel x86 segmentation, each 16-bit segment selector picks either the <b>GDT (Global Descriptor Table)</b> holding OS/shared segments or the <b>LDT (Local Descriptor Table)</b> holding a specific process's private code/data/stack segments — enabling clean isolation and efficient memory sharing.</p></div>`
+  },
+  {
+    id:'t10', unit:4, qTag:'Q27 • 5M', freq:'Nov24 Q16 & Nov25 Q27',
+    title:'Demand Paging, Thrashing & Belady\'s Anomaly',
+    rubric:'Demand Paging & Page Fault (2M) + Thrashing Curve SVG (1.5M) + Causes & 2 Fixes (1.5M)',
+    remember:[
+      'Thrashing: A process spends more time paging (swapping pages in/out) than executing instructions.',
+      'Working Set Model (Locality of Reference) & Page-Fault Frequency (PFF) prevent thrashing.',
+      'Belady\'s Anomaly occurs ONLY in FIFO (not in LRU or Optimal).'
+    ],
+    svgCap:'CPU Utilization drops sharply once Thrashing begins',
+    svg:`<svg viewBox="0 0 640 125">
+      <line x1="80" y1="100" x2="540" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="80" y1="100" x2="80" y2="15" stroke="#94a3b8" stroke-width="1.5"/>
+      <path d="M 80 98 Q 250 22 330 28 Q 390 36 510 95" fill="none" stroke="#10b981" stroke-width="2.5"/>
+      <line x1="355" y1="20" x2="355" y2="100" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="445" y="48" fill="#f43f5e" font-size="12" font-weight="700">Thrashing Zone</text>
+      <text x="310" y="117" text-anchor="middle" class="svg-muted" font-size="10">Degree of Multiprogramming -&gt;</text>
+      <text x="35" y="60" text-anchor="middle" class="svg-muted" font-size="10">CPU%</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Demand Paging &amp; Page Fault</div>
+      <div class="hideable"><p class="paper-p">In <b>Demand Paging</b> (lazy swapper), pages are loaded into RAM only when accessed. Accessing a page marked invalid triggers a <b>Page Fault</b> trap: OS finds a free frame (or evicts one), reads the page from disk swap space, updates the page table valid bit, and restarts the instruction.</p></div>
+      <div class="paper-h">2. Thrashing: Cause &amp; Solutions (Nov 2025 Q27)</div>
+      <div class="hideable"><p class="paper-p"><b>Cause:</b> Too many processes run concurrently, leaving each process with fewer frames than its active working set. Page faults surge, CPU utilization collapses, and the OS scheduler mistakenly admits even more processes. <b>Fixes:</b> (1) <b>Working-Set Model</b> (allocate frames >= working set size or suspend process), (2) <b>Page-Fault Frequency (PFF)</b> control.</p></div>`
+  },
+  {
+    id:'t11', unit:4, qTag:'Q24a • 8M', freq:'May23 & Jul25',
+    title:'File Access Methods & Disk Space Allocation Methods',
+    rubric:'3 File Access Methods (4M) + 3 Disk Allocation Methods Diagram & Pros/Cons (4M)',
+    remember:[
+      'File Access: (1) Sequential (tape/log, read next), (2) Direct/Relative (random jump to block N), (3) Indexed (index points to records).',
+      'Disk Allocation: Contiguous (fast, external frag), Linked (no external frag, slow random access / FAT), Indexed (index block holds pointers, supports direct access).'
+    ],
+    svgCap:'Contiguous vs Linked vs Indexed Disk Allocation',
+    svg:`<svg viewBox="0 0 640 115">
+      <rect x="15" y="15" width="190" height="85" rx="6" class="svg-card"/>
+      <text x="110" y="34" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">1. Contiguous</text>
+      <text x="110" y="56" text-anchor="middle" class="svg-txt" font-size="10">[Start=4, Len=3] -&gt; 4, 5, 6</text>
+      <text x="110" y="82" text-anchor="middle" class="svg-muted" font-size="9">Fastest, External Frag</text>
+
+      <rect x="225" y="15" width="190" height="85" rx="6" class="svg-card"/>
+      <text x="320" y="34" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">2. Linked (FAT)</text>
+      <text x="320" y="56" text-anchor="middle" class="svg-txt" font-size="10">Blk 4 -&gt; Blk 9 -&gt; Blk 2 -&gt; nil</text>
+      <text x="320" y="82" text-anchor="middle" class="svg-muted" font-size="9">No ext. frag, slow random</text>
+
+      <rect x="435" y="15" width="190" height="85" rx="6" class="svg-card"/>
+      <text x="530" y="34" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">3. Indexed (i-node)</text>
+      <text x="530" y="56" text-anchor="middle" class="svg-txt" font-size="10">Index[4, 9, 2, 11]</text>
+      <text x="530" y="82" text-anchor="middle" class="svg-muted" font-size="9">Direct access + no ext. frag</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. File Accessing Methods (Jul 2025 Q24a)</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>Sequential Access:</b> Information is processed record by record in order (<code>read next / write next</code>), ideal for compilers and logs.</li>
+        <li><b>Direct (Relative) Access:</b> File is viewed as numbered blocks allowing immediate random jumps (<code>read n / write n</code>), used by databases.</li>
+        <li><b>Indexed Access:</b> Maintains an index of keys and block pointers for fast binary-search lookup followed by direct block read.</li>
+      </ul></div>
+      <div class="paper-h">2. Disk Allocation Methods (May 2023 Q32b)</div>
+      <div class="hideable"><p class="paper-p"><b>Contiguous:</b> Each file occupies consecutive blocks (great sequential/direct speed, suffers external fragmentation and hard file growth). <b>Linked:</b> Each block points to the next (easy growth, zero external fragmentation, poor random access). <b>Indexed:</b> One index block stores all block pointers (fast direct access, small index-block overhead).</p></div>`
+  },
+  {
+    id:'t12', unit:5, qTag:'Q25a • 8M', freq:'4 of 6 papers (71%)',
+    title:'Access Matrix Model, ACL, Capability List & Principle of Least Privilege',
+    rubric:'Definition & Least Privilege (1.5M) + 3x3 Access Matrix SVG (2.5M) + Implementations (ACL vs Cap List) (2.5M) + Pros/Cons (1.5M)',
+    remember:[
+      'Rows = Domains (Subjects/Users); Columns = Objects (Files/Printers); Entry(i,j) = rights {read, write, execute, own}.',
+      'ACL = Column of Access Matrix (stored with object). Capability List = Row of Access Matrix (held by domain).',
+      'Main limitation: Full Global Table is huge and sparse; revoking rights in Capability Lists is tricky.'
+    ],
+    svgCap:'Draw this 3x3 Access Matrix + ACL / Capability labels',
+    svg:`<svg viewBox="0 0 640 160">
+      <rect x="130" y="20" width="110" height="30" class="svg-card"/><text x="185" y="39" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">File F1</text>
+      <rect x="240" y="20" width="110" height="30" class="svg-card"/><text x="295" y="39" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">File F2</text>
+      <rect x="350" y="20" width="110" height="30" class="svg-card"/><text x="405" y="39" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">Printer P1</text>
+
+      <rect x="20" y="50" width="110" height="32" class="svg-card"/><text x="75" y="70" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Domain D1</text>
+      <rect x="130" y="50" width="110" height="32" class="svg-card"/><text x="185" y="70" text-anchor="middle" class="svg-txt" font-size="10">read, write</text>
+      <rect x="240" y="50" width="110" height="32" class="svg-card"/><text x="295" y="70" text-anchor="middle" class="svg-muted" font-size="10">read</text>
+      <rect x="350" y="50" width="110" height="32" class="svg-card"/><text x="405" y="70" text-anchor="middle" class="svg-muted" font-size="10">-</text>
+
+      <rect x="20" y="82" width="110" height="32" class="svg-card"/><text x="75" y="102" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Domain D2</text>
+      <rect x="130" y="82" width="110" height="32" class="svg-card"/><text x="185" y="102" text-anchor="middle" class="svg-muted" font-size="10">-</text>
+      <rect x="240" y="82" width="110" height="32" class="svg-card"/><text x="295" y="102" text-anchor="middle" class="svg-txt" font-size="10">r, w, own</text>
+      <rect x="350" y="82" width="110" height="32" class="svg-card"/><text x="405" y="102" text-anchor="middle" class="svg-txt" font-size="10">print</text>
+
+      <rect x="20" y="114" width="110" height="32" class="svg-card"/><text x="75" y="134" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Domain D3</text>
+      <rect x="130" y="114" width="110" height="32" class="svg-card"/><text x="185" y="134" text-anchor="middle" class="svg-txt" font-size="10">execute</text>
+      <rect x="240" y="114" width="110" height="32" class="svg-card"/><text x="295" y="134" text-anchor="middle" class="svg-muted" font-size="10">-</text>
+      <rect x="350" y="114" width="110" height="32" class="svg-card"/><text x="405" y="134" text-anchor="middle" class="svg-txt" font-size="10">print</text>
+
+      <text x="475" y="65" fill="#f59e0b" font-size="10.5" font-weight="700">Row = Capability List</text>
+      <text x="475" y="82" class="svg-muted" font-size="9.5">(what D1 can access)</text>
+      <text x="475" y="112" fill="#3b82f6" font-size="10.5" font-weight="700">Column = ACL</text>
+      <text x="475" y="129" class="svg-muted" font-size="9.5">(who can access F1)</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Principle of Least Privilege &amp; Access Matrix</div>
+      <div class="hideable"><p class="paper-p">Protection ensures system resources are accessed only according to policy. Following the <b>Principle of Least Privilege</b>, each domain receives only the minimum rights required. An <b>Access Matrix</b> models protection where rows represent <b>Domains (subjects)</b>, columns represent <b>Objects (files/devices)</b>, and cell <code>Access(i, j)</code> defines allowed operations (<code>read, write, execute, own</code>).</p></div>
+      <div class="paper-h">2. Implementation &amp; Pros/Cons</div>
+      <div class="hideable"><ul class="paper-ul">
+        <li><b>Global Table:</b> List of <code>&lt;domain, object, rights&gt;</code> triples — simple, but huge and slow to search.</li>
+        <li><b>Access Control List (ACL — Column):</b> Each object stores who can access it. Easy revocation, harder to audit one user's total rights.</li>
+        <li><b>Capability List (Row):</b> Each domain holds unforgeable tokens for objects it can use. Fast runtime check, harder to revoke one object globally.</li>
+      </ul></div>`
+  },
+  {
+    id:'t13', unit:5, qTag:'Q25b • 8M', freq:'Nov24, May25, Nov25',
+    title:'Program Threats (Trojan, Trapdoor, Logic Bomb, Virus, Worm) & Exploits',
+    rubric:'Security vs Protection (1.5M) + 5 Threats Comparison Table with Exploits & Impact (5M) + Defenses (1.5M)',
+    remember:[
+      'Virus = needs a host file/program to attach and spread. Worm = standalone program, spreads automatically over network.',
+      'Trojan = disguised as legitimate software. Trapdoor = secret backdoor bypassing auth. Logic Bomb = waits for a trigger condition.',
+      'Defenses: Antivirus signature scanning, Application Proxy Firewalls, Least Privilege, Timely Patching.'
+    ],
+    svgCap:'5 Program Threats Cheat-Grid',
+    svg:`<svg viewBox="0 0 640 105">
+      <rect x="10" y="15" width="118" height="75" rx="6" class="svg-card"/>
+      <text x="69" y="36" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">Trojan Horse</text>
+      <text x="69" y="56" text-anchor="middle" class="svg-muted" font-size="9">Fake useful app</text>
+      <text x="69" y="72" text-anchor="middle" class="svg-muted" font-size="9">hides payload</text>
+
+      <rect x="136" y="15" width="118" height="75" rx="6" class="svg-card"/>
+      <text x="195" y="36" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="700">Trapdoor</text>
+      <text x="195" y="56" text-anchor="middle" class="svg-muted" font-size="9">Secret entry</text>
+      <text x="195" y="72" text-anchor="middle" class="svg-muted" font-size="9">bypasses login</text>
+
+      <rect x="262" y="15" width="118" height="75" rx="6" class="svg-card"/>
+      <text x="321" y="36" text-anchor="middle" fill="#3b82f6" font-size="10.5" font-weight="700">Logic Bomb</text>
+      <text x="321" y="56" text-anchor="middle" class="svg-muted" font-size="9">Triggers on</text>
+      <text x="321" y="72" text-anchor="middle" class="svg-muted" font-size="9">date / event</text>
+
+      <rect x="388" y="15" width="118" height="75" rx="6" class="svg-card"/>
+      <text x="447" y="36" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="700">Virus</text>
+      <text x="447" y="56" text-anchor="middle" class="svg-muted" font-size="9">Attaches to</text>
+      <text x="447" y="72" text-anchor="middle" class="svg-muted" font-size="9">host files</text>
+
+      <rect x="514" y="15" width="118" height="75" rx="6" class="svg-card"/>
+      <text x="573" y="36" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">Worm</text>
+      <text x="573" y="56" text-anchor="middle" class="svg-muted" font-size="9">Standalone,</text>
+      <text x="573" y="72" text-anchor="middle" class="svg-muted" font-size="9">network spread</text>
+    </svg>`,
+    body:`
+      <div class="paper-h">1. Five Major Program Threats (Nov 2024 &amp; Nov 2025 Q25b)</div>
+      <div class="hideable"><div class="table-wrap"><table class="t-table">
+        <tr><th>Threat</th><th>How It Exploits Vulnerabilities</th><th>System Impact</th></tr>
+        <tr><td><b>Trojan Horse</b></td><td>Disguised as a benign program; executes with the user's privileges once launched</td><td>Data theft, keylogging, unauthorized file deletion</td></tr>
+        <tr><td><b>Trapdoor (Backdoor)</b></td><td>Undocumented entry point left in code or compiler to bypass normal authentication</td><td>Silent unauthorized root/admin access</td></tr>
+        <tr><td><b>Logic Bomb</b></td><td>Dormant malicious code inside legitimate software waiting for a trigger (date/flag)</td><td>Sudden data wiping or service disruption</td></tr>
+        <tr><td><b>Virus</b></td><td>Code fragment that attaches itself to executable files or boot sectors and replicates when run</td><td>File corruption, system slowdown, boot failure</td></tr>
+        <tr><td><b>Worm</b></td><td>Standalone self-replicating process spawning copies across network vulnerabilities (e.g., Morris Worm)</td><td>Bandwidth exhaustion, network-wide denial of service</td></tr>
+      </table></div></div>
+      <div class="paper-h">2. Security Classifications &amp; Defenses</div>
+      <div class="hideable"><p class="paper-p">Computer security protects <b>Confidentiality, Integrity, and Availability (CIA)</b> across Physical, Human, OS, and Network layers using <b>User Authentication</b>, <b>Least Privilege</b>, <b>Virus Signature Scanning</b>, and <b>Application Proxy Firewalls</b>.</p></div>`
+  }
+];
+
+var unitFilter = '', selectedId = 't1', headingsOnly = false;
+
+function getMemCount(){
+  return TOPPER_DATA.filter(function(t){return localStorage.getItem('os_topper_'+t.id)==='1';}).length;
+}
+
+function renderList(){
+  var kw = document.getElementById('topper-search').value.toLowerCase().trim();
+  var filtered = TOPPER_DATA.filter(function(t){
+    if(unitFilter && String(t.unit)!==unitFilter) return false;
+    if(kw && !(t.title+' '+t.body+' '+t.remember.join(' ')).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  var listEl = document.getElementById('q-list');
+  listEl.innerHTML = '';
+  if(filtered.length && !filtered.some(function(x){return x.id===selectedId;})) selectedId = filtered[0].id;
+
+  filtered.forEach(function(t){
+    var mem = localStorage.getItem('os_topper_'+t.id)==='1';
+    var div = document.createElement('div');
+    div.className = 'q-item' + (t.id===selectedId?' selected':'') + (mem?' memorized':'');
+    div.innerHTML =
+      '<div class="q-item-top">'+
+        '<span class="badge u'+t.unit+'">U'+t.unit+' &bull; '+t.qTag+'</span>'+
+        '<span class="badge badge-muted">'+(mem?'Memorized':t.freq.split(' ')[0]+' PYQ')+'</span>'+
+      '</div>'+
+      '<div class="q-item-title">'+t.title+'</div>';
+    div.onclick = function(){selectedId = t.id; renderList(); renderSheet();};
+    listEl.appendChild(div);
+  });
+  document.getElementById('mem-count').textContent = getMemCount() + ' / ' + TOPPER_DATA.length;
+}
+
+function renderSheet(){
+  var t = TOPPER_DATA.find(function(x){return x.id===selectedId;}) || TOPPER_DATA[0];
+  var mem = localStorage.getItem('os_topper_'+t.id)==='1';
+  var sheet = document.getElementById('answer-sheet');
+  sheet.className = 'sheet' + (headingsOnly?' body-hidden':'');
+  sheet.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">'+
+      '<div>'+
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+          '<span class="badge u'+t.unit+'">Unit '+t.unit+'</span>'+
+          '<span class="badge badge-muted">'+t.qTag+'</span>'+
+          '<span class="badge badge-muted">'+t.freq+'</span>'+
+        '</div>'+
+        '<h2 style="font-size:1.15rem;line-height:1.35">'+t.title+'</h2>'+
+      '</div>'+
+      '<label style="display:inline-flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer;background:var(--surface2);padding:6px 10px;border-radius:8px;border:1px solid var(--border)">'+
+        '<input type="checkbox" id="chk-mem" '+(mem?'checked':'')+' style="width:16px;height:16px;accent-color:var(--emerald)"/> Memorized'+
+      '</label>'+
+    '</div>'+
+    '<div class="rubric-box"><b>Paper Presentation Blueprint (Full Marks):</b> '+t.rubric+'</div>'+
+    '<div class="svg-box">'+t.svg+'<div class="svg-cap">'+t.svgCap+'</div></div>'+
+    '<div class="self-hint">Headings-Only Self-Test is ON — try speaking/writing each section below before turning it off!</div>'+
+    '<div class="paper-body">'+t.body+'</div>'+
+    '<div class="memory-box"><b>Key Things to Remember (Don\'t Lose Marks):</b><ul>'+
+      t.remember.map(function(r){return '<li>'+r+'</li>';}).join('')+
+    '</ul></div>';
+
+  document.getElementById('chk-mem').onchange = function(){
+    localStorage.setItem('os_topper_'+t.id, this.checked?'1':'0');
+    renderList();
+  };
+}
+
+document.querySelectorAll('[data-u]').forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll('[data-u]').forEach(function(b){b.classList.remove('btn-active');});
+    this.classList.add('btn-active');
+    unitFilter = this.dataset.u;
+    renderList(); renderSheet();
+  };
+});
+document.getElementById('topper-search').addEventListener('input', function(){renderList();renderSheet();});
+document.getElementById('btn-headings-only').onclick = function(){
+  headingsOnly = !headingsOnly;
+  this.classList.toggle('btn-active', headingsOnly);
+  this.textContent = headingsOnly ? 'Show Full Answers' : 'Headings-Only Self-Test';
+  renderSheet();
+};
+
+renderList();
+renderSheet();
+</script>
+</body>
+</html>
