@@ -254,6 +254,38 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
   </div>
 
   <div class="section-hdr">
+    <h2>High-to-Low Priority Topic Matrix &amp; Exam Plan Drafter</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <select id="matrix-type-filter" class="ctrl" style="padding:4px 8px;font-size:.78rem">
+        <option value="">All Types</option>
+        <option value="Problem">Problem / Numerical</option>
+        <option value="Theory">Theory</option>
+      </select>
+      <button class="btn-sm" id="draft-pass">Draft: Safe Pass (3h)</button>
+      <button class="btn-sm" id="draft-aplus">Draft: A+ (5.5h)</button>
+      <button class="btn-sm btn-primary" id="draft-ograde">Draft: O-Grade (7h)</button>
+    </div>
+  </div>
+  <div class="card" style="padding:12px;margin-bottom:16px">
+    <div class="table-wrap" style="margin-top:0">
+      <table class="data-table" id="priority-matrix-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Topic</th>
+            <th>Exam Part</th>
+            <th>Type</th>
+            <th>PYQ Freq</th>
+            <th>Curve &amp; Time</th>
+            <th>Draft Action</th>
+          </tr>
+        </thead>
+        <tbody id="priority-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-hdr">
     <h2>Priority List (Recommended Core Path — Easiest High-Marks First)</h2>
     <span id="prio-summary">Uncheck "Include" to skip any block</span>
   </div>
@@ -708,7 +740,69 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     document.querySelectorAll('.done-chk').forEach(function(cb){
       cb.onchange=function(){localStorage.setItem('plan_done_'+this.dataset.id,this.checked?'1':'0');renderPlan();};
     });
+    renderPriorityMatrix(pace);
   }
+
+  var TOPIC_MATRIX = [
+    {rank:1, planId:'plan-q27', name:'Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK)', unit:4, part:'Part C Q27 (15M) / Part B Q24 (8M)', type:'Problem', freq:'6 of 6 (98%)', curve:'Easy', mins:30},
+    {rank:2, planId:'plan-q27', name:'Page Replacement (FIFO/LRU/Optimal) + Thrashing', unit:4, part:'Part C Q27 (15M) / Part B Q24 (8M)', type:'Problem', freq:'4 of 6 (57%)', curve:'Easy', mins:30},
+    {rank:3, planId:'plan-q25', name:'Access Matrix, Protection Domain & ACL', unit:5, part:'Part B Q25a (8M)', type:'Theory', freq:'4 of 6 (71%)', curve:'Easy', mins:20},
+    {rank:4, planId:'plan-q25', name:'Program Threats (Trojan, Trapdoor, Logic Bomb, Virus, Worm)', unit:5, part:'Part B Q25b (8M)', type:'Theory', freq:'3 of 6 (52%)', curve:'Easy', mins:15},
+    {rank:5, planId:'plan-q21', name:'OS Services, System Calls (5 types) & Booting', unit:1, part:'Part B Q21a (8M)', type:'Theory', freq:'4 of 6 (82%)', curve:'Easy', mins:25},
+    {rank:6, planId:'plan-q21', name:'OS Structures (Monolithic, Layered, Microkernel)', unit:1, part:'Part B Q21b (8M)', type:'Theory', freq:'3 of 6 (43%)', curve:'Easy', mins:20},
+    {rank:7, planId:'plan-q22', name:'5-State Process Diagram, PCB & Context Switch', unit:2, part:'Part B Q22a (8M)', type:'Theory', freq:'5 of 6 (82%)', curve:'Medium', mins:25},
+    {rank:8, planId:'plan-q22', name:'Critical Section, Peterson\'s Solution & Multithreading', unit:2, part:'Part B Q22b (8M)', type:'Theory', freq:'3 of 6 (49%)', curve:'Medium', mins:25},
+    {rank:9, planId:'plan-q24', name:'Memory Allocation (First Fit, Best Fit, Worst Fit)', unit:4, part:'Part B Q24a (8M)', type:'Problem', freq:'3 of 6 (43%)', curve:'Medium', mins:25},
+    {rank:10, planId:'plan-q24', name:'Paging & Segmentation (incl. LDT/GDT)', unit:4, part:'Part B Q24b (8M)', type:'Theory', freq:'4 of 6 (74%)', curve:'Medium', mins:20},
+    {rank:11, planId:'plan-q23', name:'CPU Scheduling (FCFS, SJF, Priority, Round Robin)', unit:3, part:'Part B Q23a (8M) / Part C Q26 (15M)', type:'Problem', freq:'5 of 6 (76%)', curve:'Medium', mins:35},
+    {rank:12, planId:'plan-q23', name:'Deadlock 4 Necessary Conditions & Prevention/Avoidance', unit:3, part:'Part B Q23b (8M)', type:'Theory', freq:'3 of 6 (66%)', curve:'Easy', mins:20},
+    {rank:13, planId:'plan-mcq', name:'All 80 Part A MCQs (4 per Unit, 21CSC202J)', unit:0, part:'Part A Q1-Q20 (20M)', type:'Theory', freq:'Every Paper', curve:'Easy', mins:45},
+    {rank:14, planId:'plan-bankers', name:'Banker\'s Algorithm (Need Matrix, Safe Sequence, Request)', unit:3, part:'Part C Q26 (15M) — Optional Backup', type:'Problem', freq:'3 of 6 (49%)', curve:'Hard', mins:35},
+    {rank:15, planId:'plan-rag', name:'Resource Allocation Graph (RAG) Deadlock Detection', unit:3, part:'Part C Q26 (15M) — Optional Backup', type:'Problem', freq:'1 of 6 (31%)', curve:'Medium', mins:25},
+    {rank:16, planId:'plan-rtos', name:'Real-Time Scheduling (RMS/EDF) & Dining Philosophers', unit:3, part:'Part B Q23a (8M) — Optional', type:'Theory', freq:'2 of 6 (33%)', curve:'Hard', mins:25}
+  ];
+
+  function renderPriorityMatrix(pace){
+    var body=document.getElementById('priority-matrix-body');
+    var tf=document.getElementById('matrix-type-filter').value;
+    if(!body) return;
+    body.innerHTML='';
+    TOPIC_MATRIX.filter(function(r){return !tf || r.type===tf;}).forEach(function(r){
+      var planItem=D.studyPlan.find(function(x){return x.id===r.planId;});
+      var inc=planItem ? isIncluded(planItem) : true;
+      var adjMin=Math.max(10, Math.round(r.mins*pace));
+      var curveCls=r.curve==='Easy'?'curve-easy':r.curve==='Medium'?'curve-medium':'curve-hard';
+      var typeCls=r.type==='Problem'?'u4':'u1';
+      var tr=document.createElement('tr');
+      tr.innerHTML=
+        '<td><b>#'+r.rank+'</b></td>'+
+        '<td><span class="badge u'+r.unit+'">'+(r.unit?'U'+r.unit:'ALL')+'</span> '+r.name+'</td>'+
+        '<td>'+r.part+'</td>'+
+        '<td><span class="badge '+typeCls+'">'+r.type+'</span></td>'+
+        '<td>'+r.freq+'</td>'+
+        '<td><span class="badge '+curveCls+'">'+r.curve+'</span> <b>'+adjMin+'m</b></td>'+
+        '<td><button class="btn-sm '+(inc?'btn-primary':'')+'" data-toggle-plan="'+r.planId+'">'+(inc?'In My Plan':'+ Add')+'</button></td>';
+      body.appendChild(tr);
+    });
+    body.querySelectorAll('[data-toggle-plan]').forEach(function(btn){
+      btn.onclick=function(){
+        var pid=this.dataset.togglePlan;
+        var item=D.studyPlan.find(function(x){return x.id===pid;});
+        var cur=isIncluded(item);
+        localStorage.setItem('plan_inc_'+pid, cur?'0':'1');
+        renderPlan();
+      };
+    });
+  }
+
+  function applyDraft(ids){
+    D.studyPlan.forEach(function(i){localStorage.setItem('plan_inc_'+i.id, ids.includes(i.id)?'1':'0');});
+    renderPlan();
+  }
+  document.getElementById('matrix-type-filter').addEventListener('change', renderPlan);
+  document.getElementById('draft-pass').onclick=function(){applyDraft(['plan-q27','plan-q25','plan-q21','plan-mcq']);};
+  document.getElementById('draft-aplus').onclick=function(){applyDraft(['plan-q27','plan-q25','plan-q21','plan-q22','plan-q24','plan-q23','plan-mcq']);};
+  document.getElementById('draft-ograde').onclick=function(){applyDraft(D.studyPlan.map(function(i){return i.id;}));};
 
   startInput.addEventListener('change',function(){localStorage.setItem('os_plan_start',this.value);renderPlan();});
   paceSel.addEventListener('change',function(){localStorage.setItem('os_plan_pace',this.value);renderPlan();});
