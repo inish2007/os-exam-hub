@@ -189,8 +189,11 @@ svg{display:block}
     <div id="disk-presets"></div>
   </div>
   <div class="ctrl-row">
-    <button class="btn" onclick="runDisk()">▶ Run</button>
-    <button class="btn btn-outline" onclick="toggleExam('disk-exam')"> Exam View</button>
+    <button class="btn" onclick="diskStepMode(999)">Run / Final Step</button>
+    <button class="btn btn-outline btn-sm" onclick="diskStepMode(0)">Reset</button>
+    <button class="btn btn-outline btn-sm" onclick="diskStepMode(-1)">Prev Step</button>
+    <button class="btn btn-outline btn-sm" onclick="diskStepMode(1)">Next Step</button>
+    <button class="btn btn-outline" onclick="toggleExam('disk-exam')">Exam View</button>
     <span id="disk-result" style="color:var(--amber);font-weight:700;font-size:1rem"></span>
   </div>
   <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="disk-narr">Select an algorithm and click Run.</div></div>
@@ -244,8 +247,11 @@ svg{display:block}
     <div id="page-presets"></div>
   </div>
   <div class="ctrl-row">
-    <button class="btn" onclick="runPage()">▶ Run</button>
-    <button class="btn btn-outline" onclick="toggleExam('page-exam')"> Exam View</button>
+    <button class="btn" onclick="pageStepMode(999)">Run / Final Step</button>
+    <button class="btn btn-outline btn-sm" onclick="pageStepMode(0)">Reset</button>
+    <button class="btn btn-outline btn-sm" onclick="pageStepMode(-1)">Prev Step</button>
+    <button class="btn btn-outline btn-sm" onclick="pageStepMode(1)">Next Step</button>
+    <button class="btn btn-outline" onclick="toggleExam('page-exam')">Exam View</button>
     <span id="page-result" style="font-size:1rem;font-weight:700;color:var(--amber)"></span>
   </div>
   <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="page-narr">Configure and click Run.</div></div>
@@ -598,6 +604,13 @@ function loadPresets(){
 }
 
 // ===== DISK SCHEDULING =====
+let diskStepIdx = 999;
+function diskStepMode(delta){
+  if(delta===0) diskStepIdx=0;
+  else if(delta===999) diskStepIdx=999;
+  else diskStepIdx=Math.max(0,diskStepIdx+delta);
+  runDisk();
+}
 function runDisk(){
   const algo=$('disk-algo').value;
   const head=parseInt($('disk-head').value);
@@ -641,14 +654,18 @@ function runDisk(){
     left.forEach(c=>{if(c===cur)return;total+=Math.abs(cur-c);steps.push(`→ ${c} (dist=${Math.abs(cur-c)})`);cur=c;seq.push(c);});
   }
 
-  $('disk-result').textContent=`Total Seek: ${total} cylinders`;
-  $('disk-narr').textContent=steps.join('\n');
-  drawDiskSVG(seq,maxC);
+  diskStepIdx = Math.min(diskStepIdx, seq.length - 1);
+  const visSeq = seq.slice(0, diskStepIdx + 1);
+  let visTotal = 0;
+  for(let i=1;i<visSeq.length;i++) visTotal += Math.abs(visSeq[i]-visSeq[i-1]);
+  $('disk-result').textContent=`Step ${diskStepIdx}/${seq.length-1} | Seek: ${visTotal} cylinders (Final: ${total})`;
+  $('disk-narr').textContent=steps.slice(0, diskStepIdx + 1).join('\n');
+  drawDiskSVG(visSeq,maxC);
 
   // table
   let tableHTML='<table class="sim-table"><tr><th>Move #</th><th>From</th><th>To</th><th>Distance</th><th>Running Total</th></tr>';
   let run=0;
-  for(let i=1;i<seq.length;i++){const d=Math.abs(seq[i]-seq[i-1]);run+=d;tableHTML+=`<tr><td>${i}</td><td>${seq[i-1]}</td><td>${seq[i]}</td><td>${d}</td><td>${run}</td></tr>`;}
+  for(let i=1;i<visSeq.length;i++){const d=Math.abs(visSeq[i]-visSeq[i-1]);run+=d;tableHTML+=`<tr><td>${i}</td><td>${visSeq[i-1]}</td><td>${visSeq[i]}</td><td>${d}</td><td>${run}</td></tr>`;}
   tableHTML+='</table>';
   $('disk-table-wrap').innerHTML=tableHTML;
 
@@ -712,7 +729,7 @@ function renderCPUTable(){
       <td><input type="number" value="${p.at}" onchange="cpuProcesses[${i}].at=+this.value" style="width:60px;padding:3px"/></td>
       <td><input type="number" value="${p.bt}" onchange="cpuProcesses[${i}].bt=+this.value" style="width:60px;padding:3px"/></td>
       <td><input type="number" value="${p.priority}" onchange="cpuProcesses[${i}].priority=+this.value" style="width:60px;padding:3px"/></td>
-      <td><button class="btn btn-rose btn-sm" onclick="cpuProcesses.splice(${i},1);renderCPUTable()"></button></td></tr>`;
+      <td><button class="btn btn-rose btn-sm" onclick="cpuProcesses.splice(${i},1);renderCPUTable()">Del</button></td></tr>`;
   });
   html+='</table>';
   $('cpu-proc-table').innerHTML=html;
@@ -840,6 +857,13 @@ function drawGantt(gantt){
 }
 
 // ===== PAGE REPLACEMENT =====
+let pageStepIdx = 999;
+function pageStepMode(delta){
+  if(delta===0) pageStepIdx=1;
+  else if(delta===999) pageStepIdx=999;
+  else pageStepIdx=Math.max(1,pageStepIdx+delta);
+  runPage();
+}
 function runPage(){
   const algo=$('page-algo').value;
   const frames=parseInt($('page-frames').value)||3;
@@ -881,20 +905,24 @@ function runPage(){
     }
     steps.push({page,frames:[...frameState],fault});
   }
-  $('page-narr').textContent=narr.join('\n');
-  $('page-result').textContent=`Page Faults: ${faults}  |  Hits: ${hits}  |  Fault Rate: ${(faults/refStr.length*100).toFixed(1)}%`;
+  pageStepIdx = Math.min(pageStepIdx, steps.length);
+  const visSteps = steps.slice(0, pageStepIdx);
+  const visFaults = visSteps.filter(s=>s.fault).length;
+  const visHits = visSteps.length - visFaults;
+  $('page-narr').textContent=narr.slice(0, pageStepIdx).join('\n');
+  $('page-result').textContent=`Step ${pageStepIdx}/${steps.length} | Faults: ${visFaults} | Hits: ${visHits} | Rate: ${(visFaults/(visSteps.length||1)*100).toFixed(1)}%`;
 
   // render grid
   let html=`<table class="sim-table"><tr><th>Frame</th>`;
-  refStr.forEach((p,i)=>html+=`<th style="color:${steps[i].fault?'var(--rose)':'var(--emerald)'};">${p}</th>`);
+  refStr.slice(0, pageStepIdx).forEach((p,i)=>html+=`<th style="color:${visSteps[i].fault?'var(--rose)':'var(--emerald)'};">${p}</th>`);
   html+='</tr>';
   for(let f=0;f<frames;f++){
     html+='<tr><td>'+f+'</td>';
-    steps.forEach(s=>{html+=`<td>${s.frames[f]!==undefined?s.frames[f]:''}</td>`;});
+    visSteps.forEach(s=>{html+=`<td>${s.frames[f]!==undefined?s.frames[f]:''}</td>`;});
     html+='</tr>';
   }
   html+='<tr><td><b>Result</b></td>';
-  steps.forEach(s=>{html+=`<td class="${s.fault?'fault':'hit'}">${s.fault?'F':'H'}</td>`;});
+  visSteps.forEach(s=>{html+=`<td class="${s.fault?'fault':'hit'}">${s.fault?'F':'H'}</td>`;});
   html+='</tr></table>';
   $('page-grid').innerHTML=html;
 
@@ -1040,6 +1068,12 @@ function runBankers(){
 
 // ===== INIT =====
 loadPresets();
+diskStepMode(999);
+pageStepMode(999);
+runCPU();
+runMem();
+calcAddr();
+runBankers();
 </script>
 </body>
 </html>

@@ -3045,7 +3045,7 @@ window.OSData = {
       "url": "https://www.youtube.com/watch?v=6reB713n2Co&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=3",
       "title": "System Calls in Tamil",
       "length": "8:35",
-      "why": "4/6 papers; every MCQ set"
+      "why": "4/6 papers; MCQs every paper"
     },
     {
       "unit": 1,
@@ -3053,9 +3053,9 @@ window.OSData = {
       "channel": "4G",
       "num": "#1",
       "url": "https://www.youtube.com/watch?v=bZyszKmgz2c&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=1",
-      "title": "Structure of OS",
+      "title": "Structure of Operating Systems (Monolithic/Layered/Microkernel)",
       "length": "7:34",
-      "why": "3/6 papers – Q21b"
+      "why": "3/6 papers - Q21b"
     },
     {
       "unit": 1,
@@ -3063,9 +3063,29 @@ window.OSData = {
       "channel": "4G",
       "num": "#4",
       "url": "https://www.youtube.com/watch?v=KO4y7cXLmfw&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=4",
-      "title": "Evolution of OS",
+      "title": "Evolution of Operating Systems",
       "length": "7:19",
       "why": "Batch/Time-sharing MCQs"
+    },
+    {
+      "unit": 1,
+      "priority": "IF TIME",
+      "channel": "4G",
+      "num": "#2",
+      "url": "https://www.youtube.com/watch?v=Hs-xTO4K9oM&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=2",
+      "title": "System Programs in Tamil",
+      "length": "3:42",
+      "why": "Quick recap for OS services"
+    },
+    {
+      "unit": 1,
+      "priority": "SKIP",
+      "channel": "4G",
+      "num": "#18-20",
+      "url": "",
+      "title": "Virtual Machines, Hypervisors & Mobile OS",
+      "length": "27:46",
+      "why": "0 long Qs in 21CSC202J"
     },
     {
       "unit": 2,
@@ -3073,9 +3093,9 @@ window.OSData = {
       "channel": "Neso",
       "num": "#18",
       "url": "https://www.youtube.com/watch?v=4s2MKuVYKV8&list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O&index=18",
-      "title": "Process Control Block",
+      "title": "Process Control Block (PCB)",
       "length": "7:02",
-      "why": "5/6 papers – 82%"
+      "why": "5/6 papers - 82% prediction"
     },
     {
       "unit": 2,
@@ -3093,7 +3113,7 @@ window.OSData = {
       "channel": "4G",
       "num": "#6",
       "url": "https://www.youtube.com/watch?v=vh3lVYIBafw&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=6",
-      "title": "Thread & Multithreading",
+      "title": "Thread & Multithreading Models",
       "length": "7:25",
       "why": "Nov25 Q22b"
     },
@@ -3108,14 +3128,34 @@ window.OSData = {
       "why": "May23/Nov24/May25 Q22b"
     },
     {
+      "unit": 2,
+      "priority": "IF TIME",
+      "channel": "GS",
+      "num": "#28",
+      "url": "https://www.youtube.com/watch?v=qMQsd7Iy5jo&list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p&index=28",
+      "title": "Critical Section Problem",
+      "length": "25:36",
+      "why": "Core theory - Nov24 Q22a"
+    },
+    {
+      "unit": 2,
+      "priority": "SKIP",
+      "channel": "4G",
+      "num": "#12",
+      "url": "",
+      "title": "Dining Philosophers / Classic Sync",
+      "length": "14:21",
+      "why": "0 long Qs in 21CSC202J"
+    },
+    {
       "unit": 3,
       "priority": "MUST",
       "channel": "4G",
       "num": "#21",
       "url": "https://www.youtube.com/watch?v=5dL33_KNack&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=21",
-      "title": "CPU Scheduling Part 1",
+      "title": "CPU Scheduling Problems (Part 1)",
       "length": "13:07",
-      "why": "5/6 papers"
+      "why": "5/6 papers - 8M or 15M"
     },
     {
       "unit": 3,
@@ -3123,9 +3163,9 @@ window.OSData = {
       "channel": "4G",
       "num": "#23",
       "url": "https://www.youtube.com/watch?v=bShcaMzs0FU&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=23",
-      "title": "CPU Scheduling Part 2",
+      "title": "CPU Scheduling Problems (Part 2)",
       "length": "12:32",
-      "why": "SJF/RR Gantt charts"
+      "why": "SJF/Priority/RR Gantt + WT/TAT"
     },
     {
       "unit": 3,
@@ -3133,7 +3173,7 @@ window.OSData = {
       "channel": "4G",
       "num": "#5",
       "url": "https://www.youtube.com/watch?v=Uk88KGy8xxs&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=5",
-      "title": "Deadlock Prevention/Avoidance",
+      "title": "Deadlock Prevention, Avoidance & Recovery",
       "length": "13:39",
       "why": "May25/Jul25/Nov25 Q23b"
     },
@@ -3143,9 +3183,29 @@ window.OSData = {
       "channel": "4G",
       "num": "#7",
       "url": "https://www.youtube.com/watch?v=RQnsMwZeOVU&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=7",
-      "title": "Banker's Algorithm",
+      "title": "Banker's Algorithm in Tamil",
       "length": "20:29",
       "why": "15M Part C (Optional backup)"
+    },
+    {
+      "unit": 3,
+      "priority": "IF TIME",
+      "channel": "GS",
+      "num": "#6",
+      "url": "https://www.youtube.com/watch?v=2dJdHMpCLIg&list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p&index=6",
+      "title": "Process States & Schedulers",
+      "length": "20:54",
+      "why": "Scheduler MCQs Q9-Q12"
+    },
+    {
+      "unit": 3,
+      "priority": "SKIP",
+      "channel": "Extra",
+      "num": "--",
+      "url": "",
+      "title": "RMS / EDF Real-Time Deep Dive",
+      "length": "20:00",
+      "why": "Covered by Deadlock OR"
     },
     {
       "unit": 4,
@@ -3153,9 +3213,9 @@ window.OSData = {
       "channel": "4G",
       "num": "#13",
       "url": "https://www.youtube.com/watch?v=MSyFZmxIqcQ&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=13",
-      "title": "Disk Scheduling (All 6 Algos)",
+      "title": "Disk Scheduling (All 6 Algorithms)",
       "length": "15:34",
-      "why": "6/6 papers – 98% – 15M Part C"
+      "why": "6/6 papers - 98% - 15M Part C"
     },
     {
       "unit": 4,
@@ -3163,9 +3223,9 @@ window.OSData = {
       "channel": "4G",
       "num": "#8",
       "url": "https://www.youtube.com/watch?v=1YcPlLssNsQ&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=8",
-      "title": "Page Replacement FIFO/LRU/Optimal",
+      "title": "Page Replacement: FIFO, LRU, Optimal",
       "length": "10:17",
-      "why": "4/6 papers"
+      "why": "4/6 papers - Nov24 Q24b, Nov25 Q27"
     },
     {
       "unit": 4,
@@ -3175,7 +3235,7 @@ window.OSData = {
       "url": "https://www.youtube.com/watch?v=GQVVxPzBHyU&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=9",
       "title": "Paging & Segmentation",
       "length": "8:41",
-      "why": "4/6 papers"
+      "why": "4/6 papers - May25/Jul25/Nov25"
     },
     {
       "unit": 4,
@@ -3183,9 +3243,9 @@ window.OSData = {
       "channel": "4G",
       "num": "#10",
       "url": "https://www.youtube.com/watch?v=Tnqi1cyARjs&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=10",
-      "title": "First/Best/Worst Fit",
+      "title": "First Fit, Best Fit, Worst Fit",
       "length": "12:42",
-      "why": "3/6 papers + MCQs"
+      "why": "3/6 papers + Nov25 MCQ"
     },
     {
       "unit": 4,
@@ -3193,9 +3253,49 @@ window.OSData = {
       "channel": "GS",
       "num": "#61",
       "url": "https://www.youtube.com/watch?v=IyWaK8pbN6A&list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p&index=61",
-      "title": "Thrashing",
+      "title": "What is Thrashing",
       "length": "8:34",
-      "why": "Nov25 Q27 + MCQs"
+      "why": "5M Nov25 Q27 + MCQs"
+    },
+    {
+      "unit": 4,
+      "priority": "IF TIME",
+      "channel": "4G",
+      "num": "#11",
+      "url": "https://www.youtube.com/watch?v=rYq2a7-fR6I&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=11",
+      "title": "Logical & Physical Address Problem",
+      "length": "6:41",
+      "why": "Address/page table size MCQs"
+    },
+    {
+      "unit": 4,
+      "priority": "IF TIME",
+      "channel": "4G",
+      "num": "#15",
+      "url": "https://www.youtube.com/watch?v=ywcizXNJn3U&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=15",
+      "title": "File Access Methods",
+      "length": "5:10",
+      "why": "Jul25 Q24a"
+    },
+    {
+      "unit": 4,
+      "priority": "IF TIME",
+      "channel": "4G",
+      "num": "#16",
+      "url": "https://www.youtube.com/watch?v=s2KfaG-DRZA&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=16",
+      "title": "Disk Allocation Methods",
+      "length": "7:14",
+      "why": "May23 Q32b"
+    },
+    {
+      "unit": 4,
+      "priority": "SKIP",
+      "channel": "4G",
+      "num": "#14,17",
+      "url": "",
+      "title": "Kernel I/O Subsystem & Directory Types",
+      "length": "16:30",
+      "why": "Rarely tested in 21CSC202J"
     },
     {
       "unit": 5,
@@ -3203,60 +3303,105 @@ window.OSData = {
       "channel": "GS",
       "num": "#89",
       "url": "https://www.youtube.com/watch?v=DKb7KhfoZmU&list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p&index=89",
-      "title": "Protection & Security in OS",
+      "title": "Protection & Security (Access Matrix, Threats)",
       "length": "20:54",
-      "why": "100% of Q25 – 4/6 papers"
+      "why": "Covers 100% of Q25 - 4/6 papers"
+    },
+    {
+      "unit": 5,
+      "priority": "IF TIME",
+      "channel": "4G",
+      "num": "#22",
+      "url": "https://www.youtube.com/watch?v=ASGjogz5iEk&list=PLOmHrZkA584-HBeH4mr_q-yto_8GBkN4T&index=22",
+      "title": "OS Important Questions Overview",
+      "length": "9:18",
+      "why": "Final checklist"
     }
   ],
   "formulas": [
     {
+      "unit": 1,
+      "id": "amdahl",
+      "name": "Amdahl's Law (Parallel Speedup)",
+      "formula": "\\text{Speedup} \\le \\frac{1}{(1 - p) + \\frac{p}{N}}",
+      "tip": "p = parallel fraction (e.g. 0.80), N = cores (e.g. 4 -> 1/(0.2 + 0.2) = 2.5x, Nov24 Q4)"
+    },
+    {
+      "unit": 2,
+      "id": "fork",
+      "name": "fork() Child Processes",
+      "formula": "\\text{Total Processes} = 2^n, \\quad \\text{Child Processes} = 2^n - 1",
+      "tip": "For n sequential fork() calls in a loop (Jun23 Q3, Nov24 Q7)"
+    },
+    {
       "unit": 3,
       "id": "tat",
-      "name": "Turn-Around Time",
-      "formula": "\\\\text{TAT} = \\\\text{Completion Time} - \\\\text{Arrival Time}",
-      "tip": "Fill AT and BT in a table first"
+      "name": "Turn-Around Time (TAT)",
+      "formula": "\\text{TAT} = \\text{Completion Time} - \\text{Arrival Time}",
+      "tip": "Always fill Arrival Time and Completion Time in a table first"
     },
     {
       "unit": 3,
       "id": "wt",
-      "name": "Waiting Time",
-      "formula": "\\\\text{WT} = \\\\text{TAT} - \\\\text{Burst Time}",
-      "tip": "WT = TAT - BT for every process"
+      "name": "Waiting Time (WT)",
+      "formula": "\\text{WT} = \\text{TAT} - \\text{Burst Time}",
+      "tip": "Average WT = sum(WT) / N; check WT >= 0 for every process"
     },
     {
-      "unit": 4,
-      "id": "seek",
-      "name": "Total Seek Distance",
-      "formula": "\\\\text{Total Seek} = \\\\sum |\\\\text{head}_i - \\\\text{head}_{i-1}|",
-      "tip": "SSTF picks closest; SCAN goes to track end first"
-    },
-    {
-      "unit": 4,
-      "id": "eat",
-      "name": "Effective Access Time",
-      "formula": "\\\\text{EAT} = h \\cdot t_{\\\\text{TLB}} + (1-h)(t_{\\\\text{TLB}}+t_{\\\\text{mem}})",
-      "tip": "h = TLB hit ratio"
-    },
-    {
-      "unit": 4,
-      "id": "page",
-      "name": "Page Number & Offset",
-      "formula": "p = \\\\lfloor \\\\text{LA}/\\\\text{page size}\\\\rfloor,\\\\quad d = \\\\text{LA} \\\\bmod \\\\text{page size}",
-      "tip": "PA = frame × page_size + d"
+      "unit": 3,
+      "id": "rtime",
+      "name": "Response Time",
+      "formula": "\\text{Response Time} = \\text{First CPU Start} - \\text{Arrival Time}",
+      "tip": "In non-preemptive scheduling, Response Time = Waiting Time"
     },
     {
       "unit": 3,
       "id": "need",
       "name": "Banker's Need Matrix",
-      "formula": "\\\\text{Need}[i][j] = \\\\text{Max}[i][j] - \\\\text{Alloc}[i][j]",
-      "tip": "Need ≤ Available → process can run"
+      "formula": "\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Alloc}[i][j]",
+      "tip": "Process runs if Need[i] <= Work; then Work = Work + Alloc[i]"
+    },
+    {
+      "unit": 4,
+      "id": "seek",
+      "name": "Total Seek Distance (Disk Scheduling)",
+      "formula": "\\text{Total Seek} = \\sum_{i=1}^{k} |\\text{head}_i - \\text{head}_{i-1}|",
+      "tip": "SSTF picks closest; SCAN hits 0 or max-1; LOOK stops at last request"
+    },
+    {
+      "unit": 4,
+      "id": "pfr",
+      "name": "Page Fault Rate & Hit Ratio",
+      "formula": "\\text{Fault Rate} = \\frac{\\text{Faults}}{\\text{Total Refs}}, \\quad \\text{Hit Ratio} = \\frac{\\text{Hits}}{\\text{Total Refs}}",
+      "tip": "FIFO can suffer Belady's Anomaly; LRU & Optimal never do"
+    },
+    {
+      "unit": 4,
+      "id": "eat",
+      "name": "Effective Access Time (TLB)",
+      "formula": "\\text{EAT} = h \\cdot (t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h) \\cdot (t_{\\text{TLB}} + 2 t_{\\text{mem}})",
+      "tip": "h = TLB hit ratio; miss requires 2 memory accesses (page table + data)"
+    },
+    {
+      "unit": 4,
+      "id": "page",
+      "name": "Paging: Page Number & Offset",
+      "formula": "p = \\left\\lfloor \\frac{\\text{LA}}{\\text{Page Size}} \\right\\rfloor, \\quad d = \\text{LA} \\bmod \\text{Page Size}, \\quad \\text{PA} = f \\times \\text{Page Size} + d",
+      "tip": "If logical address is m bits and page size is 2^n, offset = n bits, page # = m - n bits"
+    },
+    {
+      "unit": 4,
+      "id": "memfit",
+      "name": "Fragmentation (Contiguous Allocation)",
+      "formula": "\\text{External Frag} = \\sum \\text{Free Holes} - \\text{Allocated Size}, \\quad \\text{Internal Frag} = \\text{Block} - \\text{Process}",
+      "tip": "First Fit: fastest; Best Fit: smallest leftover hole; Worst Fit: largest leftover hole"
     },
     {
       "unit": 5,
       "id": "acl",
-      "name": "ACL vs Capability",
-      "formula": "\\\\text{ACL}=\\\\text{column of Access Matrix},\\\\quad\\\\text{Cap List}=\\\\text{row}",
-      "tip": "ACL = per-object; Capability = per-domain"
+      "name": "Access Matrix: ACL vs Capability List",
+      "formula": "\\text{ACL} = \\text{Column (per Object)}, \\quad \\text{Capability List} = \\text{Row (per Domain)}",
+      "tip": "Principle of Least Privilege: grant minimum rights needed for the task"
     }
   ],
   "flashcards": [
@@ -3269,14 +3414,14 @@ window.OSData = {
     {
       "id": "fc2",
       "unit": 1,
-      "q": "Monolithic vs Microkernel – 1 line?",
-      "a": "Monolithic: OS services in kernel space (fast). Microkernel: minimal kernel + services in user space (safe, slower IPC)."
+      "q": "Monolithic vs Microkernel - 1 line?",
+      "a": "Monolithic: all OS services in kernel space (fast, hard to maintain). Microkernel: minimal kernel + services in user space via IPC (modular/safe, IPC overhead)."
     },
     {
       "id": "fc3",
       "unit": 2,
-      "q": "5 fields of a PCB?",
-      "a": "Process state, PID, Program Counter, CPU Registers, Memory management info"
+      "q": "5 key fields of a PCB?",
+      "a": "Process state, PID, Program Counter, CPU Registers, Memory management info (page table / base-limit)"
     },
     {
       "id": "fc4",
@@ -3287,154 +3432,249 @@ window.OSData = {
     {
       "id": "fc5",
       "unit": 2,
-      "q": "Many-to-One threading – main drawback?",
-      "a": "One blocking system call blocks ALL user threads (kernel sees only 1 thread)."
+      "q": "Many-to-One threading - main drawback?",
+      "a": "One blocking system call blocks ALL user threads because the kernel sees only 1 kernel thread."
     },
     {
-      "id": "fc6",
       "unit": 3,
       "q": "4 Necessary Conditions for Deadlock?",
       "a": "1) Mutual Exclusion  2) Hold & Wait  3) No Preemption  4) Circular Wait"
     },
     {
-      "id": "fc7",
+      "id": "fc6",
       "unit": 3,
       "q": "Banker's Need matrix formula?",
       "a": "Need[i][j] = Max[i][j] - Allocation[i][j]"
     },
     {
-      "id": "fc8",
+      "id": "fc7",
       "unit": 3,
       "q": "Preemptive SJF is called?",
-      "a": "SRTF – Shortest Remaining Time First"
+      "a": "SRTF (Shortest Remaining Time First) - gives minimum average waiting time."
+    },
+    {
+      "id": "fc8",
+      "unit": 4,
+      "q": "SCAN vs C-SCAN - key difference?",
+      "a": "SCAN reverses at the disk end and services on the way back. C-SCAN jumps back to 0 without servicing, giving uniform wait times."
     },
     {
       "id": "fc9",
       "unit": 4,
-      "q": "SCAN vs C-SCAN – difference?",
-      "a": "SCAN reverses at the end. C-SCAN jumps back to cylinder 0 (uniform wait time)."
+      "q": "Belady's Anomaly - which algorithm?",
+      "a": "FIFO. Increasing frames can increase page faults. LRU and Optimal are stack algorithms and never suffer Belady's anomaly."
     },
     {
       "id": "fc10",
       "unit": 4,
-      "q": "Belady's Anomaly – which algorithm?",
-      "a": "FIFO. More frames can cause MORE page faults. LRU and Optimal do NOT have this."
+      "q": "Thrashing - cause and fix?",
+      "a": "Cause: Too many processes -> frames too small -> page faults explode -> CPU utilization drops. Fix: Working-Set model or Page-Fault Frequency (reduce multiprogramming)."
     },
     {
       "id": "fc11",
       "unit": 4,
-      "q": "Thrashing – cause and fix?",
-      "a": "Cause: Too many processes → page faults explode → CPU idle. Fix: Reduce multiprogramming (working set model)."
+      "q": "Internal vs External fragmentation?",
+      "a": "Internal: wasted space inside an allocated block/page. External: free memory split into small non-contiguous holes."
     },
     {
       "id": "fc12",
-      "unit": 4,
-      "q": "Internal vs External fragmentation?",
-      "a": "Internal: wasted space inside allocated block (paging last page). External: free holes too scattered to satisfy request."
+      "unit": 5,
+      "q": "Access Matrix rows vs columns?",
+      "a": "Rows = Domains (subjects/users). Columns = Objects (files/devices). Entry = access rights (r, w, x, own)."
     },
     {
       "id": "fc13",
       "unit": 5,
-      "q": "Access Matrix rows vs columns?",
-      "a": "Rows = Domains (subjects). Columns = Objects. Entry = permissions (r/w/x/own)."
+      "q": "Trojan Horse vs Trapdoor vs Logic Bomb?",
+      "a": "Trojan: useful-looking app hiding malware. Trapdoor: secret entry bypassing auth. Logic Bomb: triggers on a specific condition/date."
     },
     {
       "id": "fc14",
       "unit": 5,
-      "q": "Trojan Horse vs Trapdoor?",
-      "a": "Trojan: legitimate-looking program with hidden malicious code. Trapdoor: secret undocumented entry point to bypass auth."
-    },
-    {
-      "id": "fc15",
-      "unit": 5,
       "q": "Principle of Least Privilege?",
-      "a": "Each process/user should have ONLY the minimum privileges needed to do its job."
+      "a": "Every user/program should operate with the bare minimum privileges needed to complete its task."
     }
   ],
   "studyPlan": [
     {
+      "id": "plan-q27",
       "order": 1,
+      "tier": "priority",
       "q": "Q27 (15M)",
       "unit": 4,
-      "topic": "Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK) + Page Replacement + Thrashing",
+      "topic": "Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK) + Page Replacement (FIFO/LRU/Optimal) + Thrashing",
       "marks": 15,
-      "time": "60 min",
+      "estMinutes": 60,
+      "learningCurve": "Easy",
       "pred": "98%",
-      "why": "6 of 6 papers. Pure arithmetic. Easiest 15/15.",
-      "howToStudy": "Watch 4G #13 (15m), then do Nov24 and Jul25 PYQ from scratch.",
-      "expectedQ": "Draw seek sequence table step by step. Compute |a-b| for each move. Sum = Total Seek Distance."
+      "defaultEnabled": true,
+      "why": "Came in 6 of 6 papers. Pure subtraction & box-filling — easiest 15/15 in the paper.",
+      "howToStudy": "Watch 4G #13 (15m at 1x / 10m at 1.5x) & 4G #8 (10m). Step through Nov24 Q26 & Nov25 Q27 in the Visual Lab.",
+      "expectedQ": "Compute total head movement for SCAN/C-SCAN/LOOK, or FIFO/Optimal page faults + Thrashing.",
+      "practicePyq": "Jul 2025 Q27: Head=53, Queue=[93,183,37,122,14,124,65,67], 0-199. Find FCFS, SSTF, SCAN, C-SCAN, LOOK.",
+      "practiceAns": "FCFS: 622 (if head=53: |53-93|+|93-183|+...=622) | SSTF: 53->65->67->37->14->93->122->124->183 = 208 | LOOK(up): 53->65->67->93->122->124->183->37->14 = 299."
     },
     {
+      "id": "plan-q25",
       "order": 2,
+      "tier": "priority",
       "q": "Q25 (8M)",
       "unit": 5,
-      "topic": "Access Matrix + ACL/Domain (a) | Program Threats (b)",
+      "topic": "Access Matrix + ACL/Capability (a) & Program Threats: Trojan, Trapdoor, Logic Bomb, Virus, Worm (b)",
       "marks": 8,
-      "time": "35 min",
+      "estMinutes": 35,
+      "learningCurve": "Easy",
       "pred": "71%",
-      "why": "4 of 4 21CSC202J papers. Guaranteed 8/8.",
-      "howToStudy": "Memorise 5 threat types with 1-line definitions. Draw 3×3 Access Matrix.",
-      "expectedQ": "Draw Access Matrix. Explain Domain, Object, ACL, Capability List. OR define each threat with example."
+      "defaultEnabled": true,
+      "why": "Shortest unit. In 4 of 4 21CSC202J papers, Q25 was literally Access Matrix or Program Threats.",
+      "howToStudy": "Watch GS #89 (21m at 1x / 14m at 1.5x). Memorise the 3x3 Access Matrix + 5 threats table in Learn Fast.",
+      "expectedQ": "Apply Access Matrix for subjects/objects with pros & cons OR analyze Trojan, Trapdoor, Logic Bomb, Virus.",
+      "practicePyq": "Nov 2025 Q25a: Apply Access Matrix to subjects & objects; discuss advantages and limitations.",
+      "practiceAns": "Rows=Domains, Cols=Objects. Rights={r,w,x,own}. Implementation: Global Table, ACL (column), Capability List (row). Limitation: matrix grows sparse & large."
     },
     {
+      "id": "plan-q21",
       "order": 3,
+      "tier": "priority",
       "q": "Q21 (8M)",
       "unit": 1,
-      "topic": "OS Services + System Calls – 5 types (a) | OS Structures (b)",
+      "topic": "OS Services + System Calls (5 types) + Booting (a) & OS Structures: Monolithic, Layered, Microkernel (b)",
       "marks": 8,
-      "time": "45 min",
+      "estMinutes": 45,
+      "learningCurve": "Easy",
       "pred": "82%",
-      "why": "4/4 21CSC202J papers. Pure bullet-point theory.",
-      "howToStudy": "Watch 4G #3 + #1 (16m). Draw OS Structures once.",
-      "expectedQ": "List and explain 5 OS services. OR draw Monolithic vs Layered vs Microkernel comparison."
+      "defaultEnabled": true,
+      "why": "4 of 4 21CSC202J papers tested OS Services / System Calls. Clean bullet-point theory.",
+      "howToStudy": "Watch 4G #3 & #1 (16m total). Check the OS Structures SVG in Visual Lab.",
+      "expectedQ": "Explain OS services + 5 system call types + bootstrap loader, OR compare Monolithic/Layered/Microkernel.",
+      "practicePyq": "Nov 2025 Q21a: Explain major OS services via system calls (4M) + Booting & bootstrap/bootloader (4M).",
+      "practiceAns": "Services: Program execution, I/O, File manipulation, Comm, Error detection, Resource alloc, Accounting, Protection. Booting: ROM BIOS/UEFI -> Bootstrap loader -> loads Kernel into RAM."
     },
     {
+      "id": "plan-q22",
       "order": 4,
+      "tier": "priority",
       "q": "Q22 (8M)",
       "unit": 2,
-      "topic": "Process States Diagram + PCB + Context Switch (a) | Critical Section / Peterson / Threads (b)",
+      "topic": "5-State Process Diagram + PCB + Context Switch (a) & Peterson's Solution / Multithreading Models (b)",
       "marks": 8,
-      "time": "55 min",
+      "estMinutes": 50,
+      "learningCurve": "Medium",
       "pred": "82%",
-      "why": "5/6 papers tested Process States/PCB.",
-      "howToStudy": "Watch Neso #18, #20, 4G #6 (25m). Draw 5-state diagram from memory.",
-      "expectedQ": "Draw 5-state Process Transition Diagram with all arrows labelled. Explain PCB fields."
+      "defaultEnabled": true,
+      "why": "5 of 6 papers tested Process States / PCB / Context Switch. Drawing neat diagrams gets easy 7-8/8.",
+      "howToStudy": "Watch Neso #18, #20 & 4G #6 (25m total). Practice drawing the 5-state + PCB diagram from Visual Lab.",
+      "expectedQ": "Draw 5-state diagram, list PCB fields, compare Process vs Program, or compare Many-to-One/One-to-One/Many-to-Many.",
+      "practicePyq": "May 2025 Q22a: Explain PCB & its key attributes. (OR) Q22b: Critical-Section Problem & Peterson's Solution.",
+      "practiceAns": "PCB fields: State, PID, PC, Registers, Scheduling info, Memory info, Accounting, I/O status. Peterson's uses flag[2] + turn for 2 processes satisfying Mutual Exclusion, Progress, Bounded Waiting."
     },
     {
+      "id": "plan-q24",
       "order": 5,
+      "tier": "priority",
       "q": "Q24 (8M)",
       "unit": 4,
-      "topic": "Memory Fit Numerical – First/Best/Worst Fit (a) | Paging & Segmentation (b)",
+      "topic": "First/Best/Worst Fit Memory Allocation (a) & Paging vs Segmentation (LDT/GDT) (b)",
       "marks": 8,
-      "time": "45 min",
+      "estMinutes": 45,
+      "learningCurve": "Medium",
       "pred": "74%",
-      "why": "Q27 prep already covers half. Just add Memory Fit + Paging.",
-      "howToStudy": "Watch 4G #10 + #9 (21m). Solve one Memory Fit PYQ.",
-      "expectedQ": "Show First/Best/Worst Fit allocation table step by step."
+      "defaultEnabled": true,
+      "why": "Q27 prep already covers Disk & Page Replacement if they appear in Q24; adding Fit + Paging covers the rest.",
+      "howToStudy": "Watch 4G #10 & #9 (21m). Run Nov24 Q24a in the Memory Fit simulator in Visual Lab.",
+      "expectedQ": "Allocate processes into holes using Best Fit vs Worst Fit & compare fragmentation, OR compare Paging vs Segmentation.",
+      "practicePyq": "Nov 2024 Q24a: Holes=[720,112,345,412,505,245,600], Processes=[330,98,350,500,580,680]. Compare Best vs Worst Fit.",
+      "practiceAns": "Best Fit places 330->345(15), 98->112(14), 350->412(62), 500->505(5), 580->600(20), 680->720(40) = ALL 6 allocated! Worst Fit fails to allocate 580 or 680."
     },
     {
+      "id": "plan-q23",
       "order": 6,
+      "tier": "priority",
       "q": "Q23 (8M)",
       "unit": 3,
-      "topic": "CPU Scheduling Numerical – FCFS/SJF/Priority/RR (a) | Deadlock 4 Conditions + Prevention (b)",
+      "topic": "Deadlock 4 Necessary Conditions & Prevention (b) + CPU Scheduling Gantt Chart (FCFS/SJF/Priority/RR) (a)",
       "marks": 8,
-      "time": "60 min",
+      "estMinutes": 55,
+      "learningCurve": "Medium",
       "pred": "76%",
-      "why": "5/6 papers for CPU Scheduling. Deadlock covers (b) for May/Jul/Nov25.",
-      "howToStudy": "Watch 4G #21 + #23 (26m). Draw one Gantt chart. Memorise 4 deadlock conditions.",
-      "expectedQ": "Draw Gantt chart, compute TAT and WT for each process, find Average WT/TAT."
+      "defaultEnabled": true,
+      "why": "5 of 6 papers tested CPU Scheduling; Deadlock theory covered (b) in May/Jul/Nov 2025.",
+      "howToStudy": "Watch 4G #21, #23 & #5 (39m). Step through Nov25 Q23a in CPU Scheduling simulator.",
+      "expectedQ": "Draw Gantt chart + compute Avg WT/TAT for FCFS/SJF/Priority/RR, OR explain 4 deadlock conditions & prevention.",
+      "practicePyq": "Nov 2025 Q23a: P1(24,prio3), P2(3,prio1), P3(3,prio4), P4(4,prio2), AT=0. Compare FCFS, SJF, Priority.",
+      "practiceAns": "FCFS Avg WT=(0+24+27+30)/4=20.25 | SJF (P2,P3,P4,P1) Avg WT=(0+3+6+10)/4=4.75 | Priority (P2,P4,P1,P3) Avg WT=(0+3+7+31)/4=10.25."
     },
     {
+      "id": "plan-mcq",
       "order": 7,
+      "tier": "priority",
       "q": "Q1-Q20 (20M)",
       "unit": 0,
       "topic": "All 80 Part A MCQs from 21CSC202J (Nov24, May25, Jul25, Nov25)",
       "marks": 20,
-      "time": "45 min",
-      "pred": "High repetition",
-      "why": "MCQs repeat heavily – fork(), Belady=FIFO, Thrashing, Worst Fit.",
-      "howToStudy": "Use MCQ tab. Set 21CSC202J only. Take quiz 20 at a time.",
-      "expectedQ": "Q1-Q4: Unit 1 | Q5-Q8: Unit 2 | Q9-Q12: Unit 3 | Q13-Q16: Unit 4 | Q17-Q20: Unit 5"
+      "estMinutes": 45,
+      "learningCurve": "Easy",
+      "pred": "High Repeat",
+      "defaultEnabled": true,
+      "why": "20 guaranteed marks. Core questions repeat: fork() 2^n, Peterson=2, Belady=FIFO, Least Privilege, Worst Fit.",
+      "howToStudy": "Open the All MCQs tab -> filter '21CSC202J Only' -> turn on Quiz Mode and clear any wrong answers with Retry Wrong.",
+      "expectedQ": "4 MCQs per unit in exact order: Q1-4 U1, Q5-8 U2, Q9-12 U3, Q13-16 U4, Q17-20 U5.",
+      "practicePyq": "Practice all 80 21CSC202J MCQs in Quiz Mode until score >= 72/80.",
+      "practiceAns": "Check every wrong answer's 'Why' box immediately before retrying."
+    },
+    {
+      "id": "plan-bankers",
+      "order": 8,
+      "tier": "optional",
+      "q": "Q26 Opt (15M)",
+      "unit": 3,
+      "topic": "Banker's Algorithm (Need Matrix, Safe Sequence, Resource Request)",
+      "marks": 15,
+      "estMinutes": 35,
+      "learningCurve": "Hard",
+      "pred": "49%",
+      "defaultEnabled": false,
+      "why": "Optional backup for Part C (in case you want Q26 as backup or aim for 72/75 O grade).",
+      "howToStudy": "Watch 4G #7 (20m) and run Nov24 Q27 in the Visual Lab Banker's simulator.",
+      "expectedQ": "Compute Need = Max - Alloc, find Safe Sequence, and test if request P1(1,0,2) can be granted.",
+      "practicePyq": "Nov 2025 Q26: Standard 5-process, 3-resource (A,B,C) Banker's with Available=(3,3,2).",
+      "practiceAns": "Safe sequence: <P1, P3, P4, P0, P2>. Request P1(1,0,2) <= Need(1,2,2) and <= Avail(3,3,2) -> Grantable!"
+    },
+    {
+      "id": "plan-rag",
+      "order": 9,
+      "tier": "optional",
+      "q": "Q26 Opt (15M)",
+      "unit": 3,
+      "topic": "Resource Allocation Graph (RAG) Matrix Conversion & Deadlock Detection",
+      "marks": 15,
+      "estMinutes": 25,
+      "learningCurve": "Medium",
+      "pred": "31%",
+      "defaultEnabled": false,
+      "why": "Optional backup — appeared once in Jul 2025 Q26.",
+      "howToStudy": "Inspect the Jul 2025 Q26 RAG diagram in Visual Lab Revision SVGs.",
+      "expectedQ": "Convert RAG edges to Alloc/Request matrices and detect which processes are deadlocked.",
+      "practicePyq": "Jul 2025 Q26: 5 processes, 4 resources. Convert to matrix & run detection.",
+      "practiceAns": "Deadlocked processes cannot finish because their Request exceeds Work even after all non-blocked processes release."
+    },
+    {
+      "id": "plan-rtos",
+      "order": 10,
+      "tier": "optional",
+      "q": "Q23 Opt (8M)",
+      "unit": 3,
+      "topic": "Real-Time Scheduling (RMS & EDF) + Dining Philosophers",
+      "marks": 8,
+      "estMinutes": 25,
+      "learningCurve": "Hard",
+      "pred": "33%",
+      "defaultEnabled": false,
+      "why": "Optional — covered by Deadlock OR in Q23.",
+      "howToStudy": "Read the Learn Fast summary for RMS (static priority = 1/period) vs EDF (dynamic priority = earliest deadline).",
+      "expectedQ": "Compare soft vs hard real-time systems and RMS vs EDF.",
+      "practicePyq": "May 2025 Q23a: Explain Real-Time CPU scheduling challenges.",
+      "practiceAns": "Must bound interrupt latency & dispatch latency; priority inversion fixed by priority inheritance."
     }
   ],
   "diskPresets": [
@@ -3442,7 +3682,39 @@ window.OSData = {
       "id": "nov24q26",
       "label": "Nov 2024 Q26",
       "queue": [
-        98,
+        45,
+        21,
+        67,
+        90,
+        4,
+        50,
+        89,
+        52,
+        61,
+        87,
+        25
+      ],
+      "head": 50,
+      "totalCylinders": 100
+    },
+    {
+      "id": "may25q27",
+      "label": "May 2025 Q27",
+      "queue": [
+        50,
+        120,
+        30,
+        180,
+        70
+      ],
+      "head": 100,
+      "totalCylinders": 200
+    },
+    {
+      "id": "jul25q27",
+      "label": "Jul 2025 Q27",
+      "queue": [
+        93,
         183,
         37,
         122,
@@ -3452,37 +3724,6 @@ window.OSData = {
         67
       ],
       "head": 53,
-      "totalCylinders": 200
-    },
-    {
-      "id": "may25q27",
-      "label": "May 2025 Q27",
-      "queue": [
-        82,
-        170,
-        43,
-        140,
-        24,
-        16,
-        190
-      ],
-      "head": 100,
-      "totalCylinders": 200
-    },
-    {
-      "id": "jul25q27",
-      "label": "Jul 2025 Q27",
-      "queue": [
-        175,
-        79,
-        34,
-        60,
-        92,
-        11,
-        41,
-        114
-      ],
-      "head": 50,
       "totalCylinders": 200
     },
     {
@@ -3504,41 +3745,35 @@ window.OSData = {
   ],
   "cpuPresets": [
     {
-      "id": "nov24q23a",
-      "label": "Nov 2024 Q23a",
+      "id": "nov25q23a",
+      "label": "Nov 2025 Q23a",
       "processes": [
         {
           "name": "P1",
           "at": 0,
-          "bt": 10,
+          "bt": 24,
           "priority": 3
         },
         {
           "name": "P2",
-          "at": 1,
-          "bt": 1,
+          "at": 0,
+          "bt": 3,
           "priority": 1
         },
         {
           "name": "P3",
-          "at": 2,
-          "bt": 2,
+          "at": 0,
+          "bt": 3,
           "priority": 4
         },
         {
           "name": "P4",
-          "at": 3,
-          "bt": 1,
-          "priority": 5
-        },
-        {
-          "name": "P5",
-          "at": 4,
-          "bt": 5,
+          "at": 0,
+          "bt": 4,
           "priority": 2
         }
       ],
-      "quantum": 2
+      "quantum": 4
     },
     {
       "id": "may25q26",
@@ -3547,37 +3782,74 @@ window.OSData = {
         {
           "name": "P1",
           "at": 0,
-          "bt": 8,
-          "priority": 3
-        },
-        {
-          "name": "P2",
-          "at": 1,
-          "bt": 4,
-          "priority": 1
-        },
-        {
-          "name": "P3",
-          "at": 2,
-          "bt": 9,
+          "bt": 40,
           "priority": 2
         },
         {
-          "name": "P4",
-          "at": 3,
-          "bt": 5,
+          "name": "P2",
+          "at": 15,
+          "bt": 55,
           "priority": 4
+        },
+        {
+          "name": "P3",
+          "at": 15,
+          "bt": 35,
+          "priority": 1
+        },
+        {
+          "name": "P4",
+          "at": 35,
+          "bt": 10,
+          "priority": 3
         }
       ],
-      "quantum": 3
+      "quantum": 5
+    },
+    {
+      "id": "nov24q23a",
+      "label": "Nov 2024 Q23a",
+      "processes": [
+        {
+          "name": "A",
+          "at": 1,
+          "bt": 7,
+          "priority": 2
+        },
+        {
+          "name": "B",
+          "at": 3,
+          "bt": 6,
+          "priority": 1
+        },
+        {
+          "name": "C",
+          "at": 4,
+          "bt": 12,
+          "priority": 4
+        },
+        {
+          "name": "D",
+          "at": 6,
+          "bt": 14,
+          "priority": 5
+        },
+        {
+          "name": "E",
+          "at": 8,
+          "bt": 5,
+          "priority": 3
+        }
+      ],
+      "quantum": 4
     }
   ],
   "pagePresets": [
     {
-      "id": "nov24q24b",
-      "label": "Nov 2024 Q24b",
+      "id": "nov25q27",
+      "label": "Nov 2025 Q27",
       "frames": 3,
-      "algorithm": "LRU",
+      "algorithm": "FIFO",
       "refString": [
         7,
         0,
@@ -3602,43 +3874,61 @@ window.OSData = {
       ]
     },
     {
-      "id": "nov25q27",
-      "label": "Nov 2025 Q27",
+      "id": "nov24q24b",
+      "label": "Nov 2024 Q24b",
       "frames": 4,
-      "algorithm": "FIFO",
+      "algorithm": "LRU",
       "refString": [
         1,
         2,
         3,
         4,
-        1,
-        2,
         5,
-        1,
-        2,
         3,
         4,
-        5
+        1,
+        6,
+        7,
+        8,
+        9,
+        7,
+        8,
+        9,
+        5,
+        4,
+        5,
+        4,
+        2
       ]
     },
     {
       "id": "may23q31b",
       "label": "May 2023 Q31b",
-      "frames": 3,
+      "frames": 4,
       "algorithm": "Optimal",
       "refString": [
-        7,
-        0,
         1,
         2,
-        0,
         3,
-        0,
         4,
-        2,
+        5,
         3,
-        0,
-        3
+        4,
+        1,
+        6,
+        7,
+        8,
+        7,
+        8,
+        9,
+        7,
+        8,
+        9,
+        5,
+        4,
+        5,
+        4,
+        2
       ]
     }
   ],
@@ -3646,6 +3936,27 @@ window.OSData = {
     {
       "id": "nov24q24a",
       "label": "Nov 2024 Q24a",
+      "holes": [
+        720,
+        112,
+        345,
+        412,
+        505,
+        245,
+        600
+      ],
+      "processes": [
+        330,
+        98,
+        350,
+        500,
+        580,
+        680
+      ]
+    },
+    {
+      "id": "jun23",
+      "label": "Standard Textbook Example",
       "holes": [
         100,
         500,
@@ -3663,8 +3974,8 @@ window.OSData = {
   ],
   "bankersPresets": [
     {
-      "id": "nov24q27",
-      "label": "Nov 2024 Q27 (Optional Backup)",
+      "id": "nov25q26",
+      "label": "Nov 2025 Q26 (Optional Backup)",
       "note": "Banker's Algorithm — Safe Sequence Check",
       "processes": [
         "P0",
@@ -3736,6 +4047,94 @@ window.OSData = {
         3,
         3,
         2
+      ]
+    },
+    {
+      "id": "nov24q27",
+      "label": "Nov 2024 Q27 (Optional Backup)",
+      "note": "4 Resources A, B, C, D",
+      "processes": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "resources": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "allocation": [
+        [
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          5,
+          4
+        ],
+        [
+          0,
+          6,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "max": [
+        [
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          7,
+          5,
+          0
+        ],
+        [
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          0,
+          6,
+          5,
+          2
+        ],
+        [
+          0,
+          6,
+          5,
+          6
+        ]
+      ],
+      "available": [
+        1,
+        5,
+        2,
+        0
       ]
     }
   ],
