@@ -123,6 +123,14 @@ svg{display:block}
 .theme-toggle{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .table-wrap, .formula-math{overflow-x:auto;max-width:100%}
 
+
+.pyq-focus-card{background:#0c0c0f;border:1px solid #3f3f46;border-left:4px solid var(--rose);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+[data-theme="light"] .pyq-focus-card{background:#ffffff;border-color:#cbd5e1}
+.pyq-focus-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pyq-focus-tag{background:var(--rose);color:#fff;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:6px}
+.pyq-focus-q{font-size:.88rem;line-height:1.5;color:var(--text)}
+.pyq-btn-active{background:var(--rose)!important;color:#fff!important;border-color:var(--rose)!important}
+
 </style>
 
 <script>
@@ -172,6 +180,7 @@ svg{display:block}
 
 <!-- ========== DISK SCHEDULING ========== -->
 <div class="sim-panel active" id="sim-disk">
+  <div class="pyq-focus-card" id="disk-pyq-card"></div>
   <h2 style="margin-bottom:12px"> Disk Scheduling Simulator</h2>
   <div class="ctrl-row">
     <label>Algorithm:</label>
@@ -204,6 +213,7 @@ svg{display:block}
 
 <!-- ========== CPU SCHEDULING ========== -->
 <div class="sim-panel" id="sim-cpu">
+  <div class="pyq-focus-card" id="cpu-pyq-card"></div>
   <h2 style="margin-bottom:12px"> CPU Scheduling Simulator</h2>
   <div class="ctrl-row">
     <label>Algorithm:</label>
@@ -233,6 +243,7 @@ svg{display:block}
 
 <!-- ========== PAGE REPLACEMENT ========== -->
 <div class="sim-panel" id="sim-page">
+  <div class="pyq-focus-card" id="page-pyq-card"></div>
   <h2 style="margin-bottom:12px"> Page Replacement Simulator</h2>
   <div class="ctrl-row">
     <label>Algorithm:</label>
@@ -261,6 +272,7 @@ svg{display:block}
 
 <!-- ========== MEMORY FIT ========== -->
 <div class="sim-panel" id="sim-mem">
+  <div class="pyq-focus-card" id="mem-pyq-card"></div>
   <h2 style="margin-bottom:12px"> Memory Fit Simulator</h2>
   <div class="ctrl-row">
     <label>Algorithm:</label>
@@ -527,6 +539,7 @@ svg{display:block}
 
 <!-- ========== BANKER'S ALGORITHM ========== -->
 <div class="sim-panel" id="sim-bankers">
+  <div class="pyq-focus-card" id="bankers-pyq-card"></div>
   <div class="optional-label"> Optional Backup — Part C (15M if attempted)</div>
   <h2 style="margin-bottom:12px">Banker's Algorithm – Safe Sequence Finder</h2>
   <div class="ctrl-row">
@@ -561,45 +574,68 @@ document.querySelectorAll('.sim-btn').forEach(b=>{
 });
 
 // ===== LOAD PRESETS FROM DATA.JS =====
+function findPyqText(label){
+  const D=window.OSData;
+  const parts=label.split(' ');
+  const paper=parts.slice(0,2).join(' ');
+  const qNum=(parts[2]||'').toLowerCase();
+  const hit=D.pyqBank.find(x=>x.paper===paper && (x.qNum||'').toLowerCase()===qNum);
+  return hit ? {paper:hit.paper+' '+hit.qNum, marks:hit.marks+'M', q:hit.question} : {paper:label, marks:'PYQ', q:'Practice preset: '+label};
+}
+function renderPyqCard(boxId, label){
+  const info=findPyqText(label);
+  const el=$(boxId); if(!el) return;
+  el.innerHTML=`<div class="pyq-focus-hdr"><span class="pyq-focus-tag">ACTIVE PYQ: ${info.paper}</span><span style="font-size:.78rem;color:var(--amber);font-weight:700">${info.marks}</span></div><div class="pyq-focus-q">${info.q}</div>`;
+}
+function setActiveBtn(container, activeBtn){
+  container.querySelectorAll('button').forEach(b=>b.classList.remove('pyq-btn-active'));
+  if(activeBtn) activeBtn.classList.add('pyq-btn-active');
+}
 function loadPresets(){
   const D=window.OSData;
-  // Disk
   const dp=$('disk-presets');
-  D.diskPresets.forEach(p=>{
+  D.diskPresets.forEach((p,i)=>{
     const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
     btn.onclick=function(){
+      setActiveBtn(dp,btn);
       $('disk-head').value=p.head;$('disk-queue').value=p.queue.join(',');$('disk-cyl').value=p.totalCylinders;
+      renderPyqCard('disk-pyq-card',p.label); diskStepMode(999);
     };dp.appendChild(btn);
+    if(i===0) btn.click();
   });
-  // CPU
   const cp=$('cpu-presets');
-  D.cpuPresets.forEach(p=>{
+  D.cpuPresets.forEach((p,i)=>{
     const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){loadCPUPreset(p)};cp.appendChild(btn);
+    btn.onclick=function(){setActiveBtn(cp,btn);loadCPUPreset(p);renderPyqCard('cpu-pyq-card',p.label);runCPU();};
+    cp.appendChild(btn);
+    if(i===0) btn.click();
   });
-  // Page
   const pp=$('page-presets');
-  D.pagePresets.forEach(p=>{
+  D.pagePresets.forEach((p,i)=>{
     const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
     btn.onclick=function(){
+      setActiveBtn(pp,btn);
       $('page-algo').value=p.algorithm;$('page-frames').value=p.frames;$('page-ref').value=p.refString.join(',');
+      renderPyqCard('page-pyq-card',p.label); pageStepMode(999);
     };pp.appendChild(btn);
+    if(i===0) btn.click();
   });
-  // Memory
   const mp=$('mem-presets');
-  D.memPresets.forEach(p=>{
+  D.memPresets.forEach((p,i)=>{
     const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
     btn.onclick=function(){
+      setActiveBtn(mp,btn);
       $('mem-holes').value=p.holes.join(',');$('mem-procs').value=p.processes.join(',');
+      renderPyqCard('mem-pyq-card',p.label); runMem();
     };mp.appendChild(btn);
+    if(i===0) btn.click();
   });
-  // Bankers
   const bp=$('bankers-presets');
-  D.bankersPresets.forEach(p=>{
+  D.bankersPresets.forEach((p,i)=>{
     const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){loadBankersPreset(p)};bp.appendChild(btn);
-    // auto-load first
-    loadBankersPreset(p);
+    btn.onclick=function(){setActiveBtn(bp,btn);loadBankersPreset(p);renderPyqCard('bankers-pyq-card',p.label);runBankers();};
+    bp.appendChild(btn);
+    if(i===0) btn.click();
   });
 }
 
