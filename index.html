@@ -182,9 +182,45 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
     <button class="pom-icon" id="pom-reset" title="Reset">Reset</button>
     <span id="pom-sessions">x0</span>
   </div>
+  <button id="adhd-toggle-btn" class="btn-sm" style="border-color:var(--amber);color:var(--amber)">ADHD Mode</button>
   <button id="theme-btn" class="btn-sm" onclick="toggleTheme()">Light Mode</button>
   <a href="revision.html" class="btn-sm btn-rose">Visual Lab</a>
 </header>
+
+<section id="adhd-overlay" style="display:none;max-width:760px;margin:24px auto;padding:0 16px">
+  <div class="card card-u4" style="padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="badge u4">ADHD 15/3 MICRO-SPRINT</span>
+        <span class="badge pred-badge" id="adhd-streak">Streak: x0</span>
+        <span class="badge slot-pill" id="adhd-progress">Sprint 1 / 7</span>
+      </div>
+      <button class="btn-sm" id="adhd-exit-btn">Exit ADHD Mode</button>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:16px">
+      <div>
+        <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase" id="adhd-timer-phase">15-MIN SPRINT (BEAT THE CLOCK)</div>
+        <div style="font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums" id="adhd-timer-val">15:00</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-sm btn-primary" id="adhd-timer-start">Start 15m</button>
+        <button class="btn-sm" id="adhd-timer-break">3m Break</button>
+        <button class="btn-sm" id="adhd-timer-reset">Reset</button>
+      </div>
+    </div>
+
+    <div id="adhd-card-body"></div>
+
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+      <button class="btn-sm" id="adhd-prev">Prev</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-sm" id="adhd-skip">Skip</button>
+        <button class="btn-sm btn-primary" style="background:var(--emerald);border-color:var(--emerald);color:#000" id="adhd-done-next">Done - Next Sprint</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <nav id="tab-nav">
   <button class="tab-btn active" data-tab="plan">My Plan</button>
@@ -296,6 +332,12 @@ details.box-toggle>div{margin-top:6px;color:var(--muted);line-height:1.55;white-
     <span>Toggle "Include" to add into your timetable</span>
   </div>
   <div class="grid-2" id="plan-optional-grid"></div>
+
+  <div class="section-hdr">
+    <h2>Complete Syllabus — All Units (Unit 1 to Unit 5, Every Topic)</h2>
+    <span id="all-units-progress">Tick topics as you finish them</span>
+  </div>
+  <div class="grid-2" id="all-units-grid"></div>
 </section>
 
 <!-- TAB 2: ALL MCQS -->
@@ -1120,6 +1162,188 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
   };
   ['vid-unit','vid-prio'].forEach(function(id){document.getElementById(id).addEventListener('change',renderVideos);});
   renderVideos();
+})();
+
+// ========== COMPLETE SYLLABUS: ALL UNITS (UNIT 1 TO UNIT 5) ==========
+(function(){
+  var UNITS = [
+    {unit:1, title:'Unit 1 — OS Overview, System Calls & Structures', marks:'12M (4 MCQ + 8M Q21)', topics:[
+      {id:'u1-1', name:'Computing Environments (Batch, Time-Sharing, Real-Time, Distributed, Clustered)', part:'Part A / B', type:'Theory', note:'Asymmetric vs Symmetric clustering (Nov24 Q21a); Batch vs Interactive (Nov24 Q21b)'},
+      {id:'u1-2', name:'OS Services & User/System Interface', part:'Part B Q21a (8M)', type:'Theory', note:'Program exec, I/O, File ops, Comm, Error detect, Resource alloc, Accounting, Protection'},
+      {id:'u1-3', name:'System Calls & 5 Types (+ vs Library Functions)', part:'Part A + B Q21a', type:'Theory', note:'Process Control, File Mgmt, Device Mgmt, Info Maintenance, Communications'},
+      {id:'u1-4', name:'OS Structures (Monolithic, Layered, Microkernel, Modules)', part:'Part B Q21b (8M)', type:'Theory', note:'Compare speed vs modularity vs IPC overhead (May25 Q21b)'},
+      {id:'u1-5', name:'System Booting, Bootstrap Program & Bootloader', part:'Part B Q21 (8M)', type:'Theory', note:'BIOS/UEFI -> Bootstrap loader -> Kernel in RAM (Jul25 Q21b, Nov25 Q21a)'},
+      {id:'u1-6', name:'Computer-System Architecture, Interrupts, Dual Mode & Storage Hierarchy', part:'Part A + B Q21b', type:'Theory', note:'Registers -> L1 Cache -> RAM -> SSD/Disk; DMA interrupt on completion'}
+    ]},
+    {unit:2, title:'Unit 2 — Process Management, Threads & Synchronization', marks:'12M (4 MCQ + 8M Q22)', topics:[
+      {id:'u2-1', name:'Process vs Program & 5-State Process Transition Diagram', part:'Part B Q22a (8M)', type:'Theory', note:'New -> Ready -> Running -> Waiting -> Terminated (Nov25 Q22a)'},
+      {id:'u2-2', name:'Process Control Block (PCB) & Context Switch', part:'Part B Q22a (8M)', type:'Theory', note:'State, PID, PC, Registers, Memory info; save/load PCB overhead (May25/Jul25)'},
+      {id:'u2-3', name:'Process Creation (fork() = 2^n - 1) & IPC (Shared Memory vs Message Passing)', part:'Part A', type:'Problem/Theory', note:'wait(), exec(), fork() tree; send/receive in IPC'},
+      {id:'u2-4', name:'Threads & Multithreading Models (Many-to-One, One-to-One, Many-to-Many)', part:'Part B Q22b (8M)', type:'Theory', note:'One-to-One best concurrency; Many-to-One 1 block = all block (Nov25 Q22b)'},
+      {id:'u2-5', name:'Critical-Section Problem (Mutual Exclusion, Progress, Bounded Waiting)', part:'Part B Q22b (8M)', type:'Theory', note:'Race condition happens on concurrent shared write (Nov24 Q22a)'},
+      {id:'u2-6', name:'Peterson\'s Solution, Mutex Locks & Semaphores (Binary/Counting)', part:'Part A + B Q22b', type:'Theory', note:'Peterson = 2 processes only (May25 Q22b); wait()/signal()'}
+    ]},
+    {unit:3, title:'Unit 3 — CPU Scheduling & Deadlocks', marks:'12M + 15M Q26', topics:[
+      {id:'u3-1', name:'Scheduling Criteria & Schedulers (Long-Term, Short-Term, Medium-Term)', part:'Part A + B Q23a', type:'Theory', note:'Short-term = CPU scheduler (fastest); Throughput, TAT, WT, Response Time'},
+      {id:'u3-2', name:'CPU Scheduling Algorithms (FCFS, SJF, SRTF, Priority, Round Robin)', part:'Part B Q23a / Part C Q26', type:'Problem', note:'Gantt chart + TAT = CT - AT, WT = TAT - BT (5 of 6 papers!)'},
+      {id:'u3-3', name:'Real-Time CPU Scheduling (Soft vs Hard, RMS & EDF)', part:'Part B Q23a (8M)', type:'Theory', note:'RMS = static (1/period); EDF = dynamic earliest deadline (May25 Q23a)'},
+      {id:'u3-4', name:'Deadlock Characterization (4 Necessary Conditions)', part:'Part A + B Q23b (8M)', type:'Theory', note:'Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait (May/Jul/Nov25)'},
+      {id:'u3-5', name:'Deadlock Prevention & Recovery', part:'Part B Q23b (8M)', type:'Theory', note:'Break 1 of the 4 conditions (e.g. resource ordering breaks Circular Wait)'},
+      {id:'u3-6', name:'Banker\'s Algorithm (Deadlock Avoidance — Optional Backup)', part:'Part C Q26 (15M)', type:'Problem', note:'Need = Max - Alloc; Safe Sequence + Request Check (Nov24/Nov25)'},
+      {id:'u3-7', name:'Resource Allocation Graph (RAG — Deadlock Detection — Optional Backup)', part:'Part C Q26 (15M)', type:'Problem', note:'Convert graph to Alloc/Request matrices & detect cycle (Jul25 Q26)'}
+    ]},
+    {unit:4, title:'Unit 4 — Memory Management & Disk Scheduling', marks:'12M + 15M Q27', topics:[
+      {id:'u4-1', name:'Disk Scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK)', part:'Part C Q27 / B Q24', type:'Problem', note:'6 of 6 papers (98%)! Sum |head_i - head_{i-1}|'},
+      {id:'u4-2', name:'Page Replacement (FIFO, LRU, Optimal) + Belady\'s Anomaly', part:'Part C Q27 / B Q24b', type:'Problem', note:'FIFO suffers Belady; Hit/Miss ratio (4 of 6 papers)'},
+      {id:'u4-3', name:'Demand Paging & Thrashing', part:'Part A + C Q27 (5M)', type:'Theory', note:'Too many processes -> faults spike -> CPU util drops (Nov25 Q27)'},
+      {id:'u4-4', name:'Contiguous Allocation (First Fit, Best Fit, Worst Fit) & Fragmentation', part:'Part B Q24a (8M)', type:'Problem', note:'Best Fit leaves smallest holes; Worst Fit leaves largest (Nov24 Q24a)'},
+      {id:'u4-5', name:'Paging, Page Table, TLB & Segmentation (LDT/GDT)', part:'Part A + B Q24b (8M)', type:'Theory/Problem', note:'LA -> (p, d) -> PA; Internal vs External frag (May/Jul/Nov25)'},
+      {id:'u4-6', name:'RAID (0, 1, 5, 6), File Access Methods & Disk Allocation', part:'Part A + B Q24a', type:'Theory', note:'RAID 1 = mirroring; Sequential/Direct/Indexed access (Jul25 Q24a)'}
+    ]},
+    {unit:5, title:'Unit 5 — Protection, Security & Cryptography', marks:'12M (4 MCQ + 8M Q25)', topics:[
+      {id:'u5-1', name:'Goals & Principles of Protection (Principle of Least Privilege)', part:'Part A + B Q25a', type:'Theory', note:'Minimum rights needed to perform task (May25 Q25a)'},
+      {id:'u5-2', name:'Access Matrix Model, Protection Domains, ACL & Capability List', part:'Part B Q25a (8M)', type:'Theory', note:'Rows = Domains (Capability), Cols = Objects (ACL) (Nov24/Jul25/Nov25)'},
+      {id:'u5-3', name:'Program Threats (Trojan Horse, Trapdoor, Logic Bomb, Virus, Worm)', part:'Part B Q25b (8M)', type:'Theory', note:'All 4 21CSC202J papers tested Protection/Access Matrix OR Threats!'},
+      {id:'u5-4', name:'User Authentication, Firewalls (Application Proxy) & Cryptography (RSA/DSA)', part:'Part A', type:'Theory', note:'Symmetric vs Asymmetric (RSA/DSA) & Firewall MCQs'}
+    ]}
+  ];
+
+  function renderAllUnits(){
+    var grid=document.getElementById('all-units-grid');
+    if(!grid) return;
+    grid.innerHTML='';
+    var total=0, done=0;
+    UNITS.forEach(function(u){
+      var card=document.createElement('div');
+      card.className='card card-u'+u.unit+(u.unit===5?' ':'');
+      if(u.unit===5) card.style.gridColumn='1 / -1';
+      var rows='';
+      u.topics.forEach(function(t){
+        total++;
+        var k='os_utopic_'+t.id, chk=localStorage.getItem(k)==='1';
+        if(chk) done++;
+        var typeCls=t.type.includes('Problem')?'u4':'u1';
+        rows+=
+          '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)">'+
+            '<input type="checkbox" class="utopic-chk" data-k="'+k+'" '+(chk?'checked':'')+' style="width:16px;height:16px;margin-top:3px;accent-color:var(--emerald);flex-shrink:0"/>'+
+            '<div style="flex:1;min-width:0">'+
+              '<div style="font-size:.87rem;font-weight:600;line-height:1.35">'+t.name+'</div>'+
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">'+
+                '<span class="badge pred-badge">'+t.part+'</span>'+
+                '<span class="badge '+typeCls+'">'+t.type+'</span>'+
+              '</div>'+
+              '<div style="font-size:.79rem;color:var(--muted)">'+t.note+'</div>'+
+            '</div>'+
+          '</div>';
+      });
+      card.innerHTML=
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+
+          '<h3 style="font-size:.96rem"><span class="badge u'+u.unit+'">Unit '+u.unit+'</span> '+u.title.replace(/^Unit \d+ — /,'')+'</h3>'+
+          '<span class="badge pred-badge">'+u.marks+'</span>'+
+        '</div>'+rows;
+      grid.appendChild(card);
+    });
+    document.getElementById('all-units-progress').textContent=done+' / '+total+' syllabus topics checked';
+    grid.querySelectorAll('.utopic-chk').forEach(function(cb){
+      cb.onchange=function(){localStorage.setItem(this.dataset.k,this.checked?'1':'0');renderAllUnits();};
+    });
+  }
+  renderAllUnits();
+})();
+
+// ========== ADHD 15/3 MICRO-SPRINT FOCUS MODE ==========
+(function(){
+  var D=window.OSData;
+  var active=false, idx=0, streak=parseInt(localStorage.getItem('os_adhd_streak')||'0',10);
+  var secLeft=15*60, running=false, timer=null, isBreak=false;
+  var overlay=document.getElementById('adhd-overlay'), nav=document.getElementById('tab-nav'), main=document.getElementById('tab-content');
+  var tBtn=document.getElementById('adhd-toggle-btn');
+
+  function getDeck(){
+    var inc=D.studyPlan.filter(function(i){
+      var v=localStorage.getItem('plan_inc_'+i.id);
+      return v===null ? i.defaultEnabled : v==='1';
+    });
+    return inc.length ? inc : D.studyPlan;
+  }
+
+  function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function drawTimer(){
+    document.getElementById('adhd-timer-val').textContent=fmtT(secLeft);
+    document.getElementById('adhd-timer-phase').textContent=isBreak?'3-MIN STAND & WATER BREAK (NO REELS)':'15-MIN SPRINT (BEAT THE CLOCK)';
+    document.getElementById('adhd-timer-start').textContent=running?'Pause':'Start 15m';
+  }
+  function stopTimer(){running=false;clearInterval(timer);drawTimer();}
+  function startTimer(secs, brk){
+    stopTimer(); secLeft=secs; isBreak=brk; running=true;
+    timer=setInterval(function(){
+      if(secLeft>0){secLeft--;drawTimer();}
+      else{stopTimer();}
+    },1000);
+    drawTimer();
+  }
+
+  function drawCard(){
+    var deck=getDeck();
+    if(idx>=deck.length) idx=0;
+    var item=deck[idx];
+    document.getElementById('adhd-streak').textContent='Streak: x'+streak;
+    document.getElementById('adhd-progress').textContent='Sprint '+(idx+1)+' / '+deck.length;
+    var curveCls=item.learningCurve==='Easy'?'curve-easy':item.learningCurve==='Medium'?'curve-medium':'curve-hard';
+    var actionBtn='<a href="revision.html" class="btn-sm btn-rose">Open Visual Lab</a>';
+    if(item.id==='plan-mcq') actionBtn='<button class="btn-sm btn-primary" onclick="exitADHDToTab(\'mcq\')">Open All MCQs (Quiz)</button>';
+    else if(item.id==='plan-q25'||item.id==='plan-q21') actionBtn='<button class="btn-sm btn-primary" onclick="exitADHDToTab(\'learnfast\')">Open Learn Fast</button>';
+
+    document.getElementById('adhd-card-body').innerHTML=
+      '<div class="plan-meta" style="margin-bottom:8px">'+
+        '<span class="badge u'+item.unit+'">'+(item.unit?'Unit '+item.unit:'ALL UNITS')+'</span>'+
+        '<span class="badge '+curveCls+'">'+item.learningCurve+' Curve</span>'+
+        '<span class="badge pred-badge">'+item.marks+'M</span>'+
+        '<span class="badge pred-badge">Pred: '+item.pred+'</span>'+
+      '</div>'+
+      '<h2 style="font-size:1.15rem;margin-bottom:10px">'+item.q+' — '+item.topic+'</h2>'+
+      '<div style="background:var(--surface2);border-left:3px solid var(--amber);border-radius:6px;padding:10px 12px;font-size:.88rem;margin-bottom:10px">'+
+        '<b>2-Min Start Rule:</b> '+item.howToStudy+
+      '</div>'+
+      '<div style="font-size:.85rem;color:var(--muted);margin-bottom:12px"><b>Expected in Exam:</b> '+item.expectedQ+'</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+actionBtn+
+        '<button class="btn-sm" onclick="exitADHDToTab(\'formula\')">Formulas</button>'+
+      '</div>'+
+      '<details class="box-toggle"><summary>Practice PYQ + Verified Answer</summary><div><b>Question:</b> '+item.practicePyq+'\n\n<b>Answer:</b> '+item.practiceAns+'</div></details>';
+  }
+
+  window.exitADHDToTab=function(tabName){
+    toggleADHD(false);
+    var btn=document.querySelector('.tab-btn[data-tab="'+tabName+'"]');
+    if(btn) btn.click();
+  };
+
+  function toggleADHD(force){
+    active=(typeof force==='boolean')?force:!active;
+    overlay.style.display=active?'block':'none';
+    nav.style.display=active?'none':'flex';
+    main.style.display=active?'none':'block';
+    tBtn.textContent=active?'Exit ADHD Mode':'ADHD Mode';
+    if(active){drawCard();drawTimer();} else stopTimer();
+  }
+
+  tBtn.onclick=function(){toggleADHD();};
+  document.getElementById('adhd-exit-btn').onclick=function(){toggleADHD(false);};
+  document.getElementById('adhd-timer-start').onclick=function(){
+    if(running) stopTimer(); else startTimer(secLeft>0?secLeft:15*60, false);
+  };
+  document.getElementById('adhd-timer-break').onclick=function(){startTimer(3*60, true);};
+  document.getElementById('adhd-timer-reset').onclick=function(){stopTimer();secLeft=15*60;isBreak=false;drawTimer();};
+  document.getElementById('adhd-prev').onclick=function(){if(idx>0){idx--;drawCard();}};
+  document.getElementById('adhd-skip').onclick=function(){var d=getDeck();idx=(idx+1)%d.length;drawCard();};
+  document.getElementById('adhd-done-next').onclick=function(){
+    var d=getDeck(), cur=d[idx];
+    if(cur) localStorage.setItem('plan_done_'+cur.id,'1');
+    streak++; localStorage.setItem('os_adhd_streak',String(streak));
+    idx=(idx+1)%d.length;
+    drawCard();
+    startTimer(3*60, true);
+  };
 })();
 </script>
 </body>
