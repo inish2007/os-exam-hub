@@ -3,1113 +3,1115 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>OS Visual Lab – 21CSC202J</title>
-<link rel="stylesheet" href="styles.css"/>
+<title>OS Visual Lab — 21CSC202J</title>
 <script>
 window.MathJax = {
   tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
   startup: { typeset: false }
 };
+(function(){
+  var saved = localStorage.getItem('os_hub_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" async></script>
 <script src="data.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#000000;--surface:#18181b;--surface2:#27272a;--border:#3f3f46;
-  --text:#fafafa;--muted:#a1a1aa;--accent:#6366f1;
-  --amber:#f59e0b;--emerald:#10b981;--rose:#f43f5e;
-  --u1:#1d4ed8;--u2:#047857;--u3:#b45309;--u4:#be123c;--u5:#6d28d9;
+  --bg:#000000;--surface:#0c0c0f;--surface2:#16161b;--border:#27272a;
+  --text:#f4f4f5;--muted:#a1a1aa;--accent:#3b82f6;
+  --amber:#f59e0b;--emerald:#10b981;--rose:#f43f5e;--blue:#3b82f6;
+  --u1:#2563eb;--u2:#059669;--u3:#d97706;--u4:#e11d48;--u5:#7c3aed;
 }
-html{font-size:16px;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
-
-/* TOP BAR */
-#topbar{position:sticky;top:0;z-index:100;background:#000000;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
-#topbar h1{font-size:1.1rem;font-weight:700}
-#topbar h1 span{color:var(--rose)}
-.spacer{flex:1}
-.back-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:.85rem;text-decoration:none}
-.color-legend{display:flex;gap:12px;font-size:.78rem;align-items:center;flex-wrap:wrap}
-.leg{display:flex;align-items:center;gap:4px}
-.leg-dot{width:12px;height:12px;border-radius:50%}
-
-/* SIM TABS */
-#sim-nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surface);scrollbar-width:none;padding:0 8px}
-#sim-nav::-webkit-scrollbar{display:none}
-.sim-btn{background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-.sim-btn:hover{color:var(--text)}
-.sim-btn.active{color:var(--amber);border-color:var(--amber)}
-
-/* CONTENT */
-#sim-content{padding:16px;max-width:1100px;margin:0 auto}
-.sim-panel{display:none}
-.sim-panel.active{display:block}
-
-/* CONTROLS */
-.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.ctrl-row label{font-size:.85rem;color:var(--muted)}
-input[type="text"],input[type="number"],select{background:var(--surface2);border:1px solid var(--border);
-  border-radius:8px;padding:6px 10px;color:var(--text);font-size:.85rem}
-.btn{background:var(--accent);border:none;border-radius:8px;padding:7px 16px;color:#fff;cursor:pointer;font-size:.85rem;font-weight:600;transition:opacity .2s}
-.btn:hover{opacity:.85}
-.btn-amber{background:var(--amber);color:#000}
-.btn-rose{background:var(--rose)}
-.btn-emerald{background:var(--emerald);color:#000}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn-sm{padding:4px 10px;font-size:.8rem}
-
-/* NARRATOR */
-.narrator{background:#0d1117;border:1px solid var(--accent);border-radius:10px;padding:14px;
-  margin:12px 0;font-size:.88rem;line-height:1.7;min-height:60px;white-space:pre-wrap}
-.narrator-title{color:var(--accent);font-weight:700;margin-bottom:6px;font-size:.85rem}
-
-/* SVG CONTAINER */
-.svg-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow-x:auto;padding:8px;margin-bottom:12px}
-svg{display:block}
-
-/* TABLE */
-.sim-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
-.sim-table th{background:var(--surface2);padding:8px;text-align:center;border:1px solid var(--border)}
-.sim-table td{padding:7px;text-align:center;border:1px solid var(--border)}
-.sim-table tr:nth-child(even) td{background:#1a1a1f}
-.fault{color:var(--rose);font-weight:700}
-.hit{color:var(--emerald);font-weight:700}
-.safe{background:#064e3b}
-.blocked{background:#4c0519}
-.active-row{background:#1e1b4b}
-
-/* EXAM VIEW */
-.exam-view{background:#111827;border:2px dashed var(--amber);border-radius:10px;padding:16px;
-  display:none;font-size:.85rem;font-family:monospace;white-space:pre;overflow-x:auto;margin-top:12px}
-.exam-view.show{display:block}
-
-/* BADGES */
-.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700}
-.badge-fault{background:var(--rose);color:#fff}
-.badge-hit{background:var(--emerald);color:#000}
-.badge-safe{background:var(--emerald);color:#000}
-.badge-unsafe{background:var(--rose);color:#fff}
-
-/* SVG REVISION SHEETS */
-.svg-sheet{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
-.svg-sheet-title{padding:10px 16px;font-weight:700;border-bottom:1px solid var(--border);font-size:.95rem}
-.svg-sheet svg{width:100%;max-width:800px;display:block;margin:0 auto;padding:8px}
-
-/* OPTIONAL BACKUP */
-.optional-label{background:#1c1917;border:1px solid var(--amber);border-radius:8px;padding:6px 12px;
-  font-size:.8rem;color:var(--amber);margin-bottom:12px;display:inline-block}
-
-/* Process table for memory */
-.mem-blocks{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
-.mem-block{padding:6px 10px;border-radius:6px;font-size:.8rem;text-align:center;min-width:60px}
-.mem-free{background:var(--surface2);border:1px solid var(--border)}
-.mem-alloc{background:#1e3a5f;border:1px solid var(--u1)}
-.mem-proc{background:var(--accent);color:#fff;border-radius:6px;padding:4px 8px;font-size:.78rem}
-
-@media(max-width:600px){#sim-content{padding:10px}}
-
 [data-theme="light"]{
   --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;
   --text:#0f172a;--muted:#475569;--accent:#2563eb;
 }
-[data-theme="light"] #topbar{background:#ffffff;color:var(--text)}
-[data-theme="light"] .casio-box{background:#f1f5f9;border-color:#cbd5e1;color:#0f172a}
-[data-theme="light"] .casio-key{background:#e2e8f0;border-color:#94a3b8;color:#0f172a}
-[data-theme="light"] .formula-tip{background:#fef3c7;color:#92400e}
-[data-theme="light"] .optional-label{background:#fef3c7;color:#92400e}
-[data-theme="light"] .mem-alloc{background:#dbeafe;color:#1e3a8a}
-.theme-toggle{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.table-wrap, .formula-math{overflow-x:auto;max-width:100%}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;line-height:1.5}
 
+/* TOPBAR */
+#topbar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-size:1.05rem;font-weight:700;white-space:nowrap}
+.brand span{color:var(--rose)}
+.legend{display:flex;gap:10px;font-size:.76rem;color:var(--muted);align-items:center;flex-wrap:wrap}
+.leg-item{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%}
+.spacer{flex:1}
+.btn-sm{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;
+  padding:6px 12px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn-sm:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-emerald{background:var(--emerald);color:#000;border-color:var(--emerald)}
+.btn-rose{background:var(--rose);color:#fff;border-color:var(--rose)}
 
-.pyq-focus-card{background:#0c0c0f;border:1px solid #3f3f46;border-left:4px solid var(--rose);border-radius:10px;padding:12px 14px;margin-bottom:14px}
-[data-theme="light"] .pyq-focus-card{background:#ffffff;border-color:#cbd5e1}
-.pyq-focus-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.pyq-focus-tag{background:var(--rose);color:#fff;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:6px}
-.pyq-focus-q{font-size:.88rem;line-height:1.5;color:var(--text)}
-.pyq-btn-active{background:var(--rose)!important;color:#fff!important;border-color:var(--rose)!important}
+/* NAV */
+#sim-nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surface);
+  scrollbar-width:none;padding:0 12px;gap:4px}
+#sim-nav::-webkit-scrollbar{display:none}
+.sim-btn{background:none;border:none;color:var(--muted);padding:12px 14px;cursor:pointer;font-size:.86rem;
+  font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.sim-btn:hover{color:var(--text)}
+.sim-btn.active{color:var(--amber);border-color:var(--amber)}
 
+/* MAIN & PANELS */
+#sim-content{padding:18px 16px 48px;max-width:1280px;margin:0 auto}
+.sim-panel{display:none}
+.sim-panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}
+
+/* CALM LAB GRID */
+.lab-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+@media(min-width:960px){.lab-grid{grid-template-columns:1.15fr 1fr;align-items:start}}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* PYQ FOCUS CARD */
+.pyq-box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--rose);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.pyq-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.73rem;font-weight:700;white-space:nowrap}
+.badge-rose{background:var(--rose);color:#fff}
+.badge-amber{background:rgba(245,158,11,.16);color:var(--amber);border:1px solid rgba(245,158,11,.4)}
+.badge-emerald{background:rgba(16,185,129,.16);color:var(--emerald);border:1px solid rgba(16,185,129,.4)}
+.badge-blue{background:rgba(59,130,246,.16);color:var(--blue);border:1px solid rgba(59,130,246,.4)}
+.pyq-presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.preset-active{background:var(--rose)!important;color:#fff!important;border-color:var(--rose)!important}
+
+/* 10-SEC RULE & THIS STEP BOX */
+.rule-box{background:var(--surface2);border-left:4px solid var(--blue);border-radius:8px;padding:11px 14px;font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.rule-box b{color:var(--text)}
+.step-hero{background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:10px;padding:14px;margin-bottom:12px}
+.step-hero-lbl{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-bottom:4px}
+.step-hero-msg{font-size:1rem;font-weight:600;line-height:1.45;color:var(--text)}
+.step-hero-sub{font-size:.82rem;color:var(--muted);margin-top:6px}
+
+/* CONTROLS & INPUTS */
+.ctrl-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctrl{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-size:.84rem;min-width:0}
+details.edit-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+details.edit-box>summary{cursor:pointer;font-size:.82rem;font-weight:600;color:var(--muted)}
+details.edit-box .edit-inner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.in-wide{width:100%;max-width:280px}
+
+/* TABLES & SVG */
+.table-wrap{overflow-x:auto;max-width:100%}
+.sim-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:6px}
+.sim-table th,.sim-table td{border:1px solid var(--border);padding:6px 9px;text-align:center}
+.sim-table th{background:var(--surface2);font-weight:700}
+.row-active{background:rgba(245,158,11,.15)!important;font-weight:700}
+.cell-hit{background:rgba(16,185,129,.18);color:var(--emerald);font-weight:700}
+.cell-fault{background:rgba(244,63,94,.18);color:var(--rose);font-weight:700}
+.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;overflow-x:auto}
+.svg-box svg{width:100%;height:auto;display:block;min-width:300px}
+
+/* EXAM VIEW */
+.exam-sheet{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px}
+.exam-sheet.show{display:block}
+.exam-pre{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;white-space:pre-wrap;line-height:1.5;overflow-x:auto}
+
+/* MEMORY BLOCKS */
+.mem-bar{display:flex;flex-direction:column;gap:8px}
+.mem-hole{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.mem-track{height:24px;background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;margin-top:5px}
+.mem-used{background:var(--blue);color:#fff;font-size:.74rem;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.mem-free{background:rgba(16,185,129,.18);color:var(--emerald);font-size:.72rem;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+
+/* SVG THEME-SAFE CLASSES */
+.svg-card-bg{fill:var(--surface2);stroke:var(--border)}
+.svg-txt{fill:var(--text)}
+.svg-muted{fill:var(--muted)}
 </style>
-
-<script>
-(function(){
-  const key = 'os_hub_theme';
-  const saved = localStorage.getItem(key) || 'dark';
-  document.documentElement.setAttribute('data-theme', saved);
-  window.toggleTheme = function(){
-    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', cur);
-    localStorage.setItem(key, cur);
-    const btn = document.getElementById('theme-btn');
-    if (btn) btn.textContent = cur === 'light' ? 'OLED Dark' : 'Light Mode';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    const btn = document.getElementById('theme-btn');
-    if (btn) btn.textContent = saved === 'light' ? 'OLED Dark' : 'Light Mode';
-  });
-})();
-</script>
-
 </head>
 <body>
-<div id="topbar">
-  <h1>OS <span>Visual Lab</span></h1>
-  <div class="color-legend">
-    <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>Active</div>
-    <div class="leg"><div class="leg-dot" style="background:var(--emerald)"></div>Hit/Safe</div>
-    <div class="leg"><div class="leg-dot" style="background:var(--rose)"></div>Fault/Blocked</div>
+
+<header id="topbar">
+  <div class="brand">OS <span>Visual Lab</span></div>
+  <div class="legend">
+    <span class="leg-item"><span class="dot" style="background:var(--amber)"></span>Active Step</span>
+    <span class="leg-item"><span class="dot" style="background:var(--emerald)"></span>Hit / Safe / Done</span>
+    <span class="leg-item"><span class="dot" style="background:var(--rose)"></span>Fault / Blocked</span>
   </div>
   <div class="spacer"></div>
-  <button id="theme-btn" class="theme-toggle" onclick="toggleTheme()">Light Mode</button>
-  <a href="index.html" class="back-btn">← Study Hub</a>
-</div>
+  <button id="theme-btn" class="btn-sm" onclick="toggleTheme()">Light Mode</button>
+  <a href="index.html" class="btn-sm btn-primary">Study Hub</a>
+</header>
 
 <nav id="sim-nav">
-  <button class="sim-btn active" data-sim="disk"> Disk</button>
-  <button class="sim-btn" data-sim="cpu"> CPU</button>
-  <button class="sim-btn" data-sim="page"> Pages</button>
-  <button class="sim-btn" data-sim="mem"> Memory Fit</button>
-  <button class="sim-btn" data-sim="addr"> Address</button>
-  <button class="sim-btn" data-sim="sheets"> Revision SVGs</button>
-  <button class="sim-btn" data-sim="bankers"> Banker's</button>
+  <button class="sim-btn active" data-sim="disk">1. Disk (Q27 • 15M)</button>
+  <button class="sim-btn" data-sim="page">2. Pages (Q27 • 15M)</button>
+  <button class="sim-btn" data-sim="mem">3. Memory Fit (Q24 • 8M)</button>
+  <button class="sim-btn" data-sim="cpu">4. CPU (Q23 • 8M)</button>
+  <button class="sim-btn" data-sim="sheets">5. Theory SVGs (U1–U5)</button>
+  <button class="sim-btn" data-sim="backup">6. Optional Backup</button>
 </nav>
 
 <main id="sim-content">
 
-<!-- ========== DISK SCHEDULING ========== -->
-<div class="sim-panel active" id="sim-disk">
-  <div class="pyq-focus-card" id="disk-pyq-card"></div>
-  <h2 style="margin-bottom:12px"> Disk Scheduling Simulator</h2>
-  <div class="ctrl-row">
-    <label>Algorithm:</label>
-    <select id="disk-algo">
-      <option value="FCFS">FCFS</option><option value="SSTF">SSTF</option>
-      <option value="SCAN">SCAN</option><option value="CSCAN">C-SCAN</option>
-      <option value="LOOK">LOOK</option><option value="CLOOK">C-LOOK</option>
-    </select>
-    <label>Head:</label><input type="number" id="disk-head" value="53" style="width:70px"/>
-    <label>Queue:</label><input type="text" id="disk-queue" value="98,183,37,122,14,124,65,67" style="width:260px"/>
-    <label>Cylinders:</label><input type="number" id="disk-cyl" value="200" style="width:70px"/>
+<!-- ========== 1. DISK SCHEDULING ========== -->
+<section class="sim-panel active" id="sim-disk">
+  <div class="pyq-presets">
+    <span style="font-size:.8rem;color:var(--muted);font-weight:600">Pick PYQ:</span>
+    <div id="disk-presets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
   </div>
-  <div class="ctrl-row">
-    <span style="color:var(--muted);font-size:.82rem">PYQ Presets:</span>
-    <div id="disk-presets"></div>
-  </div>
-  <div class="ctrl-row">
-    <button class="btn" onclick="diskStepMode(999)">Run / Final Step</button>
-    <button class="btn btn-outline btn-sm" onclick="diskStepMode(0)">Reset</button>
-    <button class="btn btn-outline btn-sm" onclick="diskStepMode(-1)">Prev Step</button>
-    <button class="btn btn-outline btn-sm" onclick="diskStepMode(1)">Next Step</button>
-    <button class="btn btn-outline" onclick="toggleExam('disk-exam')">Exam View</button>
-    <span id="disk-result" style="color:var(--amber);font-weight:700;font-size:1rem"></span>
-  </div>
-  <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="disk-narr">Select an algorithm and click Run.</div></div>
-  <div class="svg-wrap"><svg id="disk-svg" width="800" height="260" viewBox="0 0 800 260"></svg></div>
-  <div class="exam-view" id="disk-exam"></div>
-  <div id="disk-table-wrap"></div>
-</div>
+  <div class="pyq-box" id="disk-pyq-card"></div>
 
-<!-- ========== CPU SCHEDULING ========== -->
-<div class="sim-panel" id="sim-cpu">
-  <div class="pyq-focus-card" id="cpu-pyq-card"></div>
-  <h2 style="margin-bottom:12px"> CPU Scheduling Simulator</h2>
-  <div class="ctrl-row">
-    <label>Algorithm:</label>
-    <select id="cpu-algo">
-      <option value="FCFS">FCFS</option><option value="SJF">SJF (Non-preemptive)</option>
-      <option value="SRTF">SRTF (Preemptive SJF)</option><option value="Priority">Priority (Non-preemptive)</option>
+  <div class="ctrl-bar">
+    <label style="font-size:.84rem;font-weight:600">Algorithm:</label>
+    <select id="disk-algo" class="ctrl">
+      <option value="FCFS">FCFS (Arrival Order)</option>
+      <option value="SSTF">SSTF (Closest First)</option>
+      <option value="SCAN">SCAN (Elevator to End)</option>
+      <option value="CSCAN">C-SCAN (One-Way Elevator)</option>
+      <option value="LOOK">LOOK (Stop at Last Req)</option>
+      <option value="CLOOK">C-LOOK (Jump to Lowest)</option>
+    </select>
+    <button class="btn-sm" onclick="diskStep(-1)">Prev</button>
+    <button class="btn-sm btn-primary" onclick="diskStep(1)">Next Step</button>
+    <button class="btn-sm" onclick="diskStep(0)">Reset</button>
+    <button class="btn-sm btn-emerald" onclick="diskStep(999)">Show Final Answer</button>
+    <button class="btn-sm" onclick="toggleExam('disk-exam')">Exam Sheet</button>
+  </div>
+
+  <div class="rule-box" id="disk-rule"></div>
+
+  <details class="edit-box">
+    <summary>Edit Numbers (Optional — Uses PYQ by default)</summary>
+    <div class="edit-inner">
+      <label>Head: <input type="number" id="disk-head" class="ctrl" value="50" style="width:75px"/></label>
+      <label>Cylinders: <input type="number" id="disk-cyl" class="ctrl" value="100" style="width:80px"/></label>
+      <label style="flex:1;min-width:200px">Queue: <input type="text" id="disk-queue" class="ctrl in-wide" value="45,21,67,90,4,50,89,52,61,87,25"/></label>
+      <button class="btn-sm btn-primary" onclick="diskStep(1,true)">Apply</button>
+    </div>
+  </details>
+
+  <div class="lab-grid">
+    <div class="svg-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="font-size:.88rem">Head Movement Path</b>
+        <span class="badge badge-amber" id="disk-badge">Step 1</span>
+      </div>
+      <svg id="disk-svg" viewBox="0 0 760 250"></svg>
+    </div>
+    <div>
+      <div class="step-hero">
+        <div class="step-hero-lbl" id="disk-step-lbl">THIS STEP</div>
+        <div class="step-hero-msg" id="disk-step-msg">Click Next Step to watch the head move.</div>
+        <div class="step-hero-sub" id="disk-step-sub"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:.88rem">Move-by-Move Table</b>
+        <div class="table-wrap" id="disk-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+  <div class="exam-sheet" id="disk-exam"></div>
+</section>
+
+<!-- ========== 2. PAGE REPLACEMENT ========== -->
+<section class="sim-panel" id="sim-page">
+  <div class="pyq-presets">
+    <span style="font-size:.8rem;color:var(--muted);font-weight:600">Pick PYQ:</span>
+    <div id="page-presets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  </div>
+  <div class="pyq-box" id="page-pyq-card"></div>
+
+  <div class="ctrl-bar">
+    <label style="font-size:.84rem;font-weight:600">Algorithm:</label>
+    <select id="page-algo" class="ctrl">
+      <option value="FIFO">FIFO (Oldest Out)</option>
+      <option value="LRU">LRU (Least Recently Used)</option>
+      <option value="Optimal">Optimal (Farthest Future)</option>
+    </select>
+    <button class="btn-sm" onclick="pageStep(-1)">Prev</button>
+    <button class="btn-sm btn-primary" onclick="pageStep(1)">Next Step</button>
+    <button class="btn-sm" onclick="pageStep(0)">Reset</button>
+    <button class="btn-sm btn-emerald" onclick="pageStep(999)">Show Final Answer</button>
+    <button class="btn-sm" onclick="toggleExam('page-exam')">Exam Sheet</button>
+  </div>
+
+  <div class="rule-box" id="page-rule"></div>
+
+  <details class="edit-box">
+    <summary>Edit Numbers (Optional)</summary>
+    <div class="edit-inner">
+      <label>Frames: <input type="number" id="page-frames" class="ctrl" value="3" min="1" max="7" style="width:70px"/></label>
+      <label style="flex:1;min-width:200px">Reference String: <input type="text" id="page-ref" class="ctrl in-wide" value="7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1"/></label>
+      <button class="btn-sm btn-primary" onclick="pageStep(1,true)">Apply</button>
+    </div>
+  </details>
+
+  <div class="step-hero">
+    <div class="step-hero-lbl" id="page-step-lbl">THIS STEP</div>
+    <div class="step-hero-msg" id="page-step-msg">Click Next Step to place the next page.</div>
+    <div class="step-hero-sub" id="page-step-sub"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <b style="font-size:.9rem">Frame Grid (F = Fault, H = Hit)</b>
+      <span class="badge badge-amber" id="page-badge">Faults: 0 | Hits: 0</span>
+    </div>
+    <div class="table-wrap" id="page-grid"></div>
+  </div>
+  <div class="exam-sheet" id="page-exam"></div>
+</section>
+
+<!-- ========== 3. MEMORY FIT ========== -->
+<section class="sim-panel" id="sim-mem">
+  <div class="pyq-presets">
+    <span style="font-size:.8rem;color:var(--muted);font-weight:600">Pick PYQ:</span>
+    <div id="mem-presets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  </div>
+  <div class="pyq-box" id="mem-pyq-card"></div>
+
+  <div class="ctrl-bar">
+    <label style="font-size:.84rem;font-weight:600">Algorithm:</label>
+    <select id="mem-algo" class="ctrl">
+      <option value="Best">Best Fit (Smallest Valid Hole)</option>
+      <option value="First">First Fit (First Valid Hole)</option>
+      <option value="Worst">Worst Fit (Largest Hole)</option>
+    </select>
+    <button class="btn-sm" onclick="memStep(-1)">Prev</button>
+    <button class="btn-sm btn-primary" onclick="memStep(1)">Next Step</button>
+    <button class="btn-sm" onclick="memStep(0)">Reset</button>
+    <button class="btn-sm btn-emerald" onclick="memStep(999)">Show Final Answer</button>
+    <button class="btn-sm" onclick="toggleExam('mem-exam')">Exam Sheet</button>
+  </div>
+
+  <div class="rule-box" id="mem-rule"></div>
+
+  <details class="edit-box">
+    <summary>Edit Numbers (Optional)</summary>
+    <div class="edit-inner">
+      <label>Holes (KB): <input type="text" id="mem-holes" class="ctrl in-wide" value="720,112,345,412,505,245,600"/></label>
+      <label>Processes (KB): <input type="text" id="mem-procs" class="ctrl in-wide" value="330,98,350,500,580,680"/></label>
+      <button class="btn-sm btn-primary" onclick="memStep(1,true)">Apply</button>
+    </div>
+  </details>
+
+  <div class="lab-grid">
+    <div class="card">
+      <b style="font-size:.9rem">Memory Holes Filling Up</b>
+      <div class="mem-bar" id="mem-bars" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <div class="step-hero">
+        <div class="step-hero-lbl" id="mem-step-lbl">THIS STEP</div>
+        <div class="step-hero-msg" id="mem-step-msg">Click Next Step to allocate the next process.</div>
+        <div class="step-hero-sub" id="mem-step-sub"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:.88rem">Allocation Summary</b>
+        <div class="table-wrap" id="mem-table"></div>
+      </div>
+    </div>
+  </div>
+  <div class="exam-sheet" id="mem-exam"></div>
+</section>
+
+<!-- ========== 4. CPU SCHEDULING ========== -->
+<section class="sim-panel" id="sim-cpu">
+  <div class="pyq-presets">
+    <span style="font-size:.8rem;color:var(--muted);font-weight:600">Pick PYQ:</span>
+    <div id="cpu-presets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  </div>
+  <div class="pyq-box" id="cpu-pyq-card"></div>
+
+  <div class="ctrl-bar">
+    <label style="font-size:.84rem;font-weight:600">Algorithm:</label>
+    <select id="cpu-algo" class="ctrl">
+      <option value="FCFS">FCFS</option>
+      <option value="SJF">SJF (Non-preemptive)</option>
+      <option value="Priority">Priority (Lower # = Higher)</option>
       <option value="RR">Round Robin</option>
     </select>
-    <label>Quantum:</label><input type="number" id="cpu-quantum" value="2" style="width:60px"/>
-  </div>
-  <div id="cpu-proc-table" style="overflow-x:auto;margin-bottom:10px"></div>
-  <div class="ctrl-row">
-    <button class="btn btn-sm btn-outline" onclick="addProcess()">+ Add Process</button>
-    <button class="btn btn-sm btn-rose" onclick="clearProcesses()">Clear</button>
-    <span style="color:var(--muted);font-size:.82rem">PYQ:</span>
-    <div id="cpu-presets"></div>
-  </div>
-  <div class="ctrl-row">
-    <button class="btn" onclick="runCPU()">▶ Run</button>
-    <button class="btn btn-outline" onclick="toggleExam('cpu-exam')"> Exam View</button>
-  </div>
-  <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="cpu-narr">Configure processes and click Run.</div></div>
-  <div class="svg-wrap"><svg id="cpu-svg" width="800" height="80" viewBox="0 0 800 80"></svg></div>
-  <div id="cpu-result-table"></div>
-  <div class="exam-view" id="cpu-exam"></div>
-</div>
-
-<!-- ========== PAGE REPLACEMENT ========== -->
-<div class="sim-panel" id="sim-page">
-  <div class="pyq-focus-card" id="page-pyq-card"></div>
-  <h2 style="margin-bottom:12px"> Page Replacement Simulator</h2>
-  <div class="ctrl-row">
-    <label>Algorithm:</label>
-    <select id="page-algo">
-      <option value="FIFO">FIFO</option><option value="LRU">LRU</option><option value="Optimal">Optimal</option>
-    </select>
-    <label>Frames:</label><input type="number" id="page-frames" value="3" min="1" max="8" style="width:60px"/>
-    <label>Ref String:</label><input type="text" id="page-ref" value="7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1" style="width:300px"/>
-  </div>
-  <div class="ctrl-row">
-    <span style="color:var(--muted);font-size:.82rem">PYQ:</span>
-    <div id="page-presets"></div>
-  </div>
-  <div class="ctrl-row">
-    <button class="btn" onclick="pageStepMode(999)">Run / Final Step</button>
-    <button class="btn btn-outline btn-sm" onclick="pageStepMode(0)">Reset</button>
-    <button class="btn btn-outline btn-sm" onclick="pageStepMode(-1)">Prev Step</button>
-    <button class="btn btn-outline btn-sm" onclick="pageStepMode(1)">Next Step</button>
-    <button class="btn btn-outline" onclick="toggleExam('page-exam')">Exam View</button>
-    <span id="page-result" style="font-size:1rem;font-weight:700;color:var(--amber)"></span>
-  </div>
-  <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="page-narr">Configure and click Run.</div></div>
-  <div style="overflow-x:auto"><div id="page-grid"></div></div>
-  <div class="exam-view" id="page-exam"></div>
-</div>
-
-<!-- ========== MEMORY FIT ========== -->
-<div class="sim-panel" id="sim-mem">
-  <div class="pyq-focus-card" id="mem-pyq-card"></div>
-  <h2 style="margin-bottom:12px"> Memory Fit Simulator</h2>
-  <div class="ctrl-row">
-    <label>Algorithm:</label>
-    <select id="mem-algo">
-      <option value="First">First Fit</option><option value="Best">Best Fit</option><option value="Worst">Worst Fit</option>
-    </select>
-    <label>Holes (KB):</label><input type="text" id="mem-holes" value="100,500,200,300,600" style="width:200px"/>
-    <label>Processes (KB):</label><input type="text" id="mem-procs" value="212,417,112,426" style="width:180px"/>
-  </div>
-  <div class="ctrl-row">
-    <span style="color:var(--muted);font-size:.82rem">PYQ:</span>
-    <div id="mem-presets"></div>
-  </div>
-  <div class="ctrl-row">
-    <button class="btn" onclick="runMem()">▶ Run</button>
-    <button class="btn btn-outline" onclick="toggleExam('mem-exam')"> Exam View</button>
-  </div>
-  <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="mem-narr">Configure and click Run.</div></div>
-  <div id="mem-visual"></div>
-  <div class="exam-view" id="mem-exam"></div>
-</div>
-
-<!-- ========== ADDRESS TRANSLATION ========== -->
-<div class="sim-panel" id="sim-addr">
-  <h2 style="margin-bottom:12px"> Logical → Physical Address Translator</h2>
-  <div class="ctrl-row">
-    <label>Logical Address (decimal):</label>
-    <input type="number" id="addr-la" value="2050" style="width:120px"/>
-    <label>Page Size (bytes):</label>
-    <input type="number" id="addr-pgsz" value="1024" style="width:100px"/>
-  </div>
-  <div class="ctrl-row">
-    <label>Frame Table (frame[pageNo]=frameNo, comma-sep):</label>
-    <input type="text" id="addr-frames" value="5,2,8,1,7" style="width:200px"/>
-    <label>TLB Hit Ratio h:</label><input type="number" id="addr-h" value="0.9" step="0.01" min="0" max="1" style="width:70px"/>
-    <label>t_TLB (ns):</label><input type="number" id="addr-tlb" value="20" style="width:70px"/>
-    <label>t_mem (ns):</label><input type="number" id="addr-mem" value="200" style="width:70px"/>
-  </div>
-  <div class="ctrl-row"><button class="btn" onclick="runAddr()">▶ Translate</button></div>
-  <div class="narrator"><div class="narrator-title"> Result</div><div id="addr-narr">Fill inputs and click Translate.</div></div>
-</div>
-
-<!-- ========== REVISION SVG SHEETS ========== -->
-<div class="sim-panel" id="sim-sheets">
-  <h2 style="margin-bottom:16px"> Revision SVG Sheets</h2>
-
-  <!-- OS Structures -->
-  <div class="svg-sheet">
-    <div class="svg-sheet-title">OS Structures (Monolithic → Layered → Microkernel)</div>
-    <svg viewBox="0 0 760 220" style="max-width:760px">
-      <!-- Monolithic -->
-      <rect x="20" y="20" width="200" height="180" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="120" y="45" text-anchor="middle" fill="#93c5fd" font-weight="bold" font-size="13">Monolithic</text>
-      <rect x="30" y="55" width="180" height="30" rx="5" fill="#0f172a" stroke="#475569"/>
-      <text x="120" y="75" text-anchor="middle" fill="#94a3b8" font-size="11">User Applications</text>
-      <rect x="30" y="95" width="180" height="90" rx="5" fill="#1e1b4b" stroke="#6366f1"/>
-      <text x="120" y="115" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">Kernel Space</text>
-      <text x="120" y="135" text-anchor="middle" fill="#818cf8" font-size="10">FS + MM + Device + IPC</text>
-      <text x="120" y="155" text-anchor="middle" fill="#818cf8" font-size="10">Scheduler + System Calls</text>
-      <text x="120" y="175" text-anchor="middle" fill="#c084fc" font-size="9">All in one binary (fast)</text>
-      <!-- Layered -->
-      <rect x="260" y="20" width="200" height="180" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-      <text x="360" y="45" text-anchor="middle" fill="#6ee7b7" font-weight="bold" font-size="13">Layered</text>
-      <rect x="270" y="55" width="180" height="24" rx="4" fill="#134e4a"/>
-      <text x="360" y="72" text-anchor="middle" fill="#99f6e4" font-size="10">Layer N: User Interface</text>
-      <rect x="270" y="85" width="180" height="24" rx="4" fill="#0f3d38"/>
-      <text x="360" y="102" text-anchor="middle" fill="#99f6e4" font-size="10">Layer N-1: I/O</text>
-      <rect x="270" y="115" width="180" height="24" rx="4" fill="#0d3330"/>
-      <text x="360" y="132" text-anchor="middle" fill="#99f6e4" font-size="10">Layer 2: Memory Mgmt</text>
-      <rect x="270" y="145" width="180" height="24" rx="4" fill="#0a2d2a"/>
-      <text x="360" y="162" text-anchor="middle" fill="#99f6e4" font-size="10">Layer 1: CPU Scheduling</text>
-      <rect x="270" y="175" width="180" height="20" rx="4" fill="#082623"/>
-      <text x="360" y="189" text-anchor="middle" fill="#6ee7b7" font-size="9">Layer 0: Hardware</text>
-      <!-- Microkernel -->
-      <rect x="500" y="20" width="220" height="180" rx="8" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
-      <text x="610" y="45" text-anchor="middle" fill="#d8b4fe" font-weight="bold" font-size="13">Microkernel</text>
-      <rect x="510" y="55" width="200" height="28" rx="4" fill="#1e0a3c"/>
-      <text x="610" y="74" text-anchor="middle" fill="#c4b5fd" font-size="10">FS Server | Device Driver | IPC</text>
-      <text x="610" y="88" text-anchor="middle" fill="#a78bfa" font-size="9">(User Space)</text>
-      <rect x="510" y="105" width="200" height="40" rx="4" fill="#2e1065" stroke="#7c3aed"/>
-      <text x="610" y="122" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="bold">Microkernel</text>
-      <text x="610" y="137" text-anchor="middle" fill="#c4b5fd" font-size="9">IPC + Basic Scheduling + MM</text>
-      <rect x="510" y="155" width="200" height="38" rx="4" fill="#1e0a3c"/>
-      <text x="610" y="172" text-anchor="middle" fill="#a78bfa" font-size="10">Hardware Abstraction</text>
-      <text x="610" y="188" text-anchor="middle" fill="#7c3aed" font-size="9">Secure, stable, slower IPC</text>
-    </svg>
+    <label style="font-size:.82rem;color:var(--muted)">Q: <input type="number" id="cpu-quantum" class="ctrl" value="4" style="width:60px"/></label>
+    <button class="btn-sm" onclick="cpuStep(-1)">Prev</button>
+    <button class="btn-sm btn-primary" onclick="cpuStep(1)">Next Step</button>
+    <button class="btn-sm" onclick="cpuStep(0)">Reset</button>
+    <button class="btn-sm btn-emerald" onclick="cpuStep(999)">Show Final Answer</button>
+    <button class="btn-sm" onclick="toggleExam('cpu-exam')">Exam Sheet</button>
   </div>
 
-  <!-- 5-State Process Diagram -->
-  <div class="svg-sheet">
-    <div class="svg-sheet-title">5-State Process Transition Diagram</div>
-    <svg viewBox="0 0 760 240" style="max-width:760px">
-      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
-      <!-- States -->
-      <circle cx="100" cy="120" r="38" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
-      <text x="100" y="116" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="bold">NEW</text>
-      <text x="100" y="130" text-anchor="middle" fill="#64748b" font-size="10">created</text>
-      <circle cx="260" cy="80" r="40" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-      <text x="260" y="76" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">READY</text>
-      <text x="260" y="92" text-anchor="middle" fill="#047857" font-size="10">waiting for CPU</text>
-      <circle cx="430" cy="80" r="42" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
-      <text x="430" y="76" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="bold">RUNNING</text>
-      <text x="430" y="92" text-anchor="middle" fill="#818cf8" font-size="10">has CPU</text>
-      <circle cx="600" cy="80" r="40" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
-      <text x="600" y="76" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="bold">WAITING</text>
-      <text x="600" y="92" text-anchor="middle" fill="#f43f5e" font-size="10">I/O or event</text>
-      <circle cx="430" cy="190" r="40" fill="#1c1a09" stroke="#f59e0b" stroke-width="2"/>
-      <text x="430" y="186" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">TERMINATED</text>
-      <text x="430" y="202" text-anchor="middle" fill="#b45309" font-size="10">finished</text>
-      <!-- Arrows -->
-      <line x1="138" y1="108" x2="218" y2="88" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="175" y="92" text-anchor="middle" fill="#94a3b8" font-size="9">admitted</text>
-      <line x1="300" y1="80" x2="386" y2="80" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="343" y="74" text-anchor="middle" fill="#94a3b8" font-size="9">dispatch</text>
-      <line x1="386" y1="90" x2="302" y2="90" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="344" y="104" text-anchor="middle" fill="#94a3b8" font-size="9">timeout/preempt</text>
-      <line x1="472" y1="80" x2="558" y2="80" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="515" y="74" text-anchor="middle" fill="#94a3b8" font-size="9">I/O wait</text>
-      <line x1="558" y1="92" x2="474" y2="92" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="516" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">I/O complete</text>
-      <line x1="430" y1="122" x2="430" y2="148" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
-      <text x="445" y="142" fill="#94a3b8" font-size="9">exit</text>
-      <!-- PCB box -->
-      <rect x="650" y="30" width="100" height="150" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
-      <text x="700" y="52" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">PCB</text>
-      <text x="700" y="70" text-anchor="middle" fill="#818cf8" font-size="9">Process State</text>
-      <text x="700" y="85" text-anchor="middle" fill="#818cf8" font-size="9">PID</text>
-      <text x="700" y="100" text-anchor="middle" fill="#818cf8" font-size="9">Program Counter</text>
-      <text x="700" y="115" text-anchor="middle" fill="#818cf8" font-size="9">CPU Registers</text>
-      <text x="700" y="130" text-anchor="middle" fill="#818cf8" font-size="9">Memory Limits</text>
-      <text x="700" y="145" text-anchor="middle" fill="#818cf8" font-size="9">Open Files</text>
-      <text x="700" y="160" text-anchor="middle" fill="#818cf8" font-size="9">I/O Status</text>
-    </svg>
+  <div class="rule-box" id="cpu-rule"></div>
+
+  <details class="edit-box">
+    <summary>Edit Processes (Optional)</summary>
+    <div id="cpu-proc-table" class="table-wrap" style="margin-top:8px"></div>
+    <div class="ctrl-bar" style="margin-top:8px;margin-bottom:0">
+      <button class="btn-sm" onclick="addCpuProc()">+ Add Process</button>
+      <button class="btn-sm btn-primary" onclick="cpuStep(1,true)">Apply</button>
+    </div>
+  </details>
+
+  <div class="lab-grid">
+    <div class="svg-box">
+      <b style="font-size:.88rem">Live Gantt Chart</b>
+      <svg id="cpu-svg" viewBox="0 0 760 90" style="margin-top:8px"></svg>
+    </div>
+    <div>
+      <div class="step-hero">
+        <div class="step-hero-lbl" id="cpu-step-lbl">THIS STEP</div>
+        <div class="step-hero-msg" id="cpu-step-msg">Click Next Step to dispatch the next CPU burst.</div>
+        <div class="step-hero-sub" id="cpu-step-sub"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:.88rem">CT, TAT &amp; WT Table</b>
+        <div class="table-wrap" id="cpu-result-table"></div>
+      </div>
+    </div>
+  </div>
+  <div class="exam-sheet" id="cpu-exam"></div>
+</section>
+
+<!-- ========== 5. THEORY REVISION SVGs ========== -->
+<section class="sim-panel" id="sim-sheets">
+  <div class="grid-2">
+    <!-- Unit 1: OS Structures -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b>Unit 1: OS Structures (Monolithic vs Layered vs Microkernel)</b>
+        <span class="badge badge-blue">Q21b • 8M</span>
+      </div>
+      <div class="rule-box"><b>Read in 10 Seconds:</b> Monolithic puts everything in kernel (fast, hard to debug). Microkernel keeps only essentials in kernel and runs services in user space (safe, slower IPC).</div>
+      <div class="svg-box" style="padding:8px">
+        <svg viewBox="0 0 680 185">
+          <rect x="10" y="10" width="205" height="165" rx="8" class="svg-card-bg"/>
+          <text x="112" y="32" text-anchor="middle" fill="#3b82f6" font-weight="700" font-size="13">Monolithic</text>
+          <rect x="24" y="44" width="177" height="32" rx="5" fill="rgba(59,130,246,.15)" stroke="#3b82f6"/>
+          <text x="112" y="64" text-anchor="middle" class="svg-txt" font-size="11">User Programs</text>
+          <rect x="24" y="86" width="177" height="75" rx="5" fill="rgba(59,130,246,.25)" stroke="#3b82f6"/>
+          <text x="112" y="108" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">Kernel (All Services)</text>
+          <text x="112" y="126" text-anchor="middle" class="svg-muted" font-size="10">FS + Memory + Drivers + IPC</text>
+          <text x="112" y="146" text-anchor="middle" fill="#10b981" font-size="10">Fast, tightly coupled</text>
+
+          <rect x="235" y="10" width="205" height="165" rx="8" class="svg-card-bg"/>
+          <text x="337" y="32" text-anchor="middle" fill="#10b981" font-weight="700" font-size="13">Layered</text>
+          <rect x="249" y="44" width="177" height="22" rx="4" fill="rgba(16,185,129,.22)" stroke="#10b981"/>
+          <text x="337" y="59" text-anchor="middle" class="svg-txt" font-size="10">Layer N: User Interface</text>
+          <rect x="249" y="71" width="177" height="22" rx="4" fill="rgba(16,185,129,.16)" stroke="#10b981"/>
+          <text x="337" y="86" text-anchor="middle" class="svg-txt" font-size="10">Layer 2: Memory &amp; I/O</text>
+          <rect x="249" y="98" width="177" height="22" rx="4" fill="rgba(16,185,129,.12)" stroke="#10b981"/>
+          <text x="337" y="113" text-anchor="middle" class="svg-txt" font-size="10">Layer 1: CPU Scheduling</text>
+          <rect x="249" y="125" width="177" height="22" rx="4" fill="rgba(16,185,129,.08)" stroke="#10b981"/>
+          <text x="337" y="140" text-anchor="middle" class="svg-txt" font-size="10">Layer 0: Hardware</text>
+          <text x="337" y="164" text-anchor="middle" class="svg-muted" font-size="10">Easy debug, layer overhead</text>
+
+          <rect x="460" y="10" width="210" height="165" rx="8" class="svg-card-bg"/>
+          <text x="565" y="32" text-anchor="middle" fill="#f59e0b" font-weight="700" font-size="13">Microkernel</text>
+          <rect x="474" y="44" width="182" height="36" rx="5" fill="rgba(245,158,11,.15)" stroke="#f59e0b"/>
+          <text x="565" y="61" text-anchor="middle" class="svg-txt" font-size="10">FS &amp; Drivers in User Space</text>
+          <text x="565" y="74" text-anchor="middle" class="svg-muted" font-size="9">(Isolated — crashes don't kill OS)</text>
+          <rect x="474" y="90" width="182" height="42" rx="5" fill="rgba(245,158,11,.25)" stroke="#f59e0b"/>
+          <text x="565" y="109" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">Tiny Kernel</text>
+          <text x="565" y="124" text-anchor="middle" class="svg-muted" font-size="9">IPC + Basic MM + Scheduling</text>
+          <text x="565" y="156" text-anchor="middle" fill="#f59e0b" font-size="10">Reliable, slower IPC</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Unit 2: 5-State Diagram & PCB -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b>Unit 2: 5-State Process Diagram &amp; PCB</b>
+        <span class="badge badge-emerald">Q22a • 82%</span>
+      </div>
+      <div class="rule-box"><b>Read in 10 Seconds:</b> Only 1 process per core is <b>Running</b>. Waiting for disk/I/O sends it to <b>Waiting</b>, then back to <b>Ready</b> (never straight to Running!).</div>
+      <div class="svg-box" style="padding:8px">
+        <svg viewBox="0 0 680 185">
+          <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#94a3b8"/></marker></defs>
+          <circle cx="58" cy="85" r="32" fill="rgba(59,130,246,.2)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="58" y="89" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">NEW</text>
+          <circle cx="185" cy="60" r="34" fill="rgba(16,185,129,.2)" stroke="#10b981" stroke-width="2"/>
+          <text x="185" y="64" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">READY</text>
+          <circle cx="330" cy="60" r="36" fill="rgba(245,158,11,.22)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="330" y="64" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">RUNNING</text>
+          <circle cx="475" cy="60" r="34" fill="rgba(244,63,94,.2)" stroke="#f43f5e" stroke-width="2"/>
+          <text x="475" y="64" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700">WAITING</text>
+          <circle cx="330" cy="148" r="32" fill="rgba(148,163,184,.18)" stroke="#94a3b8" stroke-width="2"/>
+          <text x="330" y="152" text-anchor="middle" class="svg-txt" font-size="9.5" font-weight="700">TERMINATED</text>
+
+          <line x1="90" y1="77" x2="149" y2="65" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+          <line x1="220" y1="54" x2="292" y2="54" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="256" y="47" text-anchor="middle" class="svg-muted" font-size="9">dispatch</text>
+          <line x1="292" y1="67" x2="220" y2="67" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="256" y="82" text-anchor="middle" class="svg-muted" font-size="9">timeout</text>
+          <line x1="367" y1="54" x2="439" y2="54" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="403" y="47" text-anchor="middle" class="svg-muted" font-size="9">I/O wait</text>
+          <line x1="452" y1="88" x2="215" y2="85" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="335" y="106" text-anchor="middle" class="svg-muted" font-size="9">I/O done -&gt; Ready</text>
+          <line x1="330" y1="97" x2="330" y2="114" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect x="535" y="14" width="135" height="156" rx="8" class="svg-card-bg"/>
+          <text x="602" y="34" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">PCB Fields</text>
+          <text x="602" y="54" text-anchor="middle" class="svg-txt" font-size="10">Process State &amp; PID</text>
+          <text x="602" y="74" text-anchor="middle" class="svg-txt" font-size="10">Program Counter</text>
+          <text x="602" y="94" text-anchor="middle" class="svg-txt" font-size="10">CPU Registers</text>
+          <text x="602" y="114" text-anchor="middle" class="svg-txt" font-size="10">Scheduling Priority</text>
+          <text x="602" y="134" text-anchor="middle" class="svg-txt" font-size="10">Memory Limits</text>
+          <text x="602" y="154" text-anchor="middle" class="svg-txt" font-size="10">Open Files / I/O</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Unit 2: Multithreading Models -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b>Unit 2: Multithreading Models</b>
+        <span class="badge badge-emerald">Nov25 Q22b</span>
+      </div>
+      <div class="rule-box"><b>Read in 10 Seconds:</b> <b>Many-to-One</b> = 1 blocking call freezes all user threads. <b>One-to-One</b> = true parallel multicore speed (used by Windows/Linux).</div>
+      <div class="svg-box" style="padding:8px">
+        <svg viewBox="0 0 680 155">
+          <rect x="10" y="10" width="205" height="135" rx="8" class="svg-card-bg"/>
+          <text x="112" y="30" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="700">Many-to-One</text>
+          <circle cx="65" cy="60" r="10" fill="#3b82f6"/><circle cx="112" cy="60" r="10" fill="#3b82f6"/><circle cx="159" cy="60" r="10" fill="#3b82f6"/>
+          <circle cx="112" cy="112" r="12" fill="#f59e0b"/>
+          <line x1="65" y1="70" x2="108" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="112" y1="70" x2="112" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="159" y1="70" x2="116" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="112" y="138" text-anchor="middle" class="svg-muted" font-size="9.5">1 blocks -&gt; all block</text>
+
+          <rect x="235" y="10" width="205" height="135" rx="8" class="svg-card-bg"/>
+          <text x="337" y="30" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">One-to-One</text>
+          <circle cx="290" cy="60" r="10" fill="#3b82f6"/><circle cx="337" cy="60" r="10" fill="#3b82f6"/><circle cx="384" cy="60" r="10" fill="#3b82f6"/>
+          <circle cx="290" cy="112" r="12" fill="#10b981"/><circle cx="337" cy="112" r="12" fill="#10b981"/><circle cx="384" cy="112" r="12" fill="#10b981"/>
+          <line x1="290" y1="70" x2="290" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="337" y1="70" x2="337" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="384" y1="70" x2="384" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="337" y="138" text-anchor="middle" class="svg-muted" font-size="9.5">Best concurrency (Linux/Win)</text>
+
+          <rect x="460" y="10" width="210" height="135" rx="8" class="svg-card-bg"/>
+          <text x="565" y="30" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">Many-to-Many</text>
+          <circle cx="510" cy="60" r="10" fill="#3b82f6"/><circle cx="547" cy="60" r="10" fill="#3b82f6"/><circle cx="584" cy="60" r="10" fill="#3b82f6"/><circle cx="621" cy="60" r="10" fill="#3b82f6"/>
+          <circle cx="535" cy="112" r="12" fill="#f59e0b"/><circle cx="595" cy="112" r="12" fill="#f59e0b"/>
+          <line x1="510" y1="70" x2="532" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="547" y1="70" x2="538" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="584" y1="70" x2="592" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="621" y1="70" x2="598" y2="101" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="565" y="138" text-anchor="middle" class="svg-muted" font-size="9.5">Flexible kernel pool</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Unit 3: Deadlock 4 Conditions & Unit 4: Thrashing -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b>Unit 3: Deadlock 4 Conditions &amp; Unit 4: Thrashing</b>
+        <span class="badge badge-amber">Q23b + Q27</span>
+      </div>
+      <div class="rule-box"><b>Read in 10 Seconds:</b> Deadlock needs ALL 4 conditions simultaneously — break any ONE for <b>Prevention</b>. <b>Thrashing</b> happens when too many processes run and page faults eat all CPU time.</div>
+      <div class="svg-box" style="padding:8px">
+        <svg viewBox="0 0 680 155">
+          <rect x="10" y="12" width="155" height="60" rx="8" class="svg-card-bg"/>
+          <text x="87" y="34" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">1. Mutual Exclusion</text>
+          <text x="87" y="54" text-anchor="middle" class="svg-muted" font-size="9.5">Non-sharable resource</text>
+
+          <rect x="175" y="12" width="155" height="60" rx="8" class="svg-card-bg"/>
+          <text x="252" y="34" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">2. Hold &amp; Wait</text>
+          <text x="252" y="54" text-anchor="middle" class="svg-muted" font-size="9.5">Hold 1, request another</text>
+
+          <rect x="10" y="84" width="155" height="60" rx="8" class="svg-card-bg"/>
+          <text x="87" y="106" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">3. No Preemption</text>
+          <text x="87" y="126" text-anchor="middle" class="svg-muted" font-size="9.5">Cannot forcibly take</text>
+
+          <rect x="175" y="84" width="155" height="60" rx="8" class="svg-card-bg"/>
+          <text x="252" y="106" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">4. Circular Wait</text>
+          <text x="252" y="126" text-anchor="middle" class="svg-muted" font-size="9.5">Break via resource order</text>
+
+          <rect x="355" y="12" width="315" height="132" rx="8" class="svg-card-bg"/>
+          <text x="512" y="30" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">Thrashing Curve (Nov25 Q27 • 5M)</text>
+          <line x1="385" y1="120" x2="645" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="385" y1="120" x2="385" y2="42" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M 385 118 Q 485 45 525 52 Q 555 58 630 116" fill="none" stroke="#10b981" stroke-width="2.5"/>
+          <line x1="540" y1="45" x2="540" y2="120" stroke="#f43f5e" stroke-dasharray="4 3"/>
+          <text x="592" y="72" text-anchor="middle" fill="#f43f5e" font-size="10" font-weight="700">Thrashing!</text>
+          <text x="515" y="136" text-anchor="middle" class="svg-muted" font-size="9">Degree of Multiprogramming -&gt;</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Unit 5: Access Matrix & Program Threats -->
+    <div class="card" style="grid-column:1/-1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b>Unit 5: Access Matrix (ACL vs Capability) &amp; 5 Program Threats</b>
+        <span class="badge badge-rose">Q25a / Q25b • 8M</span>
+      </div>
+      <div class="rule-box"><b>Read in 10 Seconds:</b> Access Matrix <b>Columns = ACL</b> (who can touch File F1?), <b>Rows = Capability List</b> (what can Domain D1 touch?).</div>
+      <div class="table-wrap">
+        <table class="sim-table">
+          <tr><th>Threat</th><th>1-Line Definition (Write This for Full Marks)</th><th>Example</th></tr>
+          <tr><td><b>Trojan Horse</b></td><td>Useful-looking program that hides malicious code inside</td><td>Fake utility stealing credentials</td></tr>
+          <tr><td><b>Trapdoor</b></td><td>Secret undocumented entry point left in code to bypass login</td><td>Developer backdoor</td></tr>
+          <tr><td><b>Logic Bomb</b></td><td>Hidden code triggered only when a specific condition/date hits</td><td>Delete DB if employee removed</td></tr>
+          <tr><td><b>Virus</b></td><td>Self-replicating code attached to host files/boot sector</td><td>File infector needing execution</td></tr>
+          <tr><td><b>Worm</b></td><td>Standalone self-replicating program spreading over networks</td><td>Morris Worm</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. OPTIONAL BACKUP (BANKER'S + RAG + ADDRESS/FORK) ========== -->
+<section class="sim-panel" id="sim-backup">
+  <div class="rule-box" style="border-left-color:var(--amber)">
+    <b>Optional / Backup Section:</b> You do NOT need these for a safe 60+ score (Q27 Disk + Pages covers Part C). Use this only as backup or when targeting <b>72/75 (O Grade)</b>.
   </div>
 
-  <!-- Deadlock 4 Conditions -->
-  <div class="svg-sheet">
-    <div class="svg-sheet-title">Deadlock – 4 Necessary Conditions</div>
-    <svg viewBox="0 0 760 200" style="max-width:760px">
-      <rect x="20" y="20" width="160" height="140" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>
-      <text x="100" y="48" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="bold">1. Mutual</text>
-      <text x="100" y="64" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="bold">Exclusion</text>
-      <text x="100" y="92" text-anchor="middle" fill="#f43f5e" font-size="10">Resource held</text>
-      <text x="100" y="108" text-anchor="middle" fill="#f43f5e" font-size="10">exclusively by</text>
-      <text x="100" y="124" text-anchor="middle" fill="#f43f5e" font-size="10">one process</text>
-      <text x="100" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">e.g. mutex lock</text>
-
-      <rect x="200" y="20" width="160" height="140" rx="10" fill="#1c1a09" stroke="#f59e0b" stroke-width="2"/>
-      <text x="280" y="48" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">2. Hold</text>
-      <text x="280" y="64" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">&amp; Wait</text>
-      <text x="280" y="92" text-anchor="middle" fill="#f59e0b" font-size="10">Process holds</text>
-      <text x="280" y="108" text-anchor="middle" fill="#f59e0b" font-size="10">resource and</text>
-      <text x="280" y="124" text-anchor="middle" fill="#f59e0b" font-size="10">waits for more</text>
-      <text x="280" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">P1 has R1, wants R2</text>
-
-      <rect x="380" y="20" width="160" height="140" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
-      <text x="460" y="48" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="bold">3. No</text>
-      <text x="460" y="64" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="bold">Preemption</text>
-      <text x="460" y="92" text-anchor="middle" fill="#818cf8" font-size="10">Resource cannot</text>
-      <text x="460" y="108" text-anchor="middle" fill="#818cf8" font-size="10">be forcibly taken</text>
-      <text x="460" y="124" text-anchor="middle" fill="#818cf8" font-size="10">from process</text>
-      <text x="460" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">must be released voluntarily</text>
-
-      <rect x="560" y="20" width="180" height="140" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-      <text x="650" y="48" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">4. Circular</text>
-      <text x="650" y="64" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Wait</text>
-      <text x="650" y="92" text-anchor="middle" fill="#10b981" font-size="10">P1→R2→P2→R1→P1</text>
-      <text x="650" y="108" text-anchor="middle" fill="#10b981" font-size="10">Set of processes</text>
-      <text x="650" y="124" text-anchor="middle" fill="#10b981" font-size="10">form a cycle</text>
-      <text x="650" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">Break = Prevention</text>
-    </svg>
+  <!-- Banker's -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="pyq-hdr">
+      <h3 style="font-size:1rem">Banker's Algorithm (Q26 Optional Backup)</h3>
+      <div id="bankers-presets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+    <div class="pyq-box" id="bankers-pyq-card"></div>
+    <div class="ctrl-bar">
+      <button class="btn-sm" onclick="bankStep(-1)">Prev</button>
+      <button class="btn-sm btn-primary" onclick="bankStep(1)">Next Step</button>
+      <button class="btn-sm" onclick="bankStep(0)">Reset</button>
+      <button class="btn-sm btn-emerald" onclick="bankStep(999)">Show Final Safe Sequence</button>
+    </div>
+    <div class="step-hero">
+      <div class="step-hero-lbl" id="bank-step-lbl">THIS STEP</div>
+      <div class="step-hero-msg" id="bank-step-msg">Click Next Step to test which process can run.</div>
+      <div class="step-hero-sub" id="bank-step-sub"></div>
+    </div>
+    <div class="table-wrap" id="bankers-input-wrap"></div>
   </div>
 
-  <!-- Access Matrix -->
-  <div class="svg-sheet">
-    <div class="svg-sheet-title">Access Matrix – Domain × Object</div>
-    <svg viewBox="0 0 760 240" style="max-width:760px">
-      <text x="20" y="30" fill="#a5b4fc" font-size="13" font-weight="bold">Access Matrix</text>
-      <!-- Header row -->
-      <rect x="140" y="50" width="120" height="34" fill="#1e1b4b" stroke="#6366f1"/>
-      <text x="200" y="72" text-anchor="middle" fill="#a5b4fc" font-size="12">File F1</text>
-      <rect x="260" y="50" width="120" height="34" fill="#1e1b4b" stroke="#6366f1"/>
-      <text x="320" y="72" text-anchor="middle" fill="#a5b4fc" font-size="12">File F2</text>
-      <rect x="380" y="50" width="120" height="34" fill="#1e1b4b" stroke="#6366f1"/>
-      <text x="440" y="72" text-anchor="middle" fill="#a5b4fc" font-size="12">Printer P1</text>
-      <!-- Row D1 -->
-      <rect x="20" y="84" width="120" height="38" fill="#064e3b" stroke="#10b981"/>
-      <text x="80" y="108" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Domain D1</text>
-      <rect x="140" y="84" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="200" y="108" text-anchor="middle" fill="#fbbf24" font-size="12">read, write</text>
-      <rect x="260" y="84" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="320" y="108" text-anchor="middle" fill="#94a3b8" font-size="12">read</text>
-      <rect x="380" y="84" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="440" y="108" text-anchor="middle" fill="#94a3b8" font-size="12">—</text>
-      <!-- Row D2 -->
-      <rect x="20" y="122" width="120" height="38" fill="#064e3b" stroke="#10b981"/>
-      <text x="80" y="146" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Domain D2</text>
-      <rect x="140" y="122" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="200" y="146" text-anchor="middle" fill="#94a3b8" font-size="12">—</text>
-      <rect x="260" y="122" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="320" y="146" text-anchor="middle" fill="#fbbf24" font-size="12">read, write, own</text>
-      <rect x="380" y="122" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="440" y="146" text-anchor="middle" fill="#94a3b8" font-size="12">print</text>
-      <!-- Row D3 -->
-      <rect x="20" y="160" width="120" height="38" fill="#064e3b" stroke="#10b981"/>
-      <text x="80" y="184" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Domain D3</text>
-      <rect x="140" y="160" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="200" y="184" text-anchor="middle" fill="#94a3b8" font-size="12">execute</text>
-      <rect x="260" y="160" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="320" y="184" text-anchor="middle" fill="#94a3b8" font-size="12">—</text>
-      <rect x="380" y="160" width="120" height="38" fill="#18181b" stroke="#3f3f46"/>
-      <text x="440" y="184" text-anchor="middle" fill="#fbbf24" font-size="12">print</text>
-      <!-- Labels -->
-      <text x="560" y="80" fill="#6366f1" font-size="11" font-weight="bold">ACL (per object):</text>
-      <text x="560" y="98" fill="#94a3b8" font-size="10">= column of matrix</text>
-      <text x="560" y="114" fill="#94a3b8" font-size="10">Who can access F1?</text>
-      <text x="560" y="140" fill="#6366f1" font-size="11" font-weight="bold">Cap. List (per domain):</text>
-      <text x="560" y="158" fill="#94a3b8" font-size="10">= row of matrix</text>
-      <text x="560" y="174" fill="#94a3b8" font-size="10">What can D1 do?</text>
-    </svg>
+  <div class="grid-2">
+    <!-- Jul 2025 Q26 RAG -->
+    <div class="card">
+      <div class="pyq-hdr">
+        <h3 style="font-size:1rem">Jul 2025 Q26: Resource Allocation Graph</h3>
+        <span class="badge badge-amber">15M Optional</span>
+      </div>
+      <div class="ctrl-bar">
+        <button class="btn-sm" onclick="ragStep(-1)">Prev</button>
+        <button class="btn-sm btn-primary" onclick="ragStep(1)">Next Step</button>
+        <button class="btn-sm" onclick="ragStep(999)">Final</button>
+      </div>
+      <div class="step-hero">
+        <div class="step-hero-lbl" id="rag-lbl">STEP</div>
+        <div class="step-hero-msg" id="rag-msg">Step through deadlock detection on Jul 2025 Q26.</div>
+      </div>
+      <div class="table-wrap" id="rag-table"></div>
+    </div>
+
+    <!-- Address Translation & fork() -->
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:8px">Address Translation &amp; fork() Tree (Part A MCQs)</h3>
+      <div class="ctrl-bar">
+        <label style="font-size:.82rem">LA: <input type="number" id="addr-la" class="ctrl" value="2050" style="width:80px"/></label>
+        <label style="font-size:.82rem">Page Size: <input type="number" id="addr-pgsz" class="ctrl" value="1024" style="width:85px"/></label>
+        <label style="font-size:.82rem">Frames: <input type="text" id="addr-frames" class="ctrl" value="5,2,8,1,7" style="width:110px"/></label>
+        <button class="btn-sm btn-primary" onclick="runAddr()">Translate</button>
+      </div>
+      <div class="rule-box" id="addr-out" style="margin-bottom:12px"></div>
+      <div class="ctrl-bar">
+        <label style="font-size:.82rem"><code>for(i=0; i&lt;n; i++) fork();</code> n = </label>
+        <input type="range" id="fork-n" min="1" max="4" value="3" oninput="runFork()" style="accent-color:var(--accent)"/>
+        <b id="fork-res">n=3 -> Total=8, Children=7</b>
+      </div>
+    </div>
   </div>
-
-  <!-- Program Threats -->
-  <div class="svg-sheet">
-    <div class="svg-sheet-title">Program Threats – 5 Types</div>
-    <svg viewBox="0 0 760 160" style="max-width:760px">
-      <rect x="10" y="20" width="136" height="110" rx="8" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
-      <text x="78" y="45" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="bold">Trojan Horse</text>
-      <text x="78" y="65" text-anchor="middle" fill="#f43f5e" font-size="9">Legit-looking program</text>
-      <text x="78" y="80" text-anchor="middle" fill="#f43f5e" font-size="9">with hidden malicious</text>
-      <text x="78" y="95" text-anchor="middle" fill="#f43f5e" font-size="9">code inside</text>
-      <text x="78" y="118" text-anchor="middle" fill="#94a3b8" font-size="8">e.g. free game → steals data</text>
-
-      <rect x="156" y="20" width="136" height="110" rx="8" fill="#1c1a09" stroke="#f59e0b" stroke-width="1.5"/>
-      <text x="224" y="45" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Trapdoor</text>
-      <text x="224" y="65" text-anchor="middle" fill="#f59e0b" font-size="9">Secret undocumented</text>
-      <text x="224" y="80" text-anchor="middle" fill="#f59e0b" font-size="9">entry point to bypass</text>
-      <text x="224" y="95" text-anchor="middle" fill="#f59e0b" font-size="9">authentication</text>
-      <text x="224" y="118" text-anchor="middle" fill="#94a3b8" font-size="8">left by developer</text>
-
-      <rect x="302" y="20" width="136" height="110" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
-      <text x="370" y="45" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="bold">Logic Bomb</text>
-      <text x="370" y="65" text-anchor="middle" fill="#818cf8" font-size="9">Code that triggers</text>
-      <text x="370" y="80" text-anchor="middle" fill="#818cf8" font-size="9">on a specific</text>
-      <text x="370" y="95" text-anchor="middle" fill="#818cf8" font-size="9">condition/date</text>
-      <text x="370" y="118" text-anchor="middle" fill="#94a3b8" font-size="8">e.g. delete files on date</text>
-
-      <rect x="448" y="20" width="136" height="110" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-      <text x="516" y="45" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Virus</text>
-      <text x="516" y="65" text-anchor="middle" fill="#10b981" font-size="9">Self-replicating code</text>
-      <text x="516" y="80" text-anchor="middle" fill="#10b981" font-size="9">attached to files.</text>
-      <text x="516" y="95" text-anchor="middle" fill="#10b981" font-size="9">Needs host to spread.</text>
-      <text x="516" y="118" text-anchor="middle" fill="#94a3b8" font-size="8">boot sector, file virus</text>
-
-      <rect x="594" y="20" width="150" height="110" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
-      <text x="669" y="45" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="bold">Worm</text>
-      <text x="669" y="65" text-anchor="middle" fill="#a855f7" font-size="9">Standalone program,</text>
-      <text x="669" y="80" text-anchor="middle" fill="#a855f7" font-size="9">self-replicates over</text>
-      <text x="669" y="95" text-anchor="middle" fill="#a855f7" font-size="9">network. No host needed.</text>
-      <text x="669" y="118" text-anchor="middle" fill="#94a3b8" font-size="8">Morris Worm 1988</text>
-    </svg>
-  </div>
-</div>
-
-<!-- ========== BANKER'S ALGORITHM ========== -->
-<div class="sim-panel" id="sim-bankers">
-  <div class="pyq-focus-card" id="bankers-pyq-card"></div>
-  <div class="optional-label"> Optional Backup — Part C (15M if attempted)</div>
-  <h2 style="margin-bottom:12px">Banker's Algorithm – Safe Sequence Finder</h2>
-  <div class="ctrl-row">
-    <span style="color:var(--muted);font-size:.82rem">PYQ:</span>
-    <div id="bankers-presets"></div>
-  </div>
-  <div id="bankers-input-wrap" style="overflow-x:auto;margin-bottom:12px"></div>
-  <div class="ctrl-row">
-    <label>Available (A,B,C):</label>
-    <input type="text" id="bankers-avail" value="3,3,2" style="width:120px"/>
-    <button class="btn" onclick="runBankers()">▶ Find Safe Sequence</button>
-  </div>
-  <div class="narrator"><div class="narrator-title"> Step Narrator</div><div id="bankers-narr">Load a preset or configure and click Run.</div></div>
-  <div id="bankers-result"></div>
-</div>
+</section>
 
 </main>
 
 <script>
-// ===== UTILITY =====
-function $(id){return document.getElementById(id)}
-function toggleExam(id){$(id).classList.toggle('show')}
-function parseCSV(s){return s.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x))}
-function simBtnClick(sim){
-  document.querySelectorAll('.sim-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.sim-panel').forEach(p=>p.classList.remove('active'));
-  document.querySelector(`[data-sim="${sim}"]`).classList.add('active');
-  $('sim-'+sim).classList.add('active');
-}
-document.querySelectorAll('.sim-btn').forEach(b=>{
-  b.addEventListener('click',function(){simBtnClick(this.dataset.sim)});
-});
+// ===== THEME =====
+window.toggleTheme=function(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  localStorage.setItem('os_hub_theme',cur);
+  document.getElementById('theme-btn').textContent=cur==='light'?'OLED Dark':'Light Mode';
+};
+(function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var btn=document.getElementById('theme-btn');
+  if(btn) btn.textContent=cur==='light'?'OLED Dark':'Light Mode';
+})();
 
-// ===== LOAD PRESETS FROM DATA.JS =====
-function findPyqText(label){
-  const D=window.OSData;
-  const parts=label.split(' ');
-  const paper=parts.slice(0,2).join(' ');
-  const qNum=(parts[2]||'').toLowerCase();
-  const hit=D.pyqBank.find(x=>x.paper===paper && (x.qNum||'').toLowerCase()===qNum);
-  return hit ? {paper:hit.paper+' '+hit.qNum, marks:hit.marks+'M', q:hit.question} : {paper:label, marks:'PYQ', q:'Practice preset: '+label};
+// ===== HELPERS =====
+function $(id){return document.getElementById(id);}
+function parseCSV(s){return (s||'').split(',').map(function(x){return parseInt(x.trim(),10);}).filter(function(x){return !isNaN(x);});}
+function toggleExam(id){$(id).classList.toggle('show');}
+function copyPre(id){
+  var el=$(id).querySelector('.exam-pre');
+  if(el && navigator.clipboard) navigator.clipboard.writeText(el.textContent);
+}
+function formatPyqHtml(qText){
+  if(!qText.includes('|')) return qText;
+  var lines=qText.split('\n'), out=[], inTbl=false, tblRows=[];
+  lines.forEach(function(ln){
+    if(ln.trim().startsWith('|') && ln.trim().endsWith('|')){
+      if(!/^\|[\s\-|:]+\|$/.test(ln.trim())) tblRows.push(ln.trim().slice(1,-1).split('|').map(function(c){return c.trim();}));
+      inTbl=true;
+    } else {
+      if(inTbl && tblRows.length){
+        out.push('<div class="table-wrap"><table class="sim-table">'+tblRows.map(function(r,ri){
+          var tag=ri===0?'th':'td';
+          return '<tr>'+r.map(function(c){return '<'+tag+'>'+c+'</'+tag+'>';}).join('')+'</tr>';
+        }).join('')+'</table></div>');
+        tblRows=[];inTbl=false;
+      }
+      if(ln.trim()) out.push('<div style="margin:4px 0">'+ln+'</div>');
+    }
+  });
+  if(tblRows.length){
+    out.push('<div class="table-wrap"><table class="sim-table">'+tblRows.map(function(r,ri){
+      var tag=ri===0?'th':'td';
+      return '<tr>'+r.map(function(c){return '<'+tag+'>'+c+'</'+tag+'>';}).join('')+'</tr>';
+    }).join('')+'</table></div>');
+  }
+  return out.join('');
 }
 function renderPyqCard(boxId, label){
-  const info=findPyqText(label);
-  const el=$(boxId); if(!el) return;
-  el.innerHTML=`<div class="pyq-focus-hdr"><span class="pyq-focus-tag">ACTIVE PYQ: ${info.paper}</span><span style="font-size:.78rem;color:var(--amber);font-weight:700">${info.marks}</span></div><div class="pyq-focus-q">${info.q}</div>`;
+  var D=window.OSData, parts=label.split(' '), paper=parts.slice(0,2).join(' '), qNum=(parts[2]||'').toLowerCase();
+  var hit=D.pyqBank.find(function(x){return x.paper===paper && (x.qNum||'').toLowerCase()===qNum;});
+  var el=$(boxId); if(!el) return;
+  var title=hit?(hit.paper+' '+hit.qNum):label;
+  var marks=hit?(hit.marks+'M'):'PYQ';
+  var body=hit?formatPyqHtml(hit.question):('Practice preset: '+label);
+  el.innerHTML='<div class="pyq-hdr"><span class="badge badge-rose">ACTIVE PYQ: '+title+'</span><span class="badge badge-amber">'+marks+'</span></div><div style="font-size:.86rem">'+body+'</div>';
 }
-function setActiveBtn(container, activeBtn){
-  container.querySelectorAll('button').forEach(b=>b.classList.remove('pyq-btn-active'));
-  if(activeBtn) activeBtn.classList.add('pyq-btn-active');
-}
-function loadPresets(){
-  const D=window.OSData;
-  const dp=$('disk-presets');
-  D.diskPresets.forEach((p,i)=>{
-    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){
-      setActiveBtn(dp,btn);
-      $('disk-head').value=p.head;$('disk-queue').value=p.queue.join(',');$('disk-cyl').value=p.totalCylinders;
-      renderPyqCard('disk-pyq-card',p.label); diskStepMode(999);
-    };dp.appendChild(btn);
-    if(i===0) btn.click();
-  });
-  const cp=$('cpu-presets');
-  D.cpuPresets.forEach((p,i)=>{
-    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){setActiveBtn(cp,btn);loadCPUPreset(p);renderPyqCard('cpu-pyq-card',p.label);runCPU();};
-    cp.appendChild(btn);
-    if(i===0) btn.click();
-  });
-  const pp=$('page-presets');
-  D.pagePresets.forEach((p,i)=>{
-    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){
-      setActiveBtn(pp,btn);
-      $('page-algo').value=p.algorithm;$('page-frames').value=p.frames;$('page-ref').value=p.refString.join(',');
-      renderPyqCard('page-pyq-card',p.label); pageStepMode(999);
-    };pp.appendChild(btn);
-    if(i===0) btn.click();
-  });
-  const mp=$('mem-presets');
-  D.memPresets.forEach((p,i)=>{
-    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){
-      setActiveBtn(mp,btn);
-      $('mem-holes').value=p.holes.join(',');$('mem-procs').value=p.processes.join(',');
-      renderPyqCard('mem-pyq-card',p.label); runMem();
-    };mp.appendChild(btn);
-    if(i===0) btn.click();
-  });
-  const bp=$('bankers-presets');
-  D.bankersPresets.forEach((p,i)=>{
-    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent=p.label;
-    btn.onclick=function(){setActiveBtn(bp,btn);loadBankersPreset(p);renderPyqCard('bankers-pyq-card',p.label);runBankers();};
-    bp.appendChild(btn);
-    if(i===0) btn.click();
-  });
+function setActivePreset(container, btn){
+  container.querySelectorAll('button').forEach(function(b){b.classList.remove('preset-active');});
+  btn.classList.add('preset-active');
 }
 
-// ===== DISK SCHEDULING =====
-let diskStepIdx = 999;
-function diskStepMode(delta){
-  if(delta===0) diskStepIdx=0;
-  else if(delta===999) diskStepIdx=999;
-  else diskStepIdx=Math.max(0,diskStepIdx+delta);
-  runDisk();
+// ===== NAV TABS =====
+document.querySelectorAll('.sim-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.sim-btn').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.sim-panel').forEach(function(x){x.classList.remove('active');});
+    this.classList.add('active');
+    $('sim-'+this.dataset.sim).classList.add('active');
+  });
+});
+
+// ===== 1. DISK SCHEDULING =====
+var diskIdx=1;
+var DISK_RULES={
+  FCFS:'<b>FCFS Rule:</b> Ignore distance — visit requests strictly in the exact order they appear in the queue.',
+  SSTF:'<b>SSTF Rule:</b> Stand at your current cylinder, look at all unvisited requests, and move to the closest one (smallest |current - next|).',
+  SCAN:'<b>SCAN (Elevator) Rule:</b> Move UP to the end cylinder (M-1), serving everything on the way, touch the end, then reverse DOWN.',
+  CSCAN:'<b>C-SCAN Rule:</b> Move UP to the end (M-1), jump straight back to 0 without servicing, then move UP again.',
+  LOOK:'<b>LOOK Rule:</b> Like SCAN, but stop at the highest request (never touch M-1) before reversing DOWN.',
+  CLOOK:'<b>C-LOOK Rule:</b> Like C-SCAN, but stop at the highest request and jump straight to the lowest request.'
+};
+function diskStep(delta, reset){
+  if(reset||delta===0) diskIdx=1;
+  else if(delta===999) diskIdx=999;
+  else diskIdx=Math.max(1,diskIdx+delta);
+  drawDisk();
 }
-function runDisk(){
-  const algo=$('disk-algo').value;
-  const head=parseInt($('disk-head').value);
-  const queue=parseCSV($('disk-queue').value);
-  const maxC=parseInt($('disk-cyl').value)||200;
-  if(!queue.length||isNaN(head)){$('disk-narr').textContent='Please enter valid head and queue.';return;}
-
-  let seq=[],steps=[],total=0;
-  seq.push(head);
-
+function drawDisk(){
+  var algo=$('disk-algo').value, head=parseInt($('disk-head').value,10), queue=parseCSV($('disk-queue').value), maxC=parseInt($('disk-cyl').value,10)||200;
+  $('disk-rule').innerHTML=DISK_RULES[algo];
+  if(!queue.length||isNaN(head)) return;
+  var moves=[{from:head,to:head,reason:'Starting at initial head position '+head+'.'}];
+  var cur=head;
   if(algo==='FCFS'){
-    queue.forEach(c=>{seq.push(c);total+=Math.abs(seq[seq.length-2]-c);});
-    steps.push('FCFS: Serve requests in arrival order.');
-    steps.push('Sequence: '+seq.join(' → '));
+    queue.forEach(function(c){moves.push({from:cur,to:c,reason:'Next in queue is '+c+' (distance |'+cur+' - '+c+'| = '+Math.abs(cur-c)+').'});cur=c;});
   } else if(algo==='SSTF'){
-    let remaining=[...queue],cur=head;
-    steps.push('SSTF: At each step, pick the closest unserved request.');
-    while(remaining.length){
-      let minD=Infinity,minI=0;
-      remaining.forEach((c,i)=>{if(Math.abs(c-cur)<minD){minD=Math.abs(c-cur);minI=i;}});
-      const next=remaining.splice(minI,1)[0];
-      steps.push(`From ${cur} → ${next} (dist=${Math.abs(cur-next)})`);
-      total+=Math.abs(cur-next);cur=next;seq.push(next);
+    var rem=queue.slice();
+    while(rem.length){
+      var bestI=0;
+      rem.forEach(function(c,i){if(Math.abs(c-cur)<Math.abs(rem[bestI]-cur)) bestI=i;});
+      var nxt=rem.splice(bestI,1)[0];
+      moves.push({from:cur,to:nxt,reason:'Closest remaining request to '+cur+' is '+nxt+' (distance = '+Math.abs(cur-nxt)+').'});
+      cur=nxt;
     }
   } else if(algo==='SCAN'||algo==='LOOK'){
-    const sorted=[head,...queue].sort((a,b)=>a-b);const idx=sorted.indexOf(head);
-    const right=sorted.slice(idx+1);const left=sorted.slice(0,idx).reverse();
-    let cur=head;
-    steps.push(`${algo}: Go right to ${algo==='SCAN'?maxC-1:'last request'}, then reverse.`);
-    right.forEach(c=>{total+=Math.abs(cur-c);steps.push(`→ ${c} (dist=${Math.abs(cur-c)})`);cur=c;seq.push(c);});
-    if(algo==='SCAN'&&right.length){total+=Math.abs(cur-(maxC-1));cur=maxC-1;steps.push(`→ ${maxC-1} (end, dist=${Math.abs(seq[seq.length-1]-(maxC-1))})`);seq.push(maxC-1);}
-    left.forEach(c=>{total+=Math.abs(cur-c);steps.push(`← ${c} (dist=${Math.abs(cur-c)})`);cur=c;seq.push(c);});
-  } else if(algo==='CSCAN'||algo==='CLOOK'){
-    const sorted=[head,...queue].sort((a,b)=>a-b);const idx=sorted.indexOf(head);
-    const right=sorted.slice(idx+1);const left=sorted.slice(0,idx);
-    let cur=head;
-    steps.push(`${algo}: Go right to end, jump to ${algo==='CSCAN'?0:'lowest'}, continue right.`);
-    right.forEach(c=>{total+=Math.abs(cur-c);steps.push(`→ ${c} (dist=${Math.abs(cur-c)})`);cur=c;seq.push(c);});
-    if(algo==='CSCAN'){total+=Math.abs(cur-(maxC-1));total+=maxC-1;steps.push(`→ ${maxC-1} → 0 (wrap)`);cur=0;seq.push(maxC-1);seq.push(0);}
-    else if(left.length){const jump=left[0];total+=Math.abs(cur-jump);steps.push(`Jump to ${jump}`);cur=jump;seq.push(jump);}
-    left.forEach(c=>{if(c===cur)return;total+=Math.abs(cur-c);steps.push(`→ ${c} (dist=${Math.abs(cur-c)})`);cur=c;seq.push(c);});
+    var sorted=[head].concat(queue).sort(function(a,b){return a-b;}), i0=sorted.indexOf(head);
+    var up=sorted.slice(i0+1), dn=sorted.slice(0,i0).reverse();
+    up.forEach(function(c){moves.push({from:cur,to:c,reason:'Moving UP: next request is '+c+' (distance = '+Math.abs(cur-c)+').'});cur=c;});
+    if(algo==='SCAN' && cur<maxC-1){moves.push({from:cur,to:maxC-1,reason:'SCAN touches disk boundary '+(maxC-1)+' before reversing.'});cur=maxC-1;}
+    dn.forEach(function(c){moves.push({from:cur,to:c,reason:'Reversing DOWN: next request is '+c+' (distance = '+Math.abs(cur-c)+').'});cur=c;});
+  } else {
+    var sorted2=[head].concat(queue).sort(function(a,b){return a-b;}), i1=sorted2.indexOf(head);
+    var up2=sorted2.slice(i1+1), dn2=sorted2.slice(0,i1);
+    up2.forEach(function(c){moves.push({from:cur,to:c,reason:'Moving UP: next request is '+c+' (distance = '+Math.abs(cur-c)+').'});cur=c;});
+    if(algo==='CSCAN' && dn2.length){
+      if(cur<maxC-1){moves.push({from:cur,to:maxC-1,reason:'C-SCAN touches boundary '+(maxC-1)+'.'});cur=maxC-1;}
+      moves.push({from:cur,to:0,reason:'C-SCAN wraps from '+(maxC-1)+' back to 0 (distance = '+(maxC-1)+').'});cur=0;
+    } else if(algo==='CLOOK' && dn2.length){
+      moves.push({from:cur,to:dn2[0],reason:'C-LOOK jumps from highest request '+cur+' to lowest request '+dn2[0]+'.'});cur=dn2[0];dn2=dn2.slice(1);
+    }
+    dn2.forEach(function(c){moves.push({from:cur,to:c,reason:'Continuing UP: next request is '+c+' (distance = '+Math.abs(cur-c)+').'});cur=c;});
+  }
+  diskIdx=Math.min(diskIdx,moves.length-1);
+  var vis=moves.slice(0,diskIdx+1), total=0, fullTotal=0;
+  for(var i=1;i<vis.length;i++) total+=Math.abs(vis[i].to-vis[i].from);
+  for(var j=1;j<moves.length;j++) fullTotal+=Math.abs(moves[j].to-moves[j].from);
+  var curMove=vis[vis.length-1];
+  $('disk-badge').textContent='Step '+diskIdx+' / '+(moves.length-1)+' • Seek: '+total;
+  $('disk-step-lbl').textContent='STEP '+diskIdx+' OF '+(moves.length-1);
+  $('disk-step-msg').textContent=curMove.reason;
+  $('disk-step-sub').textContent='Running Total Seek: '+total+' tracks (Final answer: '+fullTotal+' tracks)';
+
+  // SVG
+  var svg=$('disk-svg'); svg.innerHTML='';
+  var W=760,H=240,PL=45,PR=20,PT=28,PB=28,tw=W-PL-PR,th=H-PT-PB;
+  var toX=function(c){return PL+Math.round(c/(maxC-1||1)*tw);};
+  var ns='http://www.w3.org/2000/svg';
+  var ax=document.createElementNS(ns,'line');
+  ax.setAttribute('x1',PL);ax.setAttribute('y1',H-PB);ax.setAttribute('x2',W-PR);ax.setAttribute('y2',H-PB);ax.setAttribute('stroke','#52525b');ax.setAttribute('stroke-width','2');svg.appendChild(ax);
+  [0,Math.round((maxC-1)*0.25),Math.round((maxC-1)*0.5),Math.round((maxC-1)*0.75),maxC-1].forEach(function(v){
+    var x=toX(v), t=document.createElementNS(ns,'text');
+    t.setAttribute('x',x);t.setAttribute('y',H-PB+16);t.setAttribute('text-anchor','middle');t.setAttribute('fill','#a1a1aa');t.setAttribute('font-size','10');t.textContent=v;svg.appendChild(t);
+  });
+  var stepH=th/Math.max(1,moves.length-1);
+  for(var k=0;k<vis.length;k++){
+    var x2=toX(vis[k].to), y2=PT+k*stepH;
+    if(k>0){
+      var x1=toX(vis[k].from), y1=PT+(k-1)*stepH;
+      var ln=document.createElementNS(ns,'line');
+      ln.setAttribute('x1',x1);ln.setAttribute('y1',y1);ln.setAttribute('x2',x2);ln.setAttribute('y2',y2);
+      ln.setAttribute('stroke',k===vis.length-1?'#f59e0b':'#3b82f6');ln.setAttribute('stroke-width',k===vis.length-1?'3':'2');svg.appendChild(ln);
+    }
+    var dot=document.createElementNS(ns,'circle');
+    dot.setAttribute('cx',x2);dot.setAttribute('cy',y2);dot.setAttribute('r',k===vis.length-1?'6':'4');
+    dot.setAttribute('fill',k===0?'#f43f5e':k===vis.length-1?'#f59e0b':'#10b981');svg.appendChild(dot);
+    var lbl=document.createElementNS(ns,'text');
+    lbl.setAttribute('x',x2+8);lbl.setAttribute('y',y2+4);lbl.setAttribute('fill','#a1a1aa');lbl.setAttribute('font-size','10');lbl.textContent=vis[k].to;svg.appendChild(lbl);
   }
 
-  diskStepIdx = Math.min(diskStepIdx, seq.length - 1);
-  const visSeq = seq.slice(0, diskStepIdx + 1);
-  let visTotal = 0;
-  for(let i=1;i<visSeq.length;i++) visTotal += Math.abs(visSeq[i]-visSeq[i-1]);
-  $('disk-result').textContent=`Step ${diskStepIdx}/${seq.length-1} | Seek: ${visTotal} cylinders (Final: ${total})`;
-  $('disk-narr').textContent=steps.slice(0, diskStepIdx + 1).join('\n');
-  drawDiskSVG(visSeq,maxC);
-
-  // table
-  let tableHTML='<table class="sim-table"><tr><th>Move #</th><th>From</th><th>To</th><th>Distance</th><th>Running Total</th></tr>';
-  let run=0;
-  for(let i=1;i<visSeq.length;i++){const d=Math.abs(visSeq[i]-visSeq[i-1]);run+=d;tableHTML+=`<tr><td>${i}</td><td>${visSeq[i-1]}</td><td>${visSeq[i]}</td><td>${d}</td><td>${run}</td></tr>`;}
-  tableHTML+='</table>';
-  $('disk-table-wrap').innerHTML=tableHTML;
-
-  // exam view
-  $('disk-exam').textContent=`Disk Scheduling: ${algo}\nHead: ${head}  Queue: [${queue.join(', ')}]\nSeek Sequence: ${seq.join(' → ')}\n\nMove | From | To   | Distance\n${Array.from({length:seq.length-1},(_,i)=>`  ${String(i+1).padStart(2)} |  ${String(seq[i]).padStart(3)} | ${String(seq[i+1]).padStart(3)}  |   ${Math.abs(seq[i+1]-seq[i])}`).join('\n')}\n\nTotal Seek Distance = ${total} cylinders`;
-}
-
-function drawDiskSVG(seq,maxC){
-  const svg=$('disk-svg');svg.innerHTML='';const W=800,H=240,PL=50,PR=20,PT=30,PB=30;
-  const tw=W-PL-PR,th=H-PT-PB;
-  const toX=c=>PL+Math.round(c/maxC*tw);
-  // axis
-  const ax=document.createElementNS('http://www.w3.org/2000/svg','line');
-  ax.setAttribute('x1',PL);ax.setAttribute('y1',H-PB);ax.setAttribute('x2',W-PR);ax.setAttribute('y2',H-PB);
-  ax.setAttribute('stroke','#3f3f46');ax.setAttribute('stroke-width','2');svg.appendChild(ax);
-  // tick marks
-  [0,50,100,150,200].filter(v=>v<=maxC).forEach(v=>{
-    const x=toX(v);const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x',x);t.setAttribute('y',H-PB+16);t.setAttribute('text-anchor','middle');
-    t.setAttribute('fill','#71717a');t.setAttribute('font-size','10');t.textContent=v;svg.appendChild(t);
-    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
-    l.setAttribute('x1',x);l.setAttribute('y1',H-PB-3);l.setAttribute('x2',x);l.setAttribute('y2',H-PB+3);
-    l.setAttribute('stroke','#52525b');l.setAttribute('stroke-width','1');svg.appendChild(l);
-  });
-  // path
-  const stepH=th/(seq.length-1||1);
-  for(let i=1;i<seq.length;i++){
-    const x1=toX(seq[i-1]),y1=PT+(i-1)*stepH;
-    const x2=toX(seq[i]),y2=PT+i*stepH;
-    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);
-    line.setAttribute('stroke','#f59e0b');line.setAttribute('stroke-width','2');svg.appendChild(line);
-    // dot
-    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('cx',x2);c.setAttribute('cy',y2);c.setAttribute('r','5');
-    c.setAttribute('fill',i===seq.length-1?'#10b981':'#6366f1');svg.appendChild(c);
-    // label
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x',x2+8);t.setAttribute('y',y2+4);t.setAttribute('font-size','10');
-    t.setAttribute('fill','#a1a1aa');t.textContent=seq[i];svg.appendChild(t);
+  // Table
+  var tbl='<table class="sim-table"><tr><th>Step</th><th>Move</th><th>Distance</th><th>Total</th></tr>';
+  var r=0;
+  for(var m=1;m<vis.length;m++){
+    var d=Math.abs(vis[m].to-vis[m].from); r+=d;
+    tbl+='<tr class="'+(m===vis.length-1?'row-active':'')+'"><td>'+m+'</td><td>'+vis[m].from+' -> '+vis[m].to+'</td><td>'+d+'</td><td>'+r+'</td></tr>';
   }
-  // start dot
-  const s=document.createElementNS('http://www.w3.org/2000/svg','circle');
-  s.setAttribute('cx',toX(seq[0]));s.setAttribute('cy',PT);s.setAttribute('r','7');
-  s.setAttribute('fill','#f43f5e');svg.appendChild(s);
-  const st=document.createElementNS('http://www.w3.org/2000/svg','text');
-  st.setAttribute('x',toX(seq[0]));st.setAttribute('y',PT-10);st.setAttribute('text-anchor','middle');
-  st.setAttribute('font-size','10');st.setAttribute('fill','#fda4af');st.textContent='HEAD='+seq[0];svg.appendChild(st);
+  tbl+='</table>';
+  $('disk-table-wrap').innerHTML=tbl;
+
+  var ex='Disk Scheduling: '+algo+'\nHead: '+head+' | Queue: ['+queue.join(', ')+']\n';
+  var r2=0;
+  for(var e=1;e<moves.length;e++){var d2=Math.abs(moves[e].to-moves[e].from);r2+=d2;ex+='\n'+e+'. |'+moves[e].from+' - '+moves[e].to+'| = '+d2+' (sum='+r2+')';}
+  ex+='\n\nTotal Seek Distance = '+fullTotal+' cylinders';
+  $('disk-exam').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Exam Answer-Sheet Format</b><button class="btn-sm" onclick="copyPre(\'disk-exam\')">Copy</button></div><div class="exam-pre">'+ex+'</div>';
 }
+$('disk-algo').addEventListener('change',function(){diskStep(1,true);});
 
-// ===== CPU SCHEDULING =====
-let cpuProcesses=[
-  {name:'P1',at:0,bt:10,priority:3},{name:'P2',at:1,bt:1,priority:1},
-  {name:'P3',at:2,bt:2,priority:4},{name:'P4',at:3,bt:1,priority:5},{name:'P5',at:4,bt:5,priority:2}
-];
-
-function renderCPUTable(){
-  let html='<table class="sim-table"><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th><th>Action</th></tr>';
-  cpuProcesses.forEach((p,i)=>{
-    html+=`<tr><td><input type="text" value="${p.name}" onchange="cpuProcesses[${i}].name=this.value" style="width:50px;padding:3px"/></td>
-      <td><input type="number" value="${p.at}" onchange="cpuProcesses[${i}].at=+this.value" style="width:60px;padding:3px"/></td>
-      <td><input type="number" value="${p.bt}" onchange="cpuProcesses[${i}].bt=+this.value" style="width:60px;padding:3px"/></td>
-      <td><input type="number" value="${p.priority}" onchange="cpuProcesses[${i}].priority=+this.value" style="width:60px;padding:3px"/></td>
-      <td><button class="btn btn-rose btn-sm" onclick="cpuProcesses.splice(${i},1);renderCPUTable()">Del</button></td></tr>`;
-  });
-  html+='</table>';
-  $('cpu-proc-table').innerHTML=html;
+// ===== 2. PAGE REPLACEMENT =====
+var pageIdx=1;
+var PAGE_RULES={
+  FIFO:'<b>FIFO Rule:</b> When frames are full and a new page misses, kick out whichever page arrived <b>earliest</b>.',
+  LRU:'<b>LRU Rule:</b> Look <b>LEFT</b> in the reference string and kick out the frame page used <b>farthest back in time</b>.',
+  Optimal:'<b>Optimal Rule:</b> Look <b>RIGHT</b> in the reference string and kick out the frame page used <b>farthest in the future</b> (or never again).'
+};
+function pageStep(delta, reset){
+  if(reset||delta===0) pageIdx=1;
+  else if(delta===999) pageIdx=999;
+  else pageIdx=Math.max(1,pageIdx+delta);
+  drawPage();
 }
-function addProcess(){cpuProcesses.push({name:'P'+(cpuProcesses.length+1),at:0,bt:5,priority:1});renderCPUTable();}
-function clearProcesses(){cpuProcesses=[];renderCPUTable();}
-function loadCPUPreset(p){cpuProcesses=p.processes.map(x=>({...x}));$('cpu-quantum').value=p.quantum;renderCPUTable();}
-renderCPUTable();
-
-function runCPU(){
-  const algo=$('cpu-algo').value;
-  const quantum=parseInt($('cpu-quantum').value)||2;
-  const procs=cpuProcesses.map(p=>({...p,remaining:p.bt,ct:0,done:false}));
-  let gantt=[],time=0,narr=[];
-
-  if(algo==='FCFS'){
-    const sorted=[...procs].sort((a,b)=>a.at-b.at);
-    sorted.forEach(p=>{if(time<p.at)time=p.at;gantt.push({name:p.name,start:time,end:time+p.bt});time+=p.bt;p.ct=time;});
-    narr.push('FCFS: Sorted by Arrival Time, served in order.');
-  } else if(algo==='SJF'){
-    const rem=[...procs].sort((a,b)=>a.at-b.at);const done=[];
-    while(rem.length){
-      const avail=rem.filter(p=>p.at<=time);
-      if(!avail.length){time=rem[0].at;continue;}
-      const p=avail.sort((a,b)=>a.bt-b.bt)[0];
-      rem.splice(rem.indexOf(p),1);
-      gantt.push({name:p.name,start:time,end:time+p.bt});time+=p.bt;p.ct=time;done.push(p);
-    }
-    narr.push('SJF: At each step, pick process with shortest burst time among arrived.');
-  } else if(algo==='SRTF'){
-    const rem=procs.map(p=>({...p}));let last='';
-    for(let t=0;t<=200;t++){
-      const avail=rem.filter(p=>p.at<=t&&!p.done);
-      if(!avail.length)continue;
-      const p=avail.sort((a,b)=>a.remaining-b.remaining)[0];
-      if(last!==p.name){gantt.push({name:p.name,start:t,end:t+1});}
-      else{gantt[gantt.length-1].end=t+1;}
-      p.remaining--;last=p.name;
-      if(p.remaining===0){p.done=true;p.ct=t+1;}
-      if(rem.every(p=>p.done))break;
-    }
-    // merge consecutive same
-    narr.push('SRTF: Preemptive SJF. At each tick, run process with shortest remaining time.');
-  } else if(algo==='Priority'){
-    const rem=[...procs].sort((a,b)=>a.at-b.at);const done=[];
-    while(rem.length){
-      const avail=rem.filter(p=>p.at<=time);
-      if(!avail.length){time=rem[0].at;continue;}
-      const p=avail.sort((a,b)=>a.priority-b.priority)[0];
-      rem.splice(rem.indexOf(p),1);
-      gantt.push({name:p.name,start:time,end:time+p.bt});time+=p.bt;p.ct=time;done.push(p);
-    }
-    narr.push('Priority: Pick process with lowest priority number (higher priority) from ready queue.');
-  } else if(algo==='RR'){
-    const queue=[];const rem=procs.map(p=>({...p}));let idx=0;
-    rem.sort((a,b)=>a.at-b.at);
-    let arrived=[];const inQ=new Set();
-    while(rem.some(p=>!p.done)){
-      rem.filter(p=>!p.done&&p.at<=time&&!inQ.has(p.name)).forEach(p=>{queue.push(p);inQ.add(p.name);});
-      if(!queue.length){time++;continue;}
-      const p=queue.shift();
-      const run=Math.min(p.remaining,quantum);
-      gantt.push({name:p.name,start:time,end:time+run});time+=run;p.remaining-=run;
-      if(p.remaining===0){p.done=true;p.ct=time;}
-      else{
-        rem.filter(pp=>!pp.done&&pp.at<=time&&!inQ.has(pp.name)).forEach(pp=>{queue.push(pp);inQ.add(pp.name);});
-        queue.push(p);
-      }
-    }
-    narr.push(`RR: Time quantum = ${quantum}. Processes cycle through ready queue.`);
-  }
-
-  // compute TAT, WT for each process
-  const results=procs.map(p=>{
-    const tat=(p.ct||0)-p.at;const wt=tat-p.bt;
-    return {...p,tat,wt};
-  });
-  const avgTAT=results.reduce((s,p)=>s+p.tat,0)/results.length;
-  const avgWT=results.reduce((s,p)=>s+p.wt,0)/results.length;
-
-  narr.push('\nGantt: '+gantt.map(g=>`[${g.name}:${g.start}-${g.end}]`).join(' '));
-  narr.push(`Avg TAT=${avgTAT.toFixed(2)}, Avg WT=${avgWT.toFixed(2)}`);
-  $('cpu-narr').textContent=narr.join('\n');
-
-  drawGantt(gantt);
-
-  // result table
-  let html='<table class="sim-table"><tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT=CT-AT</th><th>WT=TAT-BT</th></tr>';
-  results.forEach(p=>{html+=`<tr><td>${p.name}</td><td>${p.at}</td><td>${p.bt}</td><td>${p.ct||0}</td><td>${p.tat}</td><td>${p.wt}</td></tr>`;});
-  html+=`<tr style="background:#1e1b4b"><td colspan="4"><b>Averages</b></td><td><b>${avgTAT.toFixed(2)}</b></td><td><b>${avgWT.toFixed(2)}</b></td></tr>`;
-  html+='</table>';
-  $('cpu-result-table').innerHTML=html;
-
-  // exam view
-  let examLines=`CPU Scheduling: ${algo}${algo==='RR'?` (Q=${quantum})`:''}\n\nProcess | AT | BT | CT  | TAT | WT\n`;
-  results.forEach(p=>{examLines+=`${p.name.padEnd(7)} | ${String(p.at).padStart(2)} | ${String(p.bt).padStart(2)} | ${String(p.ct||0).padStart(3)} | ${String(p.tat).padStart(3)} | ${p.wt}\n`;});
-  examLines+=`\nAverage TAT = ${avgTAT.toFixed(2)}\nAverage WT  = ${avgWT.toFixed(2)}`;
-  $('cpu-exam').textContent=examLines;
-}
-
-const CPU_COLORS=['#1d4ed8','#047857','#b45309','#be123c','#6d28d9','#0e7490','#92400e','#3730a3'];
-function drawGantt(gantt){
-  const svg=$('cpu-svg');svg.innerHTML='';
-  if(!gantt.length)return;
-  const maxT=gantt[gantt.length-1].end;
-  const W=800,H=70,PL=10,PR=10,scale=Math.min(1,(W-PL-PR)/maxT);
-  const names=[...new Set(gantt.map(g=>g.name))];
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  gantt.forEach(g=>{
-    const ci=names.indexOf(g.name)%CPU_COLORS.length;
-    const x=PL+g.start*scale,w=(g.end-g.start)*scale;
-    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
-    rect.setAttribute('x',x);rect.setAttribute('y',10);rect.setAttribute('width',w);rect.setAttribute('height',35);
-    rect.setAttribute('fill',CPU_COLORS[ci]);rect.setAttribute('stroke','#09090b');rect.setAttribute('stroke-width','1');
-    svg.appendChild(rect);
-    if(w>20){const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x',x+w/2);t.setAttribute('y',32);t.setAttribute('text-anchor','middle');
-    t.setAttribute('fill','#fff');t.setAttribute('font-size','11');t.setAttribute('font-weight','bold');t.textContent=g.name;svg.appendChild(t);}
-    // time labels
-    const tl=document.createElementNS('http://www.w3.org/2000/svg','text');
-    tl.setAttribute('x',x);tl.setAttribute('y',58);tl.setAttribute('font-size','9');tl.setAttribute('fill','#71717a');tl.textContent=g.start;svg.appendChild(tl);
-  });
-  const tl=document.createElementNS('http://www.w3.org/2000/svg','text');
-  tl.setAttribute('x',PL+maxT*scale);tl.setAttribute('y',58);tl.setAttribute('font-size','9');tl.setAttribute('fill','#71717a');tl.textContent=maxT;svg.appendChild(tl);
-}
-
-// ===== PAGE REPLACEMENT =====
-let pageStepIdx = 999;
-function pageStepMode(delta){
-  if(delta===0) pageStepIdx=1;
-  else if(delta===999) pageStepIdx=999;
-  else pageStepIdx=Math.max(1,pageStepIdx+delta);
-  runPage();
-}
-function runPage(){
-  const algo=$('page-algo').value;
-  const frames=parseInt($('page-frames').value)||3;
-  const refStr=parseCSV($('page-ref').value);
-  if(!refStr.length){$('page-narr').textContent='Enter a valid reference string.';return;}
-
-  let frameState=[];let faults=0,hits=0;
-  const steps=[];const narr=[];
-
-  for(let i=0;i<refStr.length;i++){
-    const page=refStr[i];
-    const idx=frameState.indexOf(page);
-    let fault=false,evicted=-1;
-    if(idx!==-1){hits++;narr.push(`t=${i+1}: ${page} → HIT`);}
+function drawPage(){
+  var algo=$('page-algo').value, frames=parseInt($('page-frames').value,10)||3, refStr=parseCSV($('page-ref').value);
+  $('page-rule').innerHTML=PAGE_RULES[algo];
+  if(!refStr.length) return;
+  var fs=[], steps=[];
+  refStr.forEach(function(pg,i){
+    var hit=fs.indexOf(pg)!==-1, evict=null, msg='';
+    if(hit){msg='Page '+pg+' is already in frames ['+fs.join(', ')+'] -> HIT!';}
+    else if(fs.length<frames){fs.push(pg);msg='Empty frame available -> loaded '+pg+' (FAULT).';}
     else{
-      fault=true;faults++;
-      if(frameState.length<frames){frameState.push(page);}
-      else{
-        if(algo==='FIFO'){evicted=frameState.shift();frameState.push(page);}
-        else if(algo==='LRU'){
-          // find least recently used
-          let lru=0,lruT=-1;
-          frameState.forEach((f,fi)=>{
-            const lastUse=refStr.slice(0,i).lastIndexOf(f);
-            if(lastUse<lruT||lruT===-1){lruT=lastUse;lru=fi;}
-          });
-          evicted=frameState[lru];frameState[lru]=page;
-        } else if(algo==='Optimal'){
-          let farthest=-1,evictIdx=0;
-          frameState.forEach((f,fi)=>{
-            const nxt=refStr.indexOf(f,i+1);
-            const dist=nxt===-1?Infinity:nxt;
-            if(dist>farthest){farthest=dist;evictIdx=fi;}
-          });
-          evicted=frameState[evictIdx];frameState[evictIdx]=page;
-        }
+      if(algo==='FIFO'){evict=fs.shift();fs.push(pg);}
+      else if(algo==='LRU'){
+        var lruI=0, lruT=Infinity;
+        fs.forEach(function(f,fi){var t=refStr.slice(0,i).lastIndexOf(f);if(t<lruT){lruT=t;lruI=fi;}});
+        evict=fs[lruI];fs[lruI]=pg;
+      } else {
+        var far=-1, evI=0;
+        fs.forEach(function(f,fi){var n=refStr.indexOf(f,i+1),d=n===-1?Infinity:n;if(d>far){far=d;evI=fi;}});
+        evict=fs[evI];fs[evI]=pg;
       }
-      narr.push(`t=${i+1}: ${page} → FAULT${evicted!==-1?` (evict ${evicted})`:''}. Frames: [${frameState.join(',')}]`);
+      msg='Frames full -> evicted '+evict+' ('+algo+'), loaded '+pg+' (FAULT).';
     }
-    steps.push({page,frames:[...frameState],fault});
-  }
-  pageStepIdx = Math.min(pageStepIdx, steps.length);
-  const visSteps = steps.slice(0, pageStepIdx);
-  const visFaults = visSteps.filter(s=>s.fault).length;
-  const visHits = visSteps.length - visFaults;
-  $('page-narr').textContent=narr.slice(0, pageStepIdx).join('\n');
-  $('page-result').textContent=`Step ${pageStepIdx}/${steps.length} | Faults: ${visFaults} | Hits: ${visHits} | Rate: ${(visFaults/(visSteps.length||1)*100).toFixed(1)}%`;
-
-  // render grid
-  let html=`<table class="sim-table"><tr><th>Frame</th>`;
-  refStr.slice(0, pageStepIdx).forEach((p,i)=>html+=`<th style="color:${visSteps[i].fault?'var(--rose)':'var(--emerald)'};">${p}</th>`);
-  html+='</tr>';
-  for(let f=0;f<frames;f++){
-    html+='<tr><td>'+f+'</td>';
-    visSteps.forEach(s=>{html+=`<td>${s.frames[f]!==undefined?s.frames[f]:''}</td>`;});
-    html+='</tr>';
-  }
-  html+='<tr><td><b>Result</b></td>';
-  visSteps.forEach(s=>{html+=`<td class="${s.fault?'fault':'hit'}">${s.fault?'F':'H'}</td>`;});
-  html+='</tr></table>';
-  $('page-grid').innerHTML=html;
-
-  // exam view
-  let lines=`Page Replacement: ${algo}  |  Frames: ${frames}\nRef: [${refStr.join(', ')}]\n\n`;
-  lines+=`${'Ref '.padEnd(5)}`;
-  for(let f=0;f<frames;f++)lines+=`F${f} `.padEnd(5);
-  lines+='Result\n';
-  steps.forEach(s=>{
-    lines+=`${String(s.page).padEnd(5)}`;
-    for(let f=0;f<frames;f++)lines+=`${s.frames[f]!==undefined?String(s.frames[f]):'_'}    `;
-    lines+=s.fault?'FAULT':'HIT';lines+='\n';
+    steps.push({pg:pg,frames:fs.slice(),fault:!hit,msg:msg});
   });
-  lines+=`\nTotal Faults: ${faults}  |  Hits: ${hits}`;
-  $('page-exam').textContent=lines;
+  pageIdx=Math.min(pageIdx,steps.length);
+  var vis=steps.slice(0,pageIdx), faults=vis.filter(function(s){return s.fault;}).length, hits=vis.length-faults;
+  var cur=vis[vis.length-1];
+  $('page-badge').textContent='Step '+pageIdx+'/'+steps.length+' | Faults: '+faults+' | Hits: '+hits;
+  $('page-step-lbl').textContent='STEP '+pageIdx+' OF '+steps.length;
+  $('page-step-msg').textContent=cur.msg;
+  $('page-step-sub').textContent='Hit Ratio: '+(hits/vis.length*100).toFixed(1)+'% | Miss Ratio: '+(faults/vis.length*100).toFixed(1)+'%';
+
+  var h='<table class="sim-table"><tr><th>Frame</th>';
+  vis.forEach(function(s,idx){h+='<th class="'+(idx===vis.length-1?'row-active':'')+'">'+s.pg+'</th>';});
+  h+='</tr>';
+  for(var f=0;f<frames;f++){
+    h+='<tr><td>F'+f+'</td>';
+    vis.forEach(function(s){h+='<td>'+(s.frames[f]!==undefined?s.frames[f]:'-')+'</td>';});
+    h+='</tr>';
+  }
+  h+='<tr><td><b>Status</b></td>';
+  vis.forEach(function(s){h+='<td class="'+(s.fault?'cell-fault':'cell-hit')+'">'+(s.fault?'F':'H')+'</td>';});
+  h+='</tr></table>';
+  $('page-grid').innerHTML=h;
+
+  var totF=steps.filter(function(s){return s.fault;}).length, totH=steps.length-totF;
+  var ex='Page Replacement: '+algo+' (Frames='+frames+')\nRef: '+refStr.join(', ')+'\nTotal Faults = '+totF+' | Total Hits = '+totH+'\nMiss Ratio = '+totF+'/'+steps.length+' | Hit Ratio = '+totH+'/'+steps.length;
+  $('page-exam').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Exam Summary</b><button class="btn-sm" onclick="copyPre(\'page-exam\')">Copy</button></div><div class="exam-pre">'+ex+'</div>';
 }
+$('page-algo').addEventListener('change',function(){pageStep(1,true);});
 
-// ===== MEMORY FIT =====
-function runMem(){
-  const algo=$('mem-algo').value;
-  const holes=parseCSV($('mem-holes').value).map((size,i)=>({id:`H${i+1}`,size,orig:size}));
-  const procs=parseCSV($('mem-procs').value).map((size,i)=>({id:`P${i+1}`,size}));
-  const narr=[`${algo} Fit Algorithm:`];
-  const allocs=[];
-
-  procs.forEach(proc=>{
-    let candidates=holes.filter(h=>h.size>=proc.size);
-    let chosen=null;
-    if(algo==='First') chosen=candidates[0];
-    else if(algo==='Best') chosen=candidates.sort((a,b)=>a.size-b.size)[0];
-    else if(algo==='Worst') chosen=candidates.sort((a,b)=>b.size-a.size)[0];
+// ===== 3. MEMORY FIT =====
+var memIdx=1;
+var MEM_RULES={
+  Best:'<b>Best Fit Rule:</b> Check ALL free holes >= process size and pick the <b>smallest</b> one that fits (leaves tiny waste).',
+  First:'<b>First Fit Rule:</b> Scan holes from top to bottom and pick the <b>very first</b> hole >= process size.',
+  Worst:'<b>Worst Fit Rule:</b> Pick the <b>largest</b> free hole so the leftover fragment is still big.'
+};
+function memStep(delta, reset){
+  if(reset||delta===0) memIdx=1;
+  else if(delta===999) memIdx=999;
+  else memIdx=Math.max(1,memIdx+delta);
+  drawMem();
+}
+function drawMem(){
+  var algo=$('mem-algo').value, holesOrig=parseCSV($('mem-holes').value), procs=parseCSV($('mem-procs').value);
+  $('mem-rule').innerHTML=MEM_RULES[algo];
+  if(!holesOrig.length||!procs.length) return;
+  var holes=holesOrig.map(function(sz,i){return {id:'H'+(i+1),orig:sz,rem:sz,used:[]};});
+  var logs=[];
+  procs.forEach(function(psz,pi){
+    var cand=holes.filter(function(h){return h.rem>=psz;}), chosen=null;
+    if(algo==='First') chosen=cand[0];
+    else if(algo==='Best') chosen=cand.sort(function(a,b){return a.rem-b.rem;})[0];
+    else chosen=cand.sort(function(a,b){return b.rem-a.rem;})[0];
+    var snap=holes.map(function(h){return {id:h.id,orig:h.orig,rem:h.rem,used:h.used.slice()};});
     if(chosen){
-      const leftover=chosen.size-proc.size;
-      narr.push(`${proc.id}(${proc.size}KB) → allocated to ${chosen.id} (had ${chosen.size}KB, leftover=${leftover}KB)`);
-      allocs.push({proc:proc.id,hole:chosen.id,allocated:proc.size,leftover});
-      chosen.size=leftover;
+      var before=chosen.rem; chosen.rem-=psz; chosen.used.push({p:'P'+(pi+1),sz:psz});
+      snap=holes.map(function(h){return {id:h.id,orig:h.orig,rem:h.rem,used:h.used.slice()};});
+      logs.push({p:'P'+(pi+1),sz:psz,hole:chosen.id,left:chosen.rem,fail:false,snap:snap,msg:'P'+(pi+1)+' ('+psz+' KB) placed in '+chosen.id+' ('+before+' KB) -> '+chosen.rem+' KB left.'});
     } else {
-      narr.push(`${proc.id}(${proc.size}KB) → NO FIT (not allocated)`);
-      allocs.push({proc:proc.id,hole:'—',allocated:0,leftover:0,fail:true});
+      logs.push({p:'P'+(pi+1),sz:psz,hole:'NONE',left:0,fail:true,snap:snap,msg:'P'+(pi+1)+' ('+psz+' KB) could NOT fit in any remaining hole!'});
     }
   });
-  $('mem-narr').textContent=narr.join('\n');
+  memIdx=Math.min(memIdx,logs.length);
+  var cur=logs[memIdx-1], vis=logs.slice(0,memIdx);
+  $('mem-step-lbl').textContent='PROCESS '+memIdx+' OF '+logs.length;
+  $('mem-step-msg').textContent=cur.msg;
+  var totalFree=cur.snap.reduce(function(s,h){return s+h.rem;},0);
+  $('mem-step-sub').textContent='Remaining Free Space Across All Holes: '+totalFree+' KB';
 
-  // visual: show hole sizes before/after
-  let html='<div style="overflow-x:auto"><table class="sim-table"><tr><th>Hole</th><th>Original</th><th>Process</th><th>Allocated</th><th>Remaining</th></tr>';
-  holes.forEach(h=>{
-    const alloc=allocs.find(a=>a.hole===h.id);
-    html+=`<tr><td>${h.id}</td><td>${h.orig}KB</td><td>${alloc?alloc.proc:'—'}</td><td>${alloc&&!alloc.fail?alloc.allocated+'KB':'—'}</td><td class="${alloc&&!alloc.fail?'':'hit'}">${h.size}KB</td></tr>`;
+  var maxHole=Math.max.apply(null,holesOrig);
+  $('mem-bars').innerHTML=cur.snap.map(function(h){
+    var usedSz=h.orig-h.rem, uPct=Math.round(usedSz/h.orig*100), fPct=100-uPct;
+    var uLbl=h.used.map(function(u){return u.p+'('+u.sz+')';}).join('+');
+    return '<div class="mem-hole"><div style="display:flex;justify-content:space-between;font-size:.8rem"><b>'+h.id+' ('+h.orig+' KB)</b><span>Free: '+h.rem+' KB</span></div>'+
+      '<div class="mem-track">'+
+        (usedSz?'<div class="mem-used" style="width:'+uPct+'%">'+uLbl+'</div>':'')+
+        (h.rem?'<div class="mem-free" style="width:'+fPct+'%">'+h.rem+'</div>':'')+
+      '</div></div>';
+  }).join('');
+
+  var t='<table class="sim-table"><tr><th>Process</th><th>Size</th><th>Hole</th><th>Leftover</th></tr>';
+  vis.forEach(function(l,i){
+    t+='<tr class="'+(i===vis.length-1?'row-active':'')+'"><td>'+l.p+'</td><td>'+l.sz+' KB</td><td class="'+(l.fail?'cell-fault':'cell-hit')+'">'+l.hole+'</td><td>'+(l.fail?'NOT FIT':l.left+' KB')+'</td></tr>';
   });
-  html+='</table></div>';
-  html+='<div style="margin-top:10px"><table class="sim-table"><tr><th>Process</th><th>Size</th><th>Assigned Hole</th><th>Status</th></tr>';
-  allocs.forEach(a=>{html+=`<tr><td>${a.proc}</td><td>${a.allocated||procs.find(p=>p.id===a.proc)?.size||'?'}KB</td><td>${a.hole}</td><td class="${a.fail?'fault':'hit'}">${a.fail?'NOT ALLOCATED':'Allocated'}</td></tr>`;});
-  html+='</table></div>';
-  $('mem-visual').innerHTML=html;
+  t+='</table>';
+  $('mem-table').innerHTML=t;
 
-  // exam view
-  let lines=`Memory Fit: ${algo} Fit\n\nHoles: [${holes.map(h=>h.orig).join(', ')}] KB\nProcesses: [${procs.map(p=>p.size).join(', ')}] KB\n\n`;
-  lines+='Process | Size  | Hole  | Leftover\n';
-  allocs.forEach(a=>{lines+=`${a.proc.padEnd(7)} | ${String(procs.find(p=>p.id===a.proc)?.size||'?').padEnd(5)} | ${a.hole.padEnd(5)} | ${a.fail?'NOT FIT':a.leftover+'KB'}\n`;});
-  $('mem-exam').textContent=lines;
+  var ex='Memory Allocation ('+algo+' Fit)\n'+logs.map(function(l){return l.p+' ('+l.sz+' KB) -> '+l.hole+(l.fail?' [NOT ALLOCATED]':' (leftover='+l.left+' KB)');}).join('\n');
+  $('mem-exam').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Exam Summary</b><button class="btn-sm" onclick="copyPre(\'mem-exam\')">Copy</button></div><div class="exam-pre">'+ex+'</div>';
 }
+$('mem-algo').addEventListener('change',function(){memStep(1,true);});
 
-// ===== ADDRESS TRANSLATION =====
-function runAddr(){
-  const la=parseInt($('addr-la').value);
-  const pgSz=parseInt($('addr-pgsz').value);
-  const frameTable=parseCSV($('addr-frames').value);
-  const h=parseFloat($('addr-h').value)||0.9;
-  const tTLB=parseInt($('addr-tlb').value)||20;
-  const tMem=parseInt($('addr-mem').value)||200;
-
-  const pageNum=Math.floor(la/pgSz);
-  const offset=la%pgSz;
-  const frame=frameTable[pageNum];
-  const pa=frame!==undefined?frame*pgSz+offset:NaN;
-  const eat=h*tTLB+(1-h)*(tTLB+tMem);
-
-  let narr=`Logical Address (LA) = ${la}\nPage Size = ${pgSz} bytes\n\n`;
-  narr+=`Step 1: Page Number p = floor(${la} / ${pgSz}) = ${pageNum}\n`;
-  narr+=`Step 2: Offset d = ${la} mod ${pgSz} = ${offset}\n`;
-  narr+=`Step 3: Look up frame table → frame[${pageNum}] = ${frame!==undefined?frame:'NOT FOUND'}\n`;
-  if(!isNaN(pa)){narr+=`Step 4: Physical Address = frame × page_size + offset = ${frame} × ${pgSz} + ${offset} = ${pa}\n`;}
-  narr+=`\nEAT Calculation:\n`;
-  narr+=`EAT = h × t_TLB + (1-h) × (t_TLB + t_mem)\n`;
-  narr+=`EAT = ${h} × ${tTLB} + ${(1-h).toFixed(2)} × (${tTLB} + ${tMem})\n`;
-  narr+=`EAT = ${(h*tTLB).toFixed(1)} + ${((1-h)*(tTLB+tMem)).toFixed(1)} = ${eat.toFixed(2)} ns`;
-  $('addr-narr').textContent=narr;
-}
-
-// ===== BANKER'S =====
-let bankersData=null;
-function loadBankersPreset(p){
-  bankersData={...p};$('bankers-avail').value=p.available.join(',');
-  renderBankersInput();
-}
-function renderBankersInput(){
-  if(!bankersData)return;
-  const p=bankersData;const nR=p.resources.length;
-  let html=`<table class="sim-table"><tr><th>Process</th>${p.resources.map(r=>`<th>Alloc ${r}</th>`).join('')}${p.resources.map(r=>`<th>Max ${r}</th>`).join('')}${p.resources.map(r=>`<th>Need ${r}</th>`).join('')}</tr>`;
-  p.processes.forEach((pn,i)=>{
-    const need=p.resources.map((_,j)=>p.max[i][j]-p.allocation[i][j]);
-    html+=`<tr><td>${pn}</td>${p.allocation[i].map(v=>`<td>${v}</td>`).join('')}${p.max[i].map(v=>`<td>${v}</td>`).join('')}${need.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+// ===== 4. CPU SCHEDULING =====
+var cpuProcs=[], cpuIdx=1;
+var CPU_RULES={
+  FCFS:'<b>FCFS Rule:</b> Run processes strictly in order of Arrival Time (AT). No preemption.',
+  SJF:'<b>SJF Rule:</b> Among all arrived processes, pick the one with the <b>smallest Burst Time (BT)</b>.',
+  Priority:'<b>Priority Rule:</b> Pick the arrived process with the <b>lowest Priority number</b> (1 = highest priority).',
+  RR:'<b>Round Robin Rule:</b> Each ready process runs for at most Quantum Q, then goes to the back of the queue.'
+};
+function renderCpuEdit(){
+  var h='<table class="sim-table"><tr><th>Name</th><th>AT</th><th>BT</th><th>Prio</th><th></th></tr>';
+  cpuProcs.forEach(function(p,i){
+    h+='<tr><td><input class="ctrl" style="width:55px" value="'+p.name+'" onchange="cpuProcs['+i+'].name=this.value"/></td>'+
+      '<td><input type="number" class="ctrl" style="width:58px" value="'+p.at+'" onchange="cpuProcs['+i+'].at=+this.value"/></td>'+
+      '<td><input type="number" class="ctrl" style="width:58px" value="'+p.bt+'" onchange="cpuProcs['+i+'].bt=+this.value"/></td>'+
+      '<td><input type="number" class="ctrl" style="width:58px" value="'+p.priority+'" onchange="cpuProcs['+i+'].priority=+this.value"/></td>'+
+      '<td><button class="btn-sm btn-rose" onclick="cpuProcs.splice('+i+',1);renderCpuEdit()">Del</button></td></tr>';
   });
-  html+='</table>';
-  $('bankers-input-wrap').innerHTML=html;
+  $('cpu-proc-table').innerHTML=h+'</table>';
 }
+function addCpuProc(){cpuProcs.push({name:'P'+(cpuProcs.length+1),at:0,bt:4,priority:1});renderCpuEdit();}
+function cpuStep(delta, reset){
+  if(reset||delta===0) cpuIdx=1;
+  else if(delta===999) cpuIdx=999;
+  else cpuIdx=Math.max(1,cpuIdx+delta);
+  drawCPU();
+}
+function drawCPU(){
+  var algo=$('cpu-algo').value, q=parseInt($('cpu-quantum').value,10)||4;
+  $('cpu-rule').innerHTML=CPU_RULES[algo];
+  if(!cpuProcs.length) return;
+  var procs=cpuProcs.map(function(p){return {name:p.name,at:p.at,bt:p.bt,priority:p.priority,rem:p.bt,ct:0,done:false};});
+  var gantt=[], t=0;
+  if(algo==='FCFS'){
+    procs.slice().sort(function(a,b){return a.at-b.at;}).forEach(function(p){
+      if(t<p.at) t=p.at;
+      gantt.push({name:p.name,start:t,end:t+p.bt,msg:'t='+t+': '+p.name+' runs for '+p.bt+'ms -> finishes at '+(t+p.bt)+'.'});
+      t+=p.bt; p.ct=t;
+    });
+  } else if(algo==='SJF'||algo==='Priority'){
+    var rem=procs.slice();
+    while(rem.length){
+      var avail=rem.filter(function(p){return p.at<=t;});
+      if(!avail.length){t=Math.min.apply(null,rem.map(function(x){return x.at;}));continue;}
+      avail.sort(function(a,b){return algo==='SJF'?(a.bt-b.bt):(a.priority-b.priority);});
+      var pick=avail[0]; rem.splice(rem.indexOf(pick),1);
+      gantt.push({name:pick.name,start:t,end:t+pick.bt,msg:'t='+t+': Pick '+pick.name+' ('+(algo==='SJF'?'BT='+pick.bt:'Prio='+pick.priority)+') -> finishes at '+(t+pick.bt)+'.'});
+      t+=pick.bt; pick.ct=t;
+    }
+  } else {
+    var r2=procs.slice().sort(function(a,b){return a.at-b.at;}), rq=[], inQ={};
+    while(r2.some(function(p){return !p.done;})){
+      r2.forEach(function(p){if(!p.done&&p.at<=t&&!inQ[p.name]){rq.push(p);inQ[p.name]=1;}});
+      if(!rq.length){t++;continue;}
+      var p=rq.shift(), run=Math.min(p.rem,q);
+      gantt.push({name:p.name,start:t,end:t+run,msg:'t='+t+': '+p.name+' runs '+run+'ms (rem '+(p.rem-run)+'ms).'});
+      t+=run; p.rem-=run;
+      r2.forEach(function(x){if(!x.done&&x.at<=t&&!inQ[x.name]){rq.push(x);inQ[x.name]=1;}});
+      if(p.rem===0){p.done=true;p.ct=t;} else rq.push(p);
+    }
+  }
+  cpuIdx=Math.min(cpuIdx,gantt.length);
+  var visG=gantt.slice(0,cpuIdx), cur=visG[visG.length-1];
+  var avgTAT=procs.reduce(function(s,p){return s+(p.ct-p.at);},0)/procs.length;
+  var avgWT=procs.reduce(function(s,p){return s+(p.ct-p.at-p.bt);},0)/procs.length;
+  $('cpu-step-lbl').textContent='GANTT BLOCK '+cpuIdx+' OF '+gantt.length;
+  $('cpu-step-msg').textContent=cur.msg;
+  $('cpu-step-sub').textContent='Full Schedule Avg TAT = '+avgTAT.toFixed(2)+' | Avg WT = '+avgWT.toFixed(2);
 
-function runBankers(){
-  if(!bankersData){$('bankers-narr').textContent='Load a preset first.';return;}
-  const p=bankersData;
-  const avail=parseCSV($('bankers-avail').value);
-  const nP=p.processes.length,nR=p.resources.length;
-  const alloc=p.allocation.map(r=>[...r]);
-  const max=p.max.map(r=>[...r]);
-  const need=alloc.map((row,i)=>row.map((v,j)=>max[i][j]-v));
-  const done=new Array(nP).fill(false);
-  let work=[...avail];const safeSeq=[];const narr=[];
+  // Gantt SVG
+  var svg=$('cpu-svg'); svg.innerHTML='';
+  var maxT=gantt[gantt.length-1].end||1, W=760, PL=16, tw=W-32, sc=tw/maxT, ns='http://www.w3.org/2000/svg';
+  var cols=['#2563eb','#059669','#d97706','#e11d48','#7c3aed'];
+  visG.forEach(function(g,gi){
+    var x=PL+g.start*sc, w=Math.max(2,(g.end-g.start)*sc), ci=procs.findIndex(function(p){return p.name===g.name;})%cols.length;
+    var r=document.createElementNS(ns,'rect');
+    r.setAttribute('x',x);r.setAttribute('y',14);r.setAttribute('width',w);r.setAttribute('height',38);r.setAttribute('fill',cols[ci]);r.setAttribute('stroke',gi===visG.length-1?'#f59e0b':'#000');r.setAttribute('stroke-width',gi===visG.length-1?'2.5':'1');svg.appendChild(r);
+    if(w>18){var tx=document.createElementNS(ns,'text');tx.setAttribute('x',x+w/2);tx.setAttribute('y',38);tx.setAttribute('text-anchor','middle');tx.setAttribute('fill','#fff');tx.setAttribute('font-size','11');tx.setAttribute('font-weight','700');tx.textContent=g.name;svg.appendChild(tx);}
+    var tl=document.createElementNS(ns,'text');tl.setAttribute('x',x);tl.setAttribute('y',68);tl.setAttribute('fill','#a1a1aa');tl.setAttribute('font-size','10');tl.textContent=g.start;svg.appendChild(tl);
+  });
+  var endT=document.createElementNS(ns,'text');endT.setAttribute('x',PL+(cur.end*sc));endT.setAttribute('y',68);endT.setAttribute('fill','#f59e0b');endT.setAttribute('font-size','10');endT.setAttribute('font-weight','700');endT.textContent=cur.end;svg.appendChild(endT);
 
-  for(let pass=0;pass<nP;pass++){
-    let found=false;
-    for(let i=0;i<nP;i++){
-      if(done[i])continue;
-      if(need[i].every((n,j)=>n<=work[j])){
-        narr.push(`Pass ${pass+1}: ${p.processes[i]} can run. Need=[${need[i]}] ≤ Work=[${work}]`);
-        work=work.map((w,j)=>w+alloc[i][j]);
-        done[i]=true;safeSeq.push(p.processes[i]);found=true;
-        narr.push(`  → Release alloc=[${alloc[i]}] → Work now=[${work}]`);
+  var tb='<table class="sim-table"><tr><th>Proc</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>';
+  procs.forEach(function(p){
+    var tat=p.ct-p.at, wt=tat-p.bt;
+    tb+='<tr class="'+(p.name===cur.name?'row-active':'')+'"><td>'+p.name+'</td><td>'+p.at+'</td><td>'+p.bt+'</td><td>'+p.ct+'</td><td>'+tat+'</td><td>'+wt+'</td></tr>';
+  });
+  tb+='<tr><td colspan="4"><b>Averages</b></td><td><b>'+avgTAT.toFixed(2)+'</b></td><td><b>'+avgWT.toFixed(2)+'</b></td></tr></table>';
+  $('cpu-result-table').innerHTML=tb;
+
+  var ex='CPU Scheduling ('+algo+')\nGantt: '+gantt.map(function(g){return '['+g.start+' '+g.name+' '+g.end+']';}).join(' ')+'\nAvg TAT = '+avgTAT.toFixed(2)+' | Avg WT = '+avgWT.toFixed(2);
+  $('cpu-exam').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Exam Summary</b><button class="btn-sm" onclick="copyPre(\'cpu-exam\')">Copy</button></div><div class="exam-pre">'+ex+'</div>';
+}
+$('cpu-algo').addEventListener('change',function(){cpuStep(1,true);});
+
+// ===== 6. OPTIONAL BACKUP (BANKERS + RAG + ADDR + FORK) =====
+var bankCur=null, bankIdx=1, ragIdx=1;
+function bankStep(delta){if(delta===0)bankIdx=1;else if(delta===999)bankIdx=999;else bankIdx=Math.max(1,bankIdx+delta);drawBank();}
+function drawBank(){
+  if(!bankCur) return;
+  var p=bankCur, nP=p.processes.length, work=p.available.slice(), done=new Array(nP).fill(false), logs=[];
+  var need=p.allocation.map(function(r,i){return r.map(function(v,j){return p.max[i][j]-v;});});
+  for(var pass=0;pass<nP;pass++){
+    var found=false;
+    for(var i=0;i<nP;i++){
+      if(done[i]) continue;
+      if(need[i].every(function(nv,j){return nv<=work[j];})){
+        var prevW=work.slice();
+        work=work.map(function(w,j){return w+p.allocation[i][j];});
+        done[i]=true; found=true;
+        logs.push({pi:i,msg:p.processes[i]+' runs! Need=['+need[i]+'] <= Work=['+prevW+'] -> releases Alloc=['+p.allocation[i]+'] -> New Work=['+work+']',work:work.slice()});
         break;
       }
     }
-    if(!found){narr.push('DEADLOCK: No process can proceed!');break;}
+    if(!found) break;
   }
-
-  if(safeSeq.length===nP){
-    narr.push(`\n SAFE STATE\nSafe Sequence: ${safeSeq.join(' → ')}`);
-    $('bankers-result').innerHTML=`<div style="background:#064e3b;border:1px solid var(--emerald);border-radius:8px;padding:12px;margin-top:8px"><span class="badge badge-safe">SAFE</span> Safe Sequence: <b>${safeSeq.join(' → ')}</b></div>`;
-  } else {
-    narr.push('\n UNSAFE STATE — DEADLOCK');
-    $('bankers-result').innerHTML=`<div style="background:#4c0519;border:1px solid var(--rose);border-radius:8px;padding:12px;margin-top:8px"><span class="badge badge-unsafe">UNSAFE</span> System is in DEADLOCK state.</div>`;
-  }
-  $('bankers-narr').textContent=narr.join('\n');
+  bankIdx=Math.min(bankIdx,logs.length);
+  var cur=logs[bankIdx-1], seq=logs.slice(0,bankIdx).map(function(l){return p.processes[l.pi];});
+  $('bank-step-lbl').textContent='SAFE STEP '+bankIdx+' OF '+logs.length;
+  $('bank-step-msg').textContent=cur?cur.msg:'Deadlock!';
+  $('bank-step-sub').textContent='Safe Sequence so far: < '+seq.join(', ')+' >';
+  var t='<table class="sim-table"><tr><th>Process</th><th>Alloc</th><th>Max</th><th>Need (= Max-Alloc)</th></tr>';
+  p.processes.forEach(function(pn,i){
+    var isCur=cur && cur.pi===i;
+    t+='<tr class="'+(isCur?'row-active':'')+'"><td>'+pn+'</td><td>'+p.allocation[i].join(' ')+'</td><td>'+p.max[i].join(' ')+'</td><td>'+need[i].join(' ')+'</td></tr>';
+  });
+  $('bankers-input-wrap').innerHTML=t+'</table>';
+}
+function ragStep(d){if(d===999)ragIdx=999;else ragIdx=Math.max(1,ragIdx+d);drawRag();}
+function drawRag(){
+  var R=window.OSData.ragDiagram;
+  if(!R||!R.steps) return;
+  ragIdx=Math.min(ragIdx,R.steps.length);
+  var st=R.steps[ragIdx-1];
+  $('rag-lbl').textContent='STEP '+ragIdx+' OF '+R.steps.length;
+  $('rag-msg').textContent=(st.action||st.note||JSON.stringify(st));
+  var tb='<table class="sim-table"><tr><th>Process</th><th>Alloc</th><th>Request</th></tr>';
+  R.processes.forEach(function(p,i){
+    tb+='<tr><td>'+p+'</td><td>'+(R.allocationMatrix[i]||[]).join(' ')+'</td><td>'+(R.requestMatrix[i]||[]).join(' ')+'</td></tr>';
+  });
+  $('rag-table').innerHTML=tb+'</table>';
+}
+function runAddr(){
+  var la=parseInt($('addr-la').value,10)||0, ps=parseInt($('addr-pgsz').value,10)||1024, ft=parseCSV($('addr-frames').value);
+  var p=Math.floor(la/ps), d=la%ps, f=ft[p], pa=(f!==undefined)?(f*ps+d):'Page Fault';
+  $('addr-out').innerHTML='<b>Page p</b> = floor('+la+'/'+ps+') = <b>'+p+'</b> &bull; <b>Offset d</b> = '+la+' mod '+ps+' = <b>'+d+'</b><br/><b>Frame f['+p+']</b> = '+f+' &rarr; <b>Physical Address</b> = <b>'+pa+'</b>';
+}
+function runFork(){
+  var n=parseInt($('fork-n').value,10)||1;
+  $('fork-res').textContent='n='+n+' -> Total='+Math.pow(2,n)+', Children='+(Math.pow(2,n)-1);
 }
 
-// ===== INIT =====
-loadPresets();
-diskStepMode(999);
-pageStepMode(999);
-runCPU();
-runMem();
-runAddr();
-runBankers();
+// ===== INIT PRESETS =====
+(function(){
+  var D=window.OSData;
+  var dp=$('disk-presets');
+  D.diskPresets.forEach(function(p,i){
+    var b=document.createElement('button');b.className='btn-sm';b.textContent=p.label;
+    b.onclick=function(){setActivePreset(dp,b);$('disk-head').value=p.head;$('disk-queue').value=p.queue.join(',');$('disk-cyl').value=p.totalCylinders;renderPyqCard('disk-pyq-card',p.label);diskStep(1,true);};
+    dp.appendChild(b);if(i===0)b.click();
+  });
+  var pp=$('page-presets');
+  D.pagePresets.forEach(function(p,i){
+    var b=document.createElement('button');b.className='btn-sm';b.textContent=p.label;
+    b.onclick=function(){setActivePreset(pp,b);$('page-algo').value=p.algorithm;$('page-frames').value=p.frames;$('page-ref').value=p.refString.join(',');renderPyqCard('page-pyq-card',p.label);pageStep(1,true);};
+    pp.appendChild(b);if(i===0)b.click();
+  });
+  var mp=$('mem-presets');
+  D.memPresets.forEach(function(p,i){
+    var b=document.createElement('button');b.className='btn-sm';b.textContent=p.label;
+    b.onclick=function(){setActivePreset(mp,b);$('mem-holes').value=p.holes.join(',');$('mem-procs').value=p.processes.join(',');renderPyqCard('mem-pyq-card',p.label);memStep(1,true);};
+    mp.appendChild(b);if(i===0)b.click();
+  });
+  var cp=$('cpu-presets');
+  D.cpuPresets.forEach(function(p,i){
+    var b=document.createElement('button');b.className='btn-sm';b.textContent=p.label;
+    b.onclick=function(){setActivePreset(cp,b);cpuProcs=p.processes.map(function(x){return Object.assign({},x);});$('cpu-quantum').value=p.quantum;renderCpuEdit();renderPyqCard('cpu-pyq-card',p.label);cpuStep(1,true);};
+    cp.appendChild(b);if(i===0)b.click();
+  });
+  var bp=$('bankers-presets');
+  D.bankersPresets.forEach(function(p,i){
+    var b=document.createElement('button');b.className='btn-sm';b.textContent=p.label;
+    b.onclick=function(){setActivePreset(bp,b);bankCur=p;renderPyqCard('bankers-pyq-card',p.label);bankStep(0);};
+    bp.appendChild(b);if(i===0)b.click();
+  });
+  drawRag(); runAddr(); runFork();
+})();
 </script>
 </body>
 </html>
