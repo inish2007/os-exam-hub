@@ -1060,7 +1060,7 @@ function drawRag(){
   ragIdx=Math.min(ragIdx,R.steps.length);
   var st=R.steps[ragIdx-1];
   $('rag-lbl').textContent='STEP '+ragIdx+' OF '+R.steps.length;
-  $('rag-msg').textContent=(st.action||st.note||JSON.stringify(st));
+  $('rag-msg').textContent=(st.description||st.action||st.note||JSON.stringify(st));
   var tb='<table class="sim-table"><tr><th>Process</th><th>Alloc</th><th>Request</th></tr>';
   R.processes.forEach(function(p,i){
     tb+='<tr><td>'+p+'</td><td>'+(R.allocationMatrix[i]||[]).join(' ')+'</td><td>'+(R.requestMatrix[i]||[]).join(' ')+'</td></tr>';
