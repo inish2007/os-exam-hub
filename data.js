@@ -3329,7 +3329,7 @@ window.OSData = {
     {
       "unit": 2,
       "id": "fork",
-      "name": "fork() Child Processes",
+      "name": "fork() Total & Child Processes",
       "formula": "\\text{Total Processes} = 2^n, \\quad \\text{Child Processes} = 2^n - 1",
       "tip": "For n sequential fork() calls in a loop (Jun23 Q3, Nov24 Q7)"
     },
@@ -3337,64 +3337,106 @@ window.OSData = {
       "unit": 3,
       "id": "tat",
       "name": "Turn-Around Time (TAT)",
-      "formula": "\\text{TAT} = \\text{Completion Time} - \\text{Arrival Time}",
-      "tip": "Always fill Arrival Time and Completion Time in a table first"
+      "formula": "\\text{TAT}_i = \\text{CT}_i - \\text{AT}_i",
+      "tip": "CT = Completion Time (right edge of last Gantt block), AT = Arrival Time"
     },
     {
       "unit": 3,
       "id": "wt",
-      "name": "Waiting Time (WT)",
-      "formula": "\\text{WT} = \\text{TAT} - \\text{Burst Time}",
-      "tip": "Average WT = sum(WT) / N; check WT >= 0 for every process"
+      "name": "Waiting Time (WT) & Averages",
+      "formula": "\\text{WT}_i = \\text{TAT}_i - \\text{BT}_i, \\quad \\overline{\\text{WT}} = \\frac{1}{N}\\sum_{i=1}^{N}\\text{WT}_i",
+      "tip": "Always verify WT >= 0 for every process"
     },
     {
       "unit": 3,
       "id": "rtime",
-      "name": "Response Time",
-      "formula": "\\text{Response Time} = \\text{First CPU Start} - \\text{Arrival Time}",
-      "tip": "In non-preemptive scheduling, Response Time = Waiting Time"
+      "name": "Response Time & Throughput",
+      "formula": "\\text{RT}_i = \\text{First CPU}_i - \\text{AT}_i, \\quad \\text{Throughput} = \\frac{N}{\\text{Total Time}}",
+      "tip": "In non-preemptive scheduling (FCFS/SJF), Response Time = Waiting Time"
+    },
+    {
+      "unit": 3,
+      "id": "cpuutil",
+      "name": "CPU Utilization",
+      "formula": "\\text{CPU Util} = \\left(1 - \\frac{\\text{Idle Time}}{\\text{Total Time}}\\right) \\times 100\\%",
+      "tip": "If no idle gaps in Gantt chart, CPU Utilization = 100%"
     },
     {
       "unit": 3,
       "id": "need",
-      "name": "Banker's Need Matrix",
-      "formula": "\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Alloc}[i][j]",
-      "tip": "Process runs if Need[i] <= Work; then Work = Work + Alloc[i]"
+      "name": "Banker's Need Matrix & Work Update",
+      "formula": "\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Alloc}[i][j], \\quad \\text{Work} \\leftarrow \\text{Work} + \\text{Alloc}[i]",
+      "tip": "Process i can run when Need[i] <= Work for all resource types"
+    },
+    {
+      "unit": 3,
+      "id": "req",
+      "name": "Banker's Resource Request Rule",
+      "formula": "\\text{Req}_i \\le \\text{Need}_i \\;\\land\\; \\text{Req}_i \\le \\text{Avail} \\;\\Rightarrow\\; \\text{Avail}' = \\text{Avail} - \\text{Req}_i",
+      "tip": "Check BOTH conditions before pretending to allocate and running Safety test"
     },
     {
       "unit": 4,
       "id": "seek",
-      "name": "Total Seek Distance (Disk Scheduling)",
-      "formula": "\\text{Total Seek} = \\sum_{i=1}^{k} |\\text{head}_i - \\text{head}_{i-1}|",
-      "tip": "SSTF picks closest; SCAN hits 0 or max-1; LOOK stops at last request"
+      "name": "Total Seek Distance (FCFS / SSTF)",
+      "formula": "\\text{Total Seek} = \\sum_{i=1}^{k} |\\text{Head}_i - \\text{Head}_{i-1}|",
+      "tip": "Always write each |a - b| difference explicitly on the answer sheet"
+    },
+    {
+      "unit": 4,
+      "id": "scan",
+      "name": "SCAN & C-SCAN Shortcut Check (0 to M-1)",
+      "formula": "\\text{SCAN} = |(M-1)-H_0| + |(M-1)-L_{\\min}|, \\quad \\text{C-SCAN} = |(M-1)-H_0| + (M-1) + L_{\\text{wrap}}",
+      "tip": "Use this to double-check your step-by-step sum (e.g. M=200 -> M-1=199)"
+    },
+    {
+      "unit": 4,
+      "id": "look",
+      "name": "LOOK & C-LOOK Shortcut Check",
+      "formula": "\\text{LOOK} = |R_{\\max}-H_0| + |R_{\\max}-L_{\\min}|, \\quad \\text{C-LOOK} = |R_{\\max}-H_0| + |R_{\\max}-L_{\\min}| + |L_{\\text{wrap}}-L_{\\min}|",
+      "tip": "LOOK/C-LOOK stop at the last request — never go to 0 or 199"
     },
     {
       "unit": 4,
       "id": "pfr",
-      "name": "Page Fault Rate & Hit Ratio",
-      "formula": "\\text{Fault Rate} = \\frac{\\text{Faults}}{\\text{Total Refs}}, \\quad \\text{Hit Ratio} = \\frac{\\text{Hits}}{\\text{Total Refs}}",
-      "tip": "FIFO can suffer Belady's Anomaly; LRU & Optimal never do"
+      "name": "Page Fault Rate, Miss Ratio & Hit Ratio",
+      "formula": "\\text{Miss Ratio} = \\frac{\\text{Faults}}{N}, \\quad \\text{Hit Ratio} = \\frac{\\text{Hits}}{N}, \\quad \\text{Hits} + \\text{Faults} = N",
+      "tip": "FIFO can suffer Belady's Anomaly; LRU & Optimal never do (Nov24 Q24b)"
     },
     {
       "unit": 4,
-      "id": "eat",
-      "name": "Effective Access Time (TLB)",
-      "formula": "\\text{EAT} = h \\cdot (t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h) \\cdot (t_{\\text{TLB}} + 2 t_{\\text{mem}})",
-      "tip": "h = TLB hit ratio; miss requires 2 memory accesses (page table + data)"
+      "id": "eat-tlb",
+      "name": "Effective Access Time (with TLB)",
+      "formula": "\\text{EAT} = h(t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h)(t_{\\text{TLB}} + 2t_{\\text{mem}})",
+      "tip": "h = TLB hit ratio; a TLB miss needs 2 memory reads (page table + actual data)"
+    },
+    {
+      "unit": 4,
+      "id": "eat-pf",
+      "name": "Effective Access Time (with Page Faults)",
+      "formula": "\\text{EAT} = (1 - p)\\cdot t_{\\text{mem}} + p \\cdot t_{\\text{page fault}}",
+      "tip": "p = page fault probability (0 <= p <= 1)"
     },
     {
       "unit": 4,
       "id": "page",
-      "name": "Paging: Page Number & Offset",
+      "name": "Paging: Page Number, Offset & Physical Address",
       "formula": "p = \\left\\lfloor \\frac{\\text{LA}}{\\text{Page Size}} \\right\\rfloor, \\quad d = \\text{LA} \\bmod \\text{Page Size}, \\quad \\text{PA} = f \\times \\text{Page Size} + d",
-      "tip": "If logical address is m bits and page size is 2^n, offset = n bits, page # = m - n bits"
+      "tip": "Offset d never changes during translation — only page p maps to frame f"
+    },
+    {
+      "unit": 4,
+      "id": "bits",
+      "name": "Address Bit Split & Page Table Size",
+      "formula": "d = \\log_2(\\text{Page Size}), \\quad \\text{Pages} = \\frac{2^m}{\\text{Page Size}}, \\quad \\text{PT Size} = \\text{Pages} \\times \\text{PTE Size}",
+      "tip": "Used in MCQs (Jun23 Q11: 32 segments x 1KB = 5+10 = 15 bits; Jul25 Q16)"
     },
     {
       "unit": 4,
       "id": "memfit",
-      "name": "Fragmentation (Contiguous Allocation)",
-      "formula": "\\text{External Frag} = \\sum \\text{Free Holes} - \\text{Allocated Size}, \\quad \\text{Internal Frag} = \\text{Block} - \\text{Process}",
-      "tip": "First Fit: fastest; Best Fit: smallest leftover hole; Worst Fit: largest leftover hole"
+      "name": "Internal & External Fragmentation",
+      "formula": "\\text{Internal} = \\text{Block} - \\text{Process}, \\quad \\text{External} = \\sum \\text{Free Holes} - \\text{Requested Size}",
+      "tip": "Best Fit leaves smallest holes; Worst Fit leaves largest holes (Nov24 Q24a)"
     },
     {
       "unit": 5,
