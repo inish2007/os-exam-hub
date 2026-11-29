@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>21CSC202J OS Study Hub</title>
+<link rel="stylesheet" href="styles.css"/>
+<script>
+// MathJax config before load
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" async></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<style>
+/* ===== GLOBAL RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000000;--surface:#18181b;--surface2:#27272a;--border:#3f3f46;
+  --text:#fafafa;--muted:#a1a1aa;--accent:#6366f1;
+  --u1:#1d4ed8;--u2:#047857;--u3:#b45309;--u4:#be123c;--u5:#6d28d9;
+  --amber:#f59e0b;--emerald:#10b981;--rose:#f43f5e;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+
+/* ===== TOP BAR ===== */
+#topbar{position:sticky;top:0;z-index:100;background:#000000;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+#topbar h1{font-size:1.1rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+#topbar h1 span{color:var(--accent)}
+#grade-pill{background:var(--surface2);border:1px solid var(--border);border-radius:20px;
+  padding:4px 12px;font-size:.8rem;white-space:nowrap}
+.spacer{flex:1}
+
+/* ===== POMODORO ===== */
+#pomodoro{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:600}
+#pom-time{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+#pom-label{font-size:.7rem;color:var(--muted);min-width:7ch}
+.pom-btn{background:none;border:none;color:var(--text);cursor:pointer;font-size:1rem;padding:2px 4px}
+#pom-sessions{font-size:.7rem;color:var(--amber)}
+#revision-link{background:var(--rose);color:#fff;border:none;border-radius:8px;padding:4px 12px;
+  font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+
+/* ===== TABS ===== */
+#tab-nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surface);
+  scrollbar-width:none;padding:0 8px}
+#tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;
+  font-size:.85rem;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-color:var(--accent)}
+
+/* ===== TAB CONTENT ===== */
+#tab-content{padding:16px;max-width:1100px;margin:0 auto}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ===== UNIT COLOR BADGES ===== */
+.unit-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.7rem;font-weight:700;color:#fff}
+.u0{background:#52525b}.u1{background:var(--u1)}.u2{background:var(--u2)}
+.u3{background:var(--u3)}.u4{background:var(--u4)}.u5{background:var(--u5)}
+
+/* ===== CARDS ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{font-size:1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+
+/* ===== STUDY PLAN TAB ===== */
+.plan-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.plan-check{width:22px;height:22px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin-top:3px}
+.plan-title{font-weight:700;font-size:1rem;margin-bottom:4px}
+.plan-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.plan-meta span{background:var(--surface2);border:1px solid var(--border);border-radius:6px;
+  padding:2px 8px;font-size:.75rem}
+.pred-high{color:var(--emerald);font-weight:700}
+.plan-why{color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.plan-how{background:var(--surface2);border-left:3px solid var(--accent);padding:8px;border-radius:0 6px 6px 0;font-size:.85rem}
+.plan-done .plan-title{text-decoration:line-through;color:var(--muted)}
+#plan-progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-bottom:16px}
+#plan-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--emerald));
+  border-radius:4px;transition:width .4s}
+#plan-progress-text{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+
+/* ===== MCQ TAB ===== */
+.mcq-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.mcq-controls select,.mcq-controls input{background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:6px 10px;color:var(--text);font-size:.85rem}
+.mcq-controls input{flex:1;min-width:150px}
+.btn{background:var(--accent);border:none;border-radius:8px;padding:6px 14px;color:#fff;
+  cursor:pointer;font-size:.85rem;font-weight:600;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn-sm{padding:4px 10px;font-size:.8rem}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-rose{background:var(--rose)}
+.btn-amber{background:var(--amber);color:#000}
+.btn-emerald{background:var(--emerald);color:#000}
+
+.mcq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:10px}
+.mcq-q{font-weight:600;margin-bottom:10px;line-height:1.5}
+.mcq-opts{list-style:none;display:flex;flex-direction:column;gap:6px}
+.mcq-opt{padding:8px 12px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);
+  cursor:pointer;transition:background .15s;font-size:.9rem}
+.mcq-opt:hover{background:var(--border)}
+.mcq-opt.correct{background:#064e3b;border-color:var(--emerald);color:#6ee7b7}
+.mcq-opt.wrong{background:#4c0519;border-color:var(--rose);color:#fda4af}
+.mcq-opt.reveal{background:#1c1917;border-color:var(--amber)}
+.mcq-answer{margin-top:8px;padding:8px;background:var(--surface2);border-radius:6px;
+  font-size:.85rem;border-left:3px solid var(--emerald);display:none}
+.mcq-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mcq-meta span{font-size:.7rem;background:var(--surface2);border:1px solid var(--border);
+  border-radius:4px;padding:1px 6px}
+#mcq-stats{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;margin-bottom:12px;font-size:.85rem;display:flex;gap:16px;flex-wrap:wrap}
+#mcq-stats span{color:var(--muted)}
+#mcq-stats b{color:var(--text)}
+.quiz-mode-banner{background:#0f172a;border:1px solid var(--accent);
+  border-radius:10px;padding:12px;margin-bottom:12px;text-align:center}
+
+/* ===== STEP GUIDE TAB ===== */
+.guide-section{margin-bottom:24px}
+.guide-section h2{font-size:1.1rem;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.step-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
+.step-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.step-content{flex:1}
+.step-content h4{font-weight:700;margin-bottom:4px}
+.step-content p{color:var(--muted);font-size:.88rem;line-height:1.6}
+.algo-compare{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.algo-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px}
+.algo-card h4{font-size:.9rem;font-weight:700;margin-bottom:6px}
+.algo-card p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.casio-box{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:16px;font-family:monospace}
+.casio-box h4{color:var(--amber);margin-bottom:8px}
+.casio-step{margin-bottom:6px;font-size:.85rem}
+.casio-key{background:#21262d;border:1px solid #30363d;border-radius:4px;padding:1px 6px;font-size:.8rem}
+
+/* ===== FORMULA SHEET ===== */
+.formula-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
+.formula-name{font-weight:700;font-size:1rem;margin-bottom:8px}
+.formula-math{font-size:1.1rem;padding:12px;background:var(--surface2);border-radius:8px;text-align:center;
+  margin-bottom:10px;cursor:pointer;position:relative;overflow:hidden}
+.formula-math.blurred .mjx-container{filter:blur(6px);pointer-events:none}
+.formula-math .blur-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--muted);opacity:0;transition:opacity .2s}
+.formula-math.blurred .blur-hint{opacity:1}
+.formula-tip{font-size:.85rem;color:var(--amber);padding:6px;background:#1c1a09;border-radius:6px;border-left:3px solid var(--amber)}
+
+/* ===== FLASHCARDS ===== */
+#fc-container{perspective:1000px;margin-bottom:16px}
+.fc-card{position:relative;width:100%;max-width:600px;margin:0 auto;min-height:200px;cursor:pointer;
+  transform-style:preserve-3d;transition:transform .5s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.fc-front{background:var(--surface);border:1px solid var(--accent)}
+.fc-back{background:var(--surface2);border:1px solid var(--emerald);transform:rotateY(180deg)}
+.fc-front h2,.fc-back p{font-size:1.1rem;line-height:1.6}
+.fc-back p{color:#a7f3d0}
+.fc-controls{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.fc-nav{display:flex;gap:10px;justify-content:center;margin-bottom:12px;align-items:center}
+#fc-counter{font-size:.85rem;color:var(--muted)}
+.fc-hint{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.fc-progress{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.fc-dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.fc-dot.easy{background:var(--emerald)}.fc-dot.good{background:var(--amber)}.fc-dot.again{background:var(--rose)}
+
+/* ===== PYQ BANK ===== */
+.pyq-unit-section{margin-bottom:20px}
+.pyq-unit-header{font-size:1rem;font-weight:700;padding:10px 14px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;user-select:none}
+.pyq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:12px}
+.pyq-q{font-weight:600;margin-bottom:4px}
+.pyq-marks{background:var(--accent);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700}
+.pyq-hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+details.pyq-outline>summary{cursor:pointer;color:var(--accent);font-size:.82rem;margin-top:6px}
+details.pyq-outline>div{background:var(--surface2);border-radius:6px;padding:10px;margin-top:4px;font-size:.82rem;color:var(--muted);line-height:1.7}
+
+/* ===== VIDEOS TAB ===== */
+.video-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.vid-ch{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px}
+.ch-4g{background:#1e3a5f;color:#93c5fd}
+.ch-neso{background:#14532d;color:#86efac}
+.ch-gs{background:#3b0764;color:#d8b4fe}
+.vid-title{font-weight:600;margin-bottom:4px}
+.vid-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vid-len{font-size:.8rem;color:var(--muted)}
+.vid-why{font-size:.8rem;color:var(--amber)}
+.priority-must{border-left:3px solid var(--rose)}
+.priority-if{border-left:3px solid var(--amber)}
+.vid-link{background:var(--rose);color:#fff;padding:5px 12px;border-radius:8px;text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap}
+
+/* ===== LEARN FAST TAB ===== */
+.lf-section{margin-bottom:24px}
+.lf-section h2{font-size:1rem;font-weight:700;padding:8px 12px;border-radius:8px;margin-bottom:12px;color:#fff}
+.lf-u1{background:var(--u1)}.lf-u2{background:var(--u2)}.lf-u3{background:var(--u3)}
+.lf-u4{background:var(--u4)}.lf-u5{background:var(--u5)}.lf-all{background:var(--accent)}
+.lf-table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:.85rem}
+.lf-table th{background:var(--surface2);padding:8px;text-align:left;border:1px solid var(--border)}
+.lf-table td{padding:7px 8px;border:1px solid var(--border);vertical-align:top}
+.lf-table tr:nth-child(even) td{background:var(--surface)}
+.hl{color:var(--amber);font-weight:700}
+.lf-bullets{list-style:none;padding-left:0}
+.lf-bullets li{padding:5px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.lf-bullets li::before{content:"▸ ";color:var(--accent)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  #topbar{gap:8px;padding:6px 10px}
+  #tab-content{padding:10px}
+  .video-item{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
+  .plan-item{grid-template-columns:auto 1fr}
+}
+
+[data-theme="light"]{
+  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;
+  --text:#0f172a;--muted:#475569;--accent:#2563eb;
+}
+[data-theme="light"] #topbar{background:#ffffff;color:var(--text)}
+[data-theme="light"] .casio-box{background:#f1f5f9;border-color:#cbd5e1;color:#0f172a}
+[data-theme="light"] .casio-key{background:#e2e8f0;border-color:#94a3b8;color:#0f172a}
+[data-theme="light"] .formula-tip{background:#fef3c7;color:#92400e}
+[data-theme="light"] .optional-label{background:#fef3c7;color:#92400e}
+[data-theme="light"] .mem-alloc{background:#dbeafe;color:#1e3a8a}
+.theme-toggle{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.table-wrap, .formula-math{overflow-x:auto;max-width:100%}
+
+</style>
+
+<script>
+(function(){
+  const key = 'os_hub_theme';
+  const saved = localStorage.getItem(key) || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  window.toggleTheme = function(){
+    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem(key, cur);
+    const btn = document.getElementById('theme-btn');
+    if (btn) btn.textContent = cur === 'light' ? 'OLED Dark' : 'Light Mode';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    const btn = document.getElementById('theme-btn');
+    if (btn) btn.textContent = saved === 'light' ? 'OLED Dark' : 'Light Mode';
+  });
+})();
+</script>
+
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <h1>21CSC202J <span>OS</span></h1>
+  <div id="grade-pill"> Internal: 53/60 | Need 72/75 for O</div>
+  <div class="spacer"></div>
+  <!-- Pomodoro -->
+  <div id="pomodoro">
+    <span id="pom-label">FOCUS</span>
+    <span id="pom-time">25:00</span>
+    <button class="pom-btn" id="pom-toggle" title="Start/Pause">▶</button>
+    <button class="pom-btn" id="pom-reset" title="Reset">↺</button>
+    <span id="pom-sessions">×0</span>
+  </div>
+  <button id="theme-btn" class="theme-toggle" onclick="toggleTheme()">Light Mode</button>
+  <a href="revision.html" id="revision-link"> Visual Lab</a>
+</div>
+
+<!-- TABS -->
+<nav id="tab-nav">
+  <button class="tab-btn active" data-tab="plan"> My Plan</button>
+  <button class="tab-btn" data-tab="mcq"> MCQs</button>
+  <button class="tab-btn" data-tab="guide"> Step Guide</button>
+  <button class="tab-btn" data-tab="formula">∑ Formulas</button>
+  <button class="tab-btn" data-tab="flash">🃏 Flashcards</button>
+  <button class="tab-btn" data-tab="pyq"> PYQ Bank</button>
+  <button class="tab-btn" data-tab="videos"> Videos</button>
+  <button class="tab-btn" data-tab="cram"> Learn Fast</button>
+</nav>
+
+<main id="tab-content">
+
+<!-- ===== TAB 1: MY PLAN ===== -->
+<div class="tab-panel active" id="tab-plan">
+  <div id="plan-progress-text">Loading…</div>
+  <div id="plan-progress-bar"><div id="plan-progress-fill" style="width:0%"></div></div>
+  <div id="plan-items"></div>
+</div>
+
+<!-- ===== TAB 2: MCQs ===== -->
+<div class="tab-panel" id="tab-mcq">
+  <div class="mcq-controls">
+    <select id="mcq-unit-filter">
+      <option value="">All Units</option>
+      <option value="1">Unit 1</option><option value="2">Unit 2</option>
+      <option value="3">Unit 3</option><option value="4">Unit 4</option>
+      <option value="5">Unit 5</option>
+    </select>
+    <select id="mcq-paper-filter">
+      <option value="">All Papers</option>
+      <option value="21CSC202J">21CSC202J only</option>
+      <option value="18CSC">18CSC only</option>
+    </select>
+    <input type="search" id="mcq-search" placeholder="Search keyword…"/>
+    <button class="btn btn-outline btn-sm" id="btn-hide-ans">Hide Answers</button>
+    <button class="btn btn-rose btn-sm" id="btn-quiz-mode">Quiz Mode</button>
+    <button class="btn btn-amber btn-sm" id="btn-retry-wrong" style="display:none">Retry Wrong</button>
+  </div>
+  <div id="mcq-stats">
+    <span>Showing: <b id="mcq-count">0</b></span>
+    <span>Correct: <b id="mcq-correct" style="color:var(--emerald)">0</b></span>
+    <span>Wrong: <b id="mcq-wrong" style="color:var(--rose)">0</b></span>
+    <span>Skipped: <b id="mcq-skip">0</b></span>
+  </div>
+  <div id="mcq-list"></div>
+</div>
+
+<!-- ===== TAB 3: STEP GUIDE ===== -->
+<div class="tab-panel" id="tab-guide">
+  <div class="guide-section">
+    <h2> Disk Scheduling – Step-by-Step</h2>
+    <div class="step-box">
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><h4>Write down head position + request queue</h4><p>Put head = H, write all cylinder numbers in order given.</p></div></div>
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><h4>Sort queue (for SSTF/SCAN/LOOK)</h4><p>Arrange all requests in ascending order. Mark head position in this sorted list.</p></div></div>
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><h4>Apply algorithm, build seek sequence</h4><p>Write each movement: → 53→98→37… Calculate |difference| for each step.</p></div></div>
+      <div class="step-row"><span class="step-num">4</span><div class="step-content"><h4>Sum all |differences| = Total Seek Distance</h4><p>Add up every |a-b| value. That's your answer.</p></div></div>
+    </div>
+    <div class="algo-compare">
+      <div class="algo-card"><h4 style="color:var(--u1)">FCFS</h4><p>Serve in order of arrival. No sorting. Highest seek time. Easy to calculate.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u2)">SSTF</h4><p>Always pick closest request. Can cause starvation. Sort and pick nearest each step.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u3)">SCAN (Elevator)</h4><p>Go to one end, reverse. Service requests on the way. No starvation.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u4)">C-SCAN</h4><p>Go to end, jump to 0, start again. Uniform wait time. No reversal.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u5)">LOOK</h4><p>Like SCAN but only goes to last request, not disk end.</p></div>
+      <div class="algo-card"><h4 style="color:var(--rose)">C-LOOK</h4><p>Like C-SCAN but jumps to smallest request, not 0.</p></div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h2> CPU Scheduling – Gantt Chart Method</h2>
+    <div class="step-box">
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><h4>Draw a table: P | AT | BT | CT | TAT | WT</h4><p>Fill in Arrival Time (AT) and Burst Time (BT) from question.</p></div></div>
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><h4>Apply scheduling algorithm → Gantt chart</h4><p>FCFS: sort by AT. SJF: sort by BT (lowest first). RR: use quantum, cycle through ready queue.</p></div></div>
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><h4>Fill Completion Time (CT) from Gantt chart</h4><p>CT = time when each process finishes in Gantt chart.</p></div></div>
+      <div class="step-row"><span class="step-num">4</span><div class="step-content"><h4>Calculate TAT = CT - AT</h4><p>For each process: Turn-Around Time = Completion Time − Arrival Time.</p></div></div>
+      <div class="step-row"><span class="step-num">5</span><div class="step-content"><h4>Calculate WT = TAT - BT</h4><p>Waiting Time = TAT − Burst Time for each process. Average = sum/n.</p></div></div>
+    </div>
+    <div class="algo-compare">
+      <div class="algo-card"><h4 style="color:var(--u1)">FCFS</h4><p>Sort by Arrival Time. First come first served. Non-preemptive. Simple Gantt chart.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u2)">SJF (Non-preemptive)</h4><p>Among arrived processes, pick shortest BT. Run to completion. Optimal average WT.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u3)">SRTF (Preemptive SJF)</h4><p>At each arrival, compare remaining BT. Preempt if new process has shorter BT.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u4)">Priority</h4><p>Lower number = higher priority (usually). Pick highest priority from ready queue.</p></div>
+      <div class="algo-card"><h4 style="color:var(--u5)">Round Robin</h4><p>Each process gets quantum Q. If not done, goes back to end of ready queue.</p></div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h2> Page Replacement – Frame Table Method</h2>
+    <div class="step-box">
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><h4>Draw columns: one per reference string entry</h4><p>Rows = frame slots (3 or 4 frames). Header = reference string sequence.</p></div></div>
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><h4>Process each reference: HIT or FAULT</h4><p>HIT = page already in frames. FAULT = page not found, must load it.</p></div></div>
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><h4>Apply replacement on FAULT</h4><p>FIFO: evict oldest loaded. LRU: evict least recently used. Optimal: evict used farthest in future.</p></div></div>
+      <div class="step-row"><span class="step-num">4</span><div class="step-content"><h4>Count total faults and hits</h4><p>Write F under each fault column. Count total F = Page Faults. Hits = Total refs − Faults.</p></div></div>
+    </div>
+    <div style="background:var(--surface2);border-radius:8px;padding:10px;margin-top:8px;font-size:.85rem">
+      <b style="color:var(--rose)">Belady's Anomaly:</b> FIFO only — adding more frames can INCREASE faults.<br/>
+      <b style="color:var(--amber)">Optimal:</b> Theoretical best. Used as reference. Not implementable in practice.<br/>
+      <b style="color:var(--emerald)">LRU:</b> Practical approximation of optimal. No Belady's anomaly.
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h2> Banker's Algorithm – Safe Sequence</h2>
+    <div class="step-box">
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><h4>Compute Need matrix: Need = Max − Allocation</h4><p>For each process i, resource j: Need[i][j] = Max[i][j] - Allocation[i][j].</p></div></div>
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><h4>Find a process where Need ≤ Available</h4><p>Compare each row of Need with Available vector. All resources must be ≤.</p></div></div>
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><h4>Run that process → release its Allocation</h4><p>Add Allocation[i] to Available. Mark process as done. Add to safe sequence.</p></div></div>
+      <div class="step-row"><span class="step-num">4</span><div class="step-content"><h4>Repeat until all done or stuck</h4><p>If stuck (no process can run) = DEADLOCK. If all finish = Safe Sequence found.</p></div></div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h2> Memory Fit Algorithms</h2>
+    <div class="step-box">
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><h4>List all free holes (memory partitions)</h4><p>Write hole sizes: H1=100KB, H2=500KB etc. Keep in original order.</p></div></div>
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><h4>Apply fit strategy for each process</h4>
+        <p><b>First Fit:</b> Allocate to FIRST hole that fits.<br/>
+           <b>Best Fit:</b> Allocate to SMALLEST hole that fits (sort holes by size first).<br/>
+           <b>Worst Fit:</b> Allocate to LARGEST hole (wastes most, reduces tiny leftover fragments).</p>
+      </div></div>
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><h4>Update remaining hole size after each allocation</h4><p>New hole = old hole − process size. Show this in table.</p></div></div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h2> Casio fx-991MS Exam Tips</h2>
+    <div class="casio-box">
+      <h4> Speed Calculation Tricks</h4>
+      <div class="casio-step">▸ <b>Disk Seek:</b> Use <span class="casio-key">|</span> key doesn't exist — just subtract larger from smaller manually.</div>
+      <div class="casio-step">▸ <b>Running Sum:</b> Type each seek distance + <span class="casio-key">M+</span>. Final: press <span class="casio-key">MR</span> for total.</div>
+      <div class="casio-step">▸ <b>Average WT/TAT:</b> Sum all values, then ÷ n. Use <span class="casio-key">M+</span> trick.</div>
+      <div class="casio-step">▸ <b>EAT formula:</b> h×t_TLB + (1-h)×(t_TLB+t_mem). Bracket order matters.</div>
+      <div class="casio-step">▸ <b>Page number:</b> floor(LA/page_size) = integer divide. Just divide and ignore decimal.</div>
+      <div class="casio-step">▸ <b>Time check:</b> Disk Scheduling = 8-10 min. CPU Scheduling = 12-15 min. Never exceed.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: FORMULA SHEET ===== -->
+<div class="tab-panel" id="tab-formula">
+  <p style="color:var(--muted);margin-bottom:16px;font-size:.88rem">Click any formula to toggle blur (self-test mode).</p>
+  <div id="formula-list"></div>
+</div>
+
+<!-- ===== TAB 5: FLASHCARDS ===== -->
+<div class="tab-panel" id="tab-flash">
+  <div class="fc-nav">
+    <button class="btn btn-outline btn-sm" id="fc-prev">← Prev</button>
+    <span id="fc-counter">1 / 15</span>
+    <button class="btn btn-outline btn-sm" id="fc-next">Next →</button>
+    <select id="fc-unit-filter" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px;color:var(--text)">
+      <option value="">All Units</option>
+      <option value="1">Unit 1</option><option value="2">Unit 2</option>
+      <option value="3">Unit 3</option><option value="4">Unit 4</option>
+      <option value="5">Unit 5</option>
+    </select>
+  </div>
+  <div class="fc-hint">Click card to flip • Rate to track progress</div>
+  <div class="fc-progress" id="fc-progress"></div>
+  <div id="fc-container">
+    <div class="fc-card" id="fc-card">
+      <div class="fc-front"><h2 id="fc-q">Loading…</h2></div>
+      <div class="fc-back"><p id="fc-a"></p></div>
+    </div>
+  </div>
+  <div class="fc-controls" id="fc-btns" style="display:none">
+    <button class="btn btn-rose btn-sm" onclick="fcRate('again')"> Again</button>
+    <button class="btn btn-amber btn-sm" onclick="fcRate('good')"> Good</button>
+    <button class="btn btn-emerald btn-sm" onclick="fcRate('easy')"> Easy</button>
+  </div>
+</div>
+
+<!-- ===== TAB 6: PYQ BANK ===== -->
+<div class="tab-panel" id="tab-pyq">
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <select id="pyq-paper-filter" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text);font-size:.85rem">
+      <option value="">All Papers</option>
+      <option value="21CSC202J">21CSC202J only</option>
+    </select>
+    <select id="pyq-unit-filter" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text);font-size:.85rem">
+      <option value="">All Units</option>
+      <option value="1">Unit 1</option><option value="2">Unit 2</option>
+      <option value="3">Unit 3</option><option value="4">Unit 4</option>
+      <option value="5">Unit 5</option>
+    </select>
+    <button class="btn btn-outline btn-sm" id="pyq-uncheck-all">Uncheck All</button>
+  </div>
+  <div id="pyq-list"></div>
+</div>
+
+<!-- ===== TAB 7: VIDEOS ===== -->
+<div class="tab-panel" id="tab-videos">
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+    <select id="vid-unit-filter" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text);font-size:.85rem">
+      <option value="">All Units</option>
+      <option value="1">Unit 1</option><option value="2">Unit 2</option>
+      <option value="3">Unit 3</option><option value="4">Unit 4</option>
+      <option value="5">Unit 5</option>
+    </select>
+    <select id="vid-prio-filter" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text);font-size:.85rem">
+      <option value="">All Priority</option>
+      <option value="MUST">MUST only</option>
+      <option value="IF TIME">IF TIME only</option>
+    </select>
+    <span id="vid-total-time" style="font-size:.8rem;color:var(--amber)"></span>
+  </div>
+  <div id="video-list"></div>
+</div>
+
+<!-- ===== TAB 8: LEARN FAST ===== -->
+<div class="tab-panel" id="tab-cram">
+  <div class="lf-section">
+    <h2 class="lf-all"> Quick Hit – Most Repeated MCQ Facts</h2>
+    <ul class="lf-bullets">
+      <li><span class="hl">fork()</span> creates child = exact copy of parent process</li>
+      <li><span class="hl">Belady's Anomaly</span> = FIFO only. More frames → more faults possible</li>
+      <li><span class="hl">Thrashing</span> cause: too many processes. Fix: reduce degree of multiprogramming</li>
+      <li><span class="hl">Deadlock</span> = ME + H&W + No Preemption + Circular Wait (all 4 needed)</li>
+      <li><span class="hl">Worst Fit</span> produces largest leftover fragment</li>
+      <li><span class="hl">Preemptive SJF</span> = SRTF (Shortest Remaining Time First)</li>
+      <li><span class="hl">SCAN</span> = elevator algorithm; <span class="hl">C-SCAN</span> = uniform wait</li>
+      <li><span class="hl">PCB</span> = Process Control Block. Contains PID, state, PC, registers, memory info</li>
+      <li><span class="hl">Trojan Horse</span> = hidden malicious code inside legit program</li>
+      <li><span class="hl">ACL</span> = column of Access Matrix; Capability List = row</li>
+    </ul>
+  </div>
+
+  <div class="lf-section">
+    <h2 class="lf-u1">Unit 1 – OS Structures & System Calls</h2>
+    <table class="lf-table">
+      <tr><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>OS Functions</td><td>Process Mgmt, Memory Mgmt, File System, I/O, Security, Networking</td></tr>
+      <tr><td>System Call Types</td><td>Process Control | File Mgmt | Device Mgmt | Info Maintenance | Communication</td></tr>
+      <tr><td>OS Structures</td><td>Simple/MS-DOS → Monolithic (Linux) → Layered → Microkernel (Mach) → Modular</td></tr>
+      <tr><td>Microkernel</td><td>Minimal kernel; services in user space. Slower IPC but more secure/stable</td></tr>
+    </table>
+  </div>
+
+  <div class="lf-section">
+    <h2 class="lf-u2">Unit 2 – Processes & Synchronisation</h2>
+    <table class="lf-table">
+      <tr><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>Process States</td><td>New → Ready → Running → Waiting → Terminated (5 states)</td></tr>
+      <tr><td>PCB Fields</td><td>State, PID, PC, Registers, Memory limits, Open files, CPU scheduling info</td></tr>
+      <tr><td>Critical Section</td><td>3 requirements: Mutual Exclusion, Progress, Bounded Waiting</td></tr>
+      <tr><td>Peterson's Solution</td><td>Software solution for 2 processes. Uses flag[] and turn variables.</td></tr>
+      <tr><td>Thread Models</td><td>Many-to-One: 1 kernel thread (1 blocks → all block). One-to-One: best concurrency. Many-to-Many: flexible</td></tr>
+    </table>
+  </div>
+
+  <div class="lf-section">
+    <h2 class="lf-u3">Unit 3 – CPU Scheduling & Deadlock</h2>
+    <table class="lf-table">
+      <tr><th>Algorithm</th><th>Preemptive?</th><th>Key Feature</th></tr>
+      <tr><td>FCFS</td><td>No</td><td>Convoy effect. High avg WT.</td></tr>
+      <tr><td>SJF</td><td>No</td><td>Min avg WT. Starvation possible.</td></tr>
+      <tr><td>SRTF</td><td>Yes</td><td>Preemptive SJF. Best avg WT.</td></tr>
+      <tr><td>Priority</td><td>Both</td><td>Starvation → aging fix</td></tr>
+      <tr><td>Round Robin</td><td>Yes</td><td>Fair, time quantum Q. Good response time.</td></tr>
+    </table>
+    <div style="background:var(--surface2);border-radius:8px;padding:10px;font-size:.85rem;margin-top:8px">
+      <b>Deadlock 4 conditions:</b> (1) Mutual Exclusion (2) Hold &amp; Wait (3) No Preemption (4) Circular Wait<br/>
+      <b>Avoidance:</b> Banker's Algorithm — checks safe state before granting resources<br/>
+      <b>Detection:</b> Resource Allocation Graph (RAG) — cycle = deadlock (single instance)
+    </div>
+  </div>
+
+  <div class="lf-section">
+    <h2 class="lf-u4">Unit 4 – Memory Management</h2>
+    <table class="lf-table">
+      <tr><th>Topic</th><th>Formula / Key Rule</th></tr>
+      <tr><td>Page number</td><td>p = floor(LA / page_size)</td></tr>
+      <tr><td>Page offset</td><td>d = LA mod page_size</td></tr>
+      <tr><td>Physical Address</td><td>PA = frame_number × page_size + d</td></tr>
+      <tr><td>EAT (TLB)</td><td>h×t_TLB + (1-h)×(t_TLB + t_mem)</td></tr>
+      <tr><td>Internal fragmentation</td><td>Paging. Last page not fully used.</td></tr>
+      <tr><td>External fragmentation</td><td>Contiguous allocation. Holes too small.</td></tr>
+      <tr><td>Thrashing</td><td>Too many processes → page faults ↑ → CPU util ↓</td></tr>
+    </table>
+    <table class="lf-table" style="margin-top:8px">
+      <tr><th>Disk Algorithm</th><th>Direction</th><th>Belady?</th></tr>
+      <tr><td>FCFS</td><td>Arrival order</td><td>N/A</td></tr>
+      <tr><td>SSTF</td><td>Closest first</td><td>Starvation</td></tr>
+      <tr><td>SCAN</td><td>End→reverse</td><td>No</td></tr>
+      <tr><td>C-SCAN</td><td>End→jump to 0</td><td>Uniform wait</td></tr>
+      <tr><td>LOOK</td><td>Last req→reverse</td><td>No</td></tr>
+      <tr><td>C-LOOK</td><td>Last req→jump to first req</td><td>Uniform wait</td></tr>
+    </table>
+  </div>
+
+  <div class="lf-section">
+    <h2 class="lf-u5">Unit 5 – Protection & Security</h2>
+    <table class="lf-table">
+      <tr><th>Concept</th><th>Definition</th></tr>
+      <tr><td>Access Matrix</td><td>Rows=Domains, Columns=Objects, Entry=permissions(r/w/x/own)</td></tr>
+      <tr><td>ACL</td><td>Column of Access Matrix — per object, who can access it</td></tr>
+      <tr><td>Capability List</td><td>Row of Access Matrix — per domain, what it can access</td></tr>
+      <tr><td>Trojan Horse</td><td>Legit-looking program with hidden malicious code</td></tr>
+      <tr><td>Trapdoor</td><td>Secret entry point to bypass authentication</td></tr>
+      <tr><td>Logic Bomb</td><td>Code that triggers on specific condition (date, event)</td></tr>
+      <tr><td>Virus</td><td>Self-replicating code attached to files</td></tr>
+      <tr><td>Worm</td><td>Self-replicating standalone program, spreads over network</td></tr>
+      <tr><td>Least Privilege</td><td>Give minimum rights needed. Central security principle.</td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ========== POMODORO ==========
+(function(){
+  const MODES = [{label:'FOCUS',min:25},{label:'SHORT',min:5},{label:'LONG',min:15}];
+  let modeIdx=0,sessions=0,secondsLeft=25*60,running=false,timer=null;
+  const timeEl=document.getElementById('pom-time');
+  const labelEl=document.getElementById('pom-label');
+  const sessEl=document.getElementById('pom-sessions');
+  const toggleBtn=document.getElementById('pom-toggle');
+  const resetBtn=document.getElementById('pom-reset');
+
+  // restore
+  try{
+    const s=JSON.parse(localStorage.getItem('pom')||'{}');
+    if(s.sessions) sessions=s.sessions;
+    if(s.secondsLeft) secondsLeft=s.secondsLeft;
+    if(s.modeIdx) modeIdx=s.modeIdx;
+  }catch(e){}
+
+  function fmt(s){const m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+  function save(){localStorage.setItem('pom',JSON.stringify({sessions,secondsLeft,modeIdx}))}
+  function update(){timeEl.textContent=fmt(secondsLeft);labelEl.textContent=MODES[modeIdx].label;sessEl.textContent='×'+sessions}
+
+  function tick(){
+    if(secondsLeft>0){secondsLeft--;update();save();}
+    else{
+      running=false;clearInterval(timer);toggleBtn.textContent='▶';
+      if(modeIdx===0){sessions++;if(sessions%4===0)modeIdx=2;else modeIdx=1;}
+      else modeIdx=0;
+      secondsLeft=MODES[modeIdx].min*60;
+      update();save();
+      new Notification&&Notification.requestPermission&&Notification.permission==='granted'&&
+        new Notification('Pomodoro',{body:modeIdx===0?'Work time!':'Break time!'});
+    }
+  }
+
+  toggleBtn.addEventListener('click',function(){
+    if(running){running=false;clearInterval(timer);toggleBtn.textContent='▶';}
+    else{running=true;timer=setInterval(tick,1000);toggleBtn.textContent='⏸';}
+  });
+  resetBtn.addEventListener('click',function(){
+    running=false;clearInterval(timer);toggleBtn.textContent='▶';
+    secondsLeft=MODES[modeIdx].min*60;update();save();
+  });
+  update();
+})();
+
+// ========== TABS ==========
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+    if(this.dataset.tab==='formula') setTimeout(()=>window.MathJax&&MathJax.typesetPromise(),100);
+    if(this.dataset.tab==='flash') renderFC();
+  });
+});
+
+// ========== PLAN TAB ==========
+function renderPlan(){
+  const D=window.OSData;const items=D.studyPlan;
+  const container=document.getElementById('plan-items');
+  container.innerHTML='';
+  let done=0;
+  items.forEach(item=>{
+    const key='plan_done_'+item.order;
+    const checked=localStorage.getItem(key)==='1';
+    if(checked)done++;
+    const div=document.createElement('div');
+    div.className='plan-item'+(checked?' plan-done':'');
+    div.innerHTML=`<input type="checkbox" class="plan-check" ${checked?'checked':''} data-key="${key}"/>
+      <div>
+        <div class="plan-title"><span class="unit-badge u${item.unit}">${item.unit?'U'+item.unit:'ALL'}</span> ${item.q} — ${item.topic}</div>
+        <div class="plan-meta">
+          <span> ${item.time}</span>
+          <span class="pred-high"> ${item.pred}</span>
+          <span> ${item.marks}M</span>
+        </div>
+        <div class="plan-why"> ${item.why}</div>
+        <div class="plan-how"> ${item.howToStudy}</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:6px"> Expected: ${item.expectedQ}</div>
+      </div>`;
+    container.appendChild(div);
+  });
+  const pct=Math.round(done/items.length*100);
+  document.getElementById('plan-progress-fill').style.width=pct+'%';
+  document.getElementById('plan-progress-text').textContent=`Study Progress: ${done}/${items.length} topics done (${pct}%)`;
+  container.querySelectorAll('.plan-check').forEach(cb=>{
+    cb.addEventListener('change',function(){
+      localStorage.setItem(this.dataset.key,this.checked?'1':'0');
+      renderPlan();
+    });
+  });
+}
+renderPlan();
+
+// ========== MCQ TAB ==========
+let mcqState={hideAnswers:false,quizMode:false,wrongSet:new Set(),answered:{}};
+
+function renderMCQs(){
+  const D=window.OSData;
+  let mcqs=[...D.mcqs];
+  const unit=document.getElementById('mcq-unit-filter').value;
+  const paper=document.getElementById('mcq-paper-filter').value;
+  const kw=document.getElementById('mcq-search').value.toLowerCase().trim();
+  if(unit) mcqs=mcqs.filter(m=>String(m.unit)===unit);
+  if(paper==='21CSC202J') mcqs=mcqs.filter(m=>m.source&&m.source.includes('21CSC'));
+  if(paper==='18CSC') mcqs=mcqs.filter(m=>m.source&&m.source.includes('18CSC'));
+  if(kw) mcqs=mcqs.filter(m=>(m.question||m.q||'').toLowerCase().includes(kw)||(m.answer||m.a||'').toLowerCase().includes(kw));
+  if(mcqState.quizMode&&mcqState.wrongSet.size>0) mcqs=mcqs.filter(m=>mcqState.wrongSet.has(m.id||m.question));
+
+  document.getElementById('mcq-count').textContent=mcqs.length;
+  const list=document.getElementById('mcq-list');
+  list.innerHTML='';
+
+  mcqs.forEach((m,idx)=>{
+    const id=m.id||m.question||idx;
+    const q=m.question||m.q||'';
+    const opts=m.options||m.choices||[];
+    const ans=m.answer||m.a||'';
+    const src=m.source||m.paper||'';
+    const unit_n=m.unit||0;
+
+    const div=document.createElement('div');
+    div.className='mcq-item';
+    let optsHtml='';
+    if(opts.length){
+      optsHtml='<ul class="mcq-opts">';
+      opts.forEach((opt,oi)=>{
+        const letter=String.fromCharCode(65+oi);
+        optsHtml+=`<li class="mcq-opt" data-oi="${oi}" data-id="${id}">${letter}. ${opt}</li>`;
+      });
+      optsHtml+='</ul>';
+    }
+    const answerHtml=`<div class="mcq-answer" id="ans-${idx}"> <b>Answer:</b> ${ans}</div>`;
+    const metaHtml=`<div class="mcq-meta"><span class="unit-badge u${unit_n}">U${unit_n}</span>${src?`<span>${src}</span>`:''}</div>`;
+    div.innerHTML=`${metaHtml}<div class="mcq-q">${idx+1}. ${q}</div>${optsHtml}${answerHtml}`;
+    if(!mcqState.hideAnswers&&!mcqState.quizMode){
+      const aEl=div.querySelector('.mcq-answer');
+      if(aEl)aEl.style.display='block';
+    }
+    list.appendChild(div);
+  });
+
+  // option click handler
+  list.querySelectorAll('.mcq-opt').forEach(opt=>{
+    opt.addEventListener('click',function(){
+      if(this.classList.contains('correct')||this.classList.contains('wrong')) return;
+      const id=this.dataset.id;
+      const oi=parseInt(this.dataset.oi);
+      const item=list.querySelector(`[data-id="${id}"]`)?.closest('.mcq-item');
+      const mcq=mcqs.find(m=>(m.id||m.question)==id||(m.id||m.question)==id);
+      if(!mcq) return;
+      const ans=mcq.answer||mcq.a||'';
+      const opts2=mcq.options||mcq.choices||[];
+      const chosenText=opts2[oi]||'';
+      const isCorrect=ans.toLowerCase().includes(chosenText.toLowerCase())||ans===String.fromCharCode(65+oi)||ans===String(oi);
+      if(isCorrect){
+        this.classList.add('correct');
+        mcqState.wrongSet.delete(id);
+        const c=parseInt(document.getElementById('mcq-correct').textContent||'0')+1;
+        document.getElementById('mcq-correct').textContent=c;
+      } else {
+        this.classList.add('wrong');
+        mcqState.wrongSet.add(id);
+        const w=parseInt(document.getElementById('mcq-wrong').textContent||'0')+1;
+        document.getElementById('mcq-wrong').textContent=w;
+        // reveal correct
+        item&&item.querySelectorAll('.mcq-opt').forEach((o,i)=>{
+          if(opts2[i]&&ans.toLowerCase().includes(opts2[i].toLowerCase()))o.classList.add('reveal');
+        });
+      }
+      if(item){const aEl=item.querySelector('.mcq-answer');if(aEl)aEl.style.display='block';}
+      document.getElementById('btn-retry-wrong').style.display=mcqState.wrongSet.size>0?'':'none';
+    });
+  });
+}
+
+document.getElementById('btn-hide-ans').addEventListener('click',function(){
+  mcqState.hideAnswers=!mcqState.hideAnswers;
+  this.textContent=mcqState.hideAnswers?'Show Answers':'Hide Answers';
+  renderMCQs();
+});
+document.getElementById('btn-quiz-mode').addEventListener('click',function(){
+  mcqState.quizMode=!mcqState.quizMode;
+  mcqState.hideAnswers=mcqState.quizMode;
+  this.textContent=mcqState.quizMode?'Exit Quiz':'Quiz Mode';
+  document.getElementById('btn-hide-ans').textContent=mcqState.hideAnswers?'Show Answers':'Hide Answers';
+  renderMCQs();
+});
+document.getElementById('btn-retry-wrong').addEventListener('click',function(){
+  mcqState.quizMode=true;mcqState.hideAnswers=true;renderMCQs();
+});
+['mcq-unit-filter','mcq-paper-filter','mcq-search'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',renderMCQs);
+  document.getElementById(id).addEventListener('change',renderMCQs);
+});
+renderMCQs();
+
+// ========== FORMULA SHEET ==========
+function renderFormulas(){
+  const D=window.OSData;const container=document.getElementById('formula-list');container.innerHTML='';
+  D.formulas.forEach(f=>{
+    const div=document.createElement('div');
+    div.className='formula-item';
+    div.innerHTML=`<div class="formula-name"><span class="unit-badge u${f.unit}">U${f.unit}</span> ${f.name}</div>
+      <div class="formula-math blurred" id="fm-${f.id}">
+        <div class="blur-hint"> Click to reveal</div>
+        \\[${f.formula}\\]
+      </div>
+      <div class="formula-tip"> ${f.tip}</div>`;
+    div.querySelector('.formula-math').addEventListener('click',function(){this.classList.toggle('blurred')});
+    container.appendChild(div);
+  });
+}
+renderFormulas();
+
+// ========== FLASHCARDS ==========
+let fcCards=[],fcIdx=0,fcFlipped=false,fcRatings={};
+function initFC(){
+  const D=window.OSData;
+  fcCards=[...D.flashcards];
+  try{fcRatings=JSON.parse(localStorage.getItem('fc_ratings')||'{}')}catch(e){}
+  const filter=document.getElementById('fc-unit-filter').value;
+  if(filter)fcCards=fcCards.filter(c=>String(c.unit)===filter);
+  fcIdx=0;fcFlipped=false;renderFC();
+}
+function renderFC(){
+  if(!fcCards.length){initFC();return;}
+  const c=fcCards[fcIdx];
+  document.getElementById('fc-q').textContent=c.q;
+  document.getElementById('fc-a').textContent=c.a;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' / '+fcCards.length;
+  const card=document.getElementById('fc-card');
+  card.classList.toggle('flipped',fcFlipped);
+  document.getElementById('fc-btns').style.display=fcFlipped?'flex':'none';
+  // dots
+  const prog=document.getElementById('fc-progress');
+  prog.innerHTML='';
+  fcCards.forEach((cc,i)=>{
+    const d=document.createElement('div');d.className='fc-dot';
+    const r=fcRatings[cc.id];if(r)d.classList.add(r);
+    if(i===fcIdx)d.style.outline='2px solid var(--accent)';
+    prog.appendChild(d);
+  });
+}
+document.getElementById('fc-card').addEventListener('click',function(){fcFlipped=!fcFlipped;renderFC();});
+document.getElementById('fc-prev').addEventListener('click',function(){if(fcIdx>0){fcIdx--;fcFlipped=false;renderFC();}});
+document.getElementById('fc-next').addEventListener('click',function(){if(fcIdx<fcCards.length-1){fcIdx++;fcFlipped=false;renderFC();}});
+document.getElementById('fc-unit-filter').addEventListener('change',initFC);
+window.fcRate=function(rating){
+  const c=fcCards[fcIdx];fcRatings[c.id]=rating;
+  localStorage.setItem('fc_ratings',JSON.stringify(fcRatings));
+  if(fcIdx<fcCards.length-1){fcIdx++;fcFlipped=false;}
+  renderFC();
+};
+initFC();
+
+// ========== PYQ BANK ==========
+function renderPYQ(){
+  const D=window.OSData;let pyqs=[...D.pyqBank];
+  const paper=document.getElementById('pyq-paper-filter').value;
+  const unit=document.getElementById('pyq-unit-filter').value;
+  if(paper==='21CSC202J')pyqs=pyqs.filter(p=>p.source&&p.source.includes('21CSC'));
+  if(unit)pyqs=pyqs.filter(p=>String(p.unit)===unit);
+
+  // group by unit
+  const groups={};
+  pyqs.forEach(p=>{const u=p.unit||0;if(!groups[u])groups[u]=[];groups[u].push(p);});
+  const container=document.getElementById('pyq-list');container.innerHTML='';
+  const unitNames={0:'General',1:'Unit 1 – OS Intro',2:'Unit 2 – Processes',3:'Unit 3 – CPU & Deadlock',4:'Unit 4 – Memory',5:'Unit 5 – Protection'};
+  const unitColors={0:'#52525b',1:'var(--u1)',2:'var(--u2)',3:'var(--u3)',4:'var(--u4)',5:'var(--u5)'};
+
+  Object.keys(groups).sort().forEach(u=>{
+    const sec=document.createElement('div');sec.className='pyq-unit-section';
+    sec.innerHTML=`<div class="pyq-unit-header" style="background:${unitColors[u]||'#52525b'}" onclick="this.nextElementSibling.toggleAttribute('hidden')">${unitNames[u]||'Unit '+u} (${groups[u].length})</div><div>`;
+    const inner=sec.querySelector('div:last-child');
+    groups[u].forEach((p,i)=>{
+      const key=`pyq_${p.unit}_${i}_${(p.question||'').substring(0,20)}`;
+      const checked=localStorage.getItem(key)==='1';
+      const item=document.createElement('div');
+      item.className='pyq-item';
+      const marks=p.marks||p.m||'';
+      const src=p.source||p.paper||'';
+      const outline=p.outline||p.answerOutline||p.hint||'';
+      item.innerHTML=`<input type="checkbox" class="plan-check" ${checked?'checked':''} data-pyqkey="${key}" title="Mark done"/>
+        <div>
+          <div class="pyq-q">${p.question||p.q||''}</div>
+          <div class="pyq-meta" style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">
+            ${marks?`<span class="pyq-marks">${marks}M</span>`:''}
+            ${src?`<span style="font-size:.75rem;background:var(--surface2);padding:2px 8px;border-radius:4px">${src}</span>`:''}
+            <span class="unit-badge u${p.unit||0}">U${p.unit||0}</span>
+          </div>
+          ${outline?`<details class="pyq-outline"><summary>Answer Outline</summary><div>${outline}</div></details>`:''}
+        </div>`;
+      inner.appendChild(item);
+    });
+    sec.appendChild(inner);container.appendChild(sec);
+  });
+  container.querySelectorAll('[data-pyqkey]').forEach(cb=>{
+    cb.addEventListener('change',function(){localStorage.setItem(this.dataset.pyqkey,this.checked?'1':'0');});
+  });
+}
+document.getElementById('pyq-paper-filter').addEventListener('change',renderPYQ);
+document.getElementById('pyq-unit-filter').addEventListener('change',renderPYQ);
+document.getElementById('pyq-uncheck-all').addEventListener('click',function(){
+  document.querySelectorAll('[data-pyqkey]').forEach(cb=>{cb.checked=false;localStorage.setItem(cb.dataset.pyqkey,'0');});
+});
+renderPYQ();
+
+// ========== VIDEOS TAB ==========
+function renderVideos(){
+  const D=window.OSData;let vids=[...D.watchPlan];
+  const unit=document.getElementById('vid-unit-filter').value;
+  const prio=document.getElementById('vid-prio-filter').value;
+  if(unit)vids=vids.filter(v=>String(v.unit)===unit);
+  if(prio)vids=vids.filter(v=>v.priority===prio);
+
+  // calc total time
+  let totalMins=0;
+  vids.forEach(v=>{const parts=(v.length||'0:00').split(':');totalMins+=parseInt(parts[0])*60+parseInt(parts[1]||0);});
+  document.getElementById('vid-total-time').textContent=`Total: ${Math.floor(totalMins/60)}h ${totalMins%60}m`;
+
+  const container=document.getElementById('video-list');container.innerHTML='';
+  vids.forEach((v,i)=>{
+    const key='vid_done_'+i+'_'+v.url;
+    const checked=localStorage.getItem(key)==='1';
+    const chCls=v.channel==='4G'?'ch-4g':v.channel==='Neso'?'ch-neso':'ch-gs';
+    const prioCls=v.priority==='MUST'?'priority-must':'priority-if';
+    const item=document.createElement('div');
+    item.className=`video-item ${prioCls}`;
+    item.innerHTML=`<input type="checkbox" class="plan-check" ${checked?'checked':''} data-vidkey="${key}" title="Mark watched"/>
+      <div>
+        <div class="vid-title">${v.num} ${v.title}</div>
+        <div class="vid-meta">
+          <span class="vid-ch ${chCls}">${v.channel}</span>
+          <span class="unit-badge u${v.unit}">U${v.unit}</span>
+          <span class="vid-len"> ${v.length}</span>
+          <span style="font-size:.75rem;padding:2px 6px;border-radius:4px;background:${v.priority==='MUST'?'var(--rose)':'var(--amber)'};color:${v.priority==='MUST'?'#fff':'#000'}">${v.priority}</span>
+          <span class="vid-why"> ${v.why}</span>
+        </div>
+      </div>
+      <a href="${v.url}" target="_blank" rel="noopener" class="vid-link">▶ Watch</a>`;
+    container.appendChild(item);
+  });
+  container.querySelectorAll('[data-vidkey]').forEach(cb=>{
+    cb.addEventListener('change',function(){localStorage.setItem(this.dataset.vidkey,this.checked?'1':'0');});
+  });
+}
+document.getElementById('vid-unit-filter').addEventListener('change',renderVideos);
+document.getElementById('vid-prio-filter').addEventListener('change',renderVideos);
+renderVideos();
+</script>
+</body>
+</html>

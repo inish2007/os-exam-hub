@@ -1,0 +1,4 @@
+*.pdf
+_tmp_extract/
+tests/
+_gen_data.py
